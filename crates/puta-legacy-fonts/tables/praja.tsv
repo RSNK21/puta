@@ -1,0 +1,460 @@
+# Praja (Prajavani; Praja01-Praja08, Praja Medium/Bold/Demi/Light) tables.
+# Not the generic glyph-table format: Praja draws consonants in 3 shapes and arms
+# ma/ya/jha/vocalic-r with following pieces, so it has its own assembler (src/praja.rs).
+# Rows: token <byte> <kind> [args] (decoder tokens, in order; \s \t \n \r are whitespace);
+# form <consonant> B|F|I <codes>; special <consonant> <vowel|-> <left codes> <right codes>;
+# desc-tail <consonant>; sub <consonant> <codes>; sub2 <c+c> <codes>; sub-sign <codes> <code>;
+# vowel <letter> <codes>; aspirate <plain> <aspirated>.
+# Source: BV Mudrana praja2unicode.js v1.0.1 (in bv-legacy-converters.js), by the repository owner.
+# completeness: complete
+token	09	TXT	\t
+token	0A	TXT	\n
+token	0D	TXT	\r
+token	20	TXT	\s
+token	21	IV	ಅ
+token	22	ARM
+token	23	IV	ಇ
+token	24	IV	ಈ
+token	25	IV	ಉ
+token	26	IV	ಊ
+token	27	C	ಪ
+token	28	IV	ಎ
+token	29	IV	ಏ
+token	2A	IV	ಐ
+token	2B	IV	ಒ
+token	2C	SUB	ಫ
+token	2D	SKIP
+token	2E	SUB	ಝ
+token	2F	MOD	ಃ
+token	30	TXT	೦
+token	31	TXT	೧
+token	32	TXT	೨
+token	33	TXT	೩
+token	34	TXT	೪
+token	35	TXT	೫
+token	36	TXT	೬
+token	37	TXT	೭
+token	38	TXT	೮
+token	39	TXT	೯
+token	3A	C	ತ
+token	3B	C	ದ
+token	3C	C	ನ
+token	3D	C	ಪ
+token	3E	ARM
+token	3F	C	ಲ
+token	40	CI	ಣ
+token	41	VA
+token	42	C	ಶ
+token	43	C	ಷ
+token	44	C	ಸ
+token	45	C	ಹ
+token	46	C	ಜ
+token	46	SUB	ಞ
+token	47	C	ಖ
+token	48	C	ಙ
+token	49	C	ಜ
+token	4A	C	ಞ
+token	4B	C	ಟ
+token	4C	C	ಣ
+token	4D	RI
+token	4E	C	ಬ
+token	4F	YA
+token	50	C	ಲ
+token	51	C	ಜ
+token	51	SUB	ಞ
+token	52	CI	ಕ
+token	53	CI	ಖ
+token	54	CI	ಗ
+token	55	CI	ಚ
+token	56	C	ೞ
+token	57	CI	ಜ
+token	58	CI	ಟ
+token	59	CI	ರ
+token	5A	CI	ಡ
+token	5B	SKIP
+token	5C	CI	ತ
+token	5D	CI	ದ
+token	5E	CI	ನ
+token	5F	CI	ಪ
+token	60	V	e
+token	60	V	len
+token	61	VAI
+token	62	CI	ಲ
+token	63	CI	ಷ
+token	64	CI	ಸ
+token	65	CI	ಹ
+token	66	CI	ಳ
+token	67	CI	ಜ
+token	67	SUB	ಞ
+token	68	YAI
+token	69	CI	ಶ
+token	6A	T
+token	6B	TICK
+token	6C	TICK
+token	6D	DOT
+token	6E	DOT
+token	6F	V	aa
+token	70	V	i
+token	71	IV	ಆ
+token	72	OO
+token	73	ZR
+token	74	ARMAA
+token	75	V	e
+token	76	CI	ಬ
+token	77	V	e
+token	78	SUB	ಕ
+token	79	V	rr
+token	7A	V	au
+token	7B	ARMI
+token	7C	V	len
+token	7D	V	vir
+token	7E	REPH	false
+token	7F	SKIP
+token	80	SKIP
+token	81	SKIP
+token	82	SKIP
+token	83	SKIP
+token	84	SKIP
+token	85	SKIP
+token	86	SUB	ಡ
+token	87	STICK
+token	88	SKIP
+token	89	SUB	ತ
+token	8A	SUB	ದ
+token	8B	SUB	ನ
+token	8C	SUB	ಪ
+token	8D	SKIP
+token	8E	SKIP
+token	8F	SKIP
+token	90	SKIP
+token	91	SUB	ಫ
+token	92	SUB	ಬ
+token	93	SUB	ಱ
+token	94	SUB	ೞ
+token	95	SKIP
+token	96	C	ೞ
+token	97	C	ಱ
+token	98	SKIP
+token	99	SKIP
+token	9A	SUB	ಲ
+token	9B	SUB	ಷ
+token	9C	SUB	ಸ
+token	9D	SKIP
+token	9E	SKIP
+token	9F	SKIP
+token	A0	V	e
+token	A0	OO
+token	A1	SUB	ಖ
+token	A2	SUB	ಗ
+token	A3	SUB	ಘ
+token	A4	SUB	ಙ
+token	A5	SUB	ಚ
+token	A6	SKIP
+token	A7	SUB	ಜ
+token	A8	SKIP
+token	A9	SUB	ಞ
+token	AA	SUB	ಟ
+token	AB	SUB	ಠ
+token	AC	SKIP
+token	AD	SKIP
+token	AE	SUB	ಣ
+token	AF	SKIP
+token	B0	SUB	ಥ
+token	B1	SUB	ಱ
+token	B2	SUB	ೞ
+token	B3	C	ೞ
+token	B4	C	ಱ
+token	B5	SKIP
+token	B6	SUB	ಮ
+token	B7	SUB	ತ	ಯ
+token	B8	SUB	ತ	ರ
+token	B9	SKIP
+token	BA	SUB	ವ
+token	BB	SUB	ಶ
+token	BC	SKIP
+token	BD	SKIP
+token	BE	SKIP
+token	BF	SUB	ಳ
+token	C0	SUB	ಹ
+token	C1	IV	ಓಂ
+token	C2	SUB	ಕ
+token	C2	V	r
+token	C3	SUB	ಬ
+token	C3	V	ai
+token	C4	SUB	ಟ	ರ
+token	C5	SUB	ತ
+token	C5	V	r
+token	C6	SUB	ತ
+token	C6	V	ai
+token	C7	SUB	ಯ
+token	C8	SUB	ರ
+token	C9	SUB	ಪ	ರ
+token	CA	SUB	ರ
+token	CA	V	r
+token	CB	SUB	ಸ	ರ
+token	CC	SUB	ಕ	ಷ
+token	CD	SUB	ಕ	ರ
+token	CE	V	e
+token	CF	ZHA
+token	D0	SKIP
+token	D1	OOD
+token	D2	YAE
+token	D3	C	ಕ
+token	D4	C	ಗ
+token	D5	C	ಘ
+token	D6	C	ಚ
+token	D7	SKIP
+token	D8	C	ಜ
+token	D9	C	ಟ
+token	DA	C	ರ
+token	DB	C	ಡ
+token	DC	C	ಣ
+token	DD	SKIP
+token	DE	SKIP
+token	DF	SKIP
+token	E0	ANU
+token	E1	CI	ಶ
+token	E1	SUB	ರ
+token	E2	V	r
+token	E3	V	ai
+token	E4	TXT	,
+token	E5	TXT	.
+token	E6	C	ಬ
+token	E7	REPH	true
+token	E8	C	ಳ
+token	E9	SUB	ತ	ರ
+token	EA	SUB	ತ	ಯ
+token	EB	SUB	ಷ
+token	EC	ARM
+token	ED	C	ಫ
+token	EE	C	ಖ
+token	EF	SKIP
+token	F0	SKIP
+token	F1	SKIP
+token	F2	IV	ಔ
+token	F3	SKIP
+token	F4	SKIP
+token	F5	SKIP
+token	F6	CI	ಘ
+token	F7	SKIP
+token	F8	IV	ಓ
+token	F9	C	ಕ
+token	FA	CE	ಕ
+token	FB	V	u
+token	FC	C	ಛ
+token	FD	SKIP
+token	FE	SKIP
+token	FF	IV	ಌ
+form	ಕ	B	D3
+form	ಕ	F	D3 6A
+form	ಕ	I	52
+form	ಖ	B	EE
+form	ಖ	F	47
+form	ಖ	I	53
+form	ಗ	B	D4
+form	ಗ	F	D4 6A
+form	ಗ	I	54
+form	ಘ	B	D5
+form	ಘ	F	D5 6A
+form	ಘ	I	F6
+form	ಙ	B	48
+form	ಙ	F	48
+form	ಙ	I	48 70
+form	ಚ	B	D6
+form	ಚ	F	D6 6A
+form	ಚ	I	55
+form	ಛ	B	FC 6B
+form	ಛ	F	FC 6B 6A
+form	ಛ	I	55 6C
+form	ಜ	B	D8
+form	ಜ	F	49
+form	ಜ	I	57
+form	ಞ	B	4A
+form	ಞ	F	4A
+form	ಞ	I	4A 70
+form	ಟ	B	D9
+form	ಟ	F	4B
+form	ಟ	I	58
+form	ಠ	B	DA 6D
+form	ಠ	F	DA 6D 6A
+form	ಠ	I	59 6D
+form	ಡ	B	DB
+form	ಡ	F	DB 6A
+form	ಡ	I	5A
+form	ಢ	B	DB 6B
+form	ಢ	F	DB 6B 6A
+form	ಢ	I	5A 6C
+form	ಣ	B	DC
+form	ಣ	F	4C
+form	ಣ	I	40
+form	ತ	B	3A
+form	ತ	F	3A 6A
+form	ತ	I	5C
+form	ಥ	B	3B 6D 6B
+form	ಥ	F	3B 6D 6B 6A
+form	ಥ	I	5D 6D 6C
+form	ದ	B	3B
+form	ದ	F	3B 6A
+form	ದ	I	5D
+form	ಧ	B	3B 6B
+form	ಧ	F	3B 6B 6A
+form	ಧ	I	5D 6C
+form	ನ	B	3C
+form	ನ	F	3C 6A
+form	ನ	I	5E
+form	ಪ	B	27
+form	ಪ	F	27 6A
+form	ಪ	I	5F
+form	ಫ	B	ED
+form	ಫ	F	ED 6A
+form	ಫ	I	5F 6C
+form	ಬ	B	E6
+form	ಬ	F	4E
+form	ಬ	I	76
+form	ಭ	B	E6 6B
+form	ಭ	F	E6 6B 6A
+form	ಭ	I	76 6C
+form	ರ	B	DA
+form	ರ	F	DA 6A
+form	ರ	I	59
+form	ಲ	B	3F
+form	ಲ	F	50
+form	ಲ	I	62
+form	ವ	B	41
+form	ವ	F	41 6A
+form	ವ	I	61
+form	ಶ	B	42
+form	ಶ	F	42 6A
+form	ಶ	I	69
+form	ಷ	B	43
+form	ಷ	F	43 6A
+form	ಷ	I	63
+form	ಸ	B	44
+form	ಸ	F	44 6A
+form	ಸ	I	64
+form	ಹ	B	45
+form	ಹ	F	45 6A
+form	ಹ	I	65
+form	ಳ	B	E8
+form	ಳ	F	E8 6A
+form	ಳ	I	66
+form	ಱ	B	B4
+form	ಱ	F	B4
+form	ಱ	I	B4 70
+form	ೞ	B	B3
+form	ೞ	F	B3
+form	ೞ	I	B3 70
+special	ಮ	-	41 6A 22
+special	ಮ	aa	41 6A 74
+special	ಮ	i	61 22
+special	ಮ	ii	61 22	7C
+special	ಮ	u	41 6A 22	22
+special	ಮ	uu	41 6A 22	72
+special	ಮ	r	41 6A 22	E2
+special	ಮ	rr	41 6A 22	79
+special	ಮ	e	41 75 22
+special	ಮ	ee	41 75 22	7C
+special	ಮ	ai	41 75 22	E3
+special	ಮ	o	41 75	72
+special	ಮ	oo	41 75	72 7C
+special	ಮ	au	41 6A 7B 7A
+special	ಮ	vir	41 6A 7B 7D
+special	ಯ	-	4F 22
+special	ಯ	aa	4F 74
+special	ಯ	i	68 22
+special	ಯ	ii	68 22	7C
+special	ಯ	u	4F 22	22
+special	ಯ	uu	4F 22	72
+special	ಯ	r	4F 22	E2
+special	ಯ	rr	4F 22	79
+special	ಯ	e	D2 22
+special	ಯ	ee	D2 22	7C
+special	ಯ	ai	D2 22	E3
+special	ಯ	o	D2	72
+special	ಯ	oo	D2	72 7C
+special	ಯ	au	4F 7B 7A
+special	ಯ	vir	4F 7B 7D
+special	ಝ	-	CF
+special	ಝ	aa	DA 6A 73 74
+special	ಝ	i	59 73 22
+special	ಝ	ii	59 73 22	7C
+special	ಝ	u	CF	22
+special	ಝ	uu	CF	72
+special	ಝ	r	CF	E2
+special	ಝ	rr	CF	79
+special	ಝ	e	DA 75 73 22
+special	ಝ	ee	DA 75 73 22	7C
+special	ಝ	ai	DA 75 73 22	E3
+special	ಝ	o	DA 75 73	72
+special	ಝ	oo	DA 75 73	72 7C
+special	ಝ	au	DA 6A 73 7B 7A
+special	ಝ	vir	DA 6A 73 7B 7D
+desc-tail	ಪ
+desc-tail	ಫ
+desc-tail	ವ
+sub	ಕ	78
+sub	ಖ	A1
+sub	ಗ	A2
+sub	ಘ	A3
+sub	ಙ	A4
+sub	ಚ	A5
+sub	ಛ	A5 87
+sub	ಜ	A7
+sub	ಝ	2E
+sub	ಞ	A9
+sub	ಟ	AA
+sub	ಠ	AB
+sub	ಡ	86
+sub	ಢ	86 87
+sub	ಣ	AE
+sub	ತ	89
+sub	ಥ	B0
+sub	ದ	8A
+sub	ಧ	8A 87
+sub	ನ	8B
+sub	ಪ	8C
+sub	ಫ	2C
+sub	ಬ	92
+sub	ಭ	92 87
+sub	ಮ	B6
+sub	ಯ	C7
+sub	ರ	C8
+sub	ಲ	9A
+sub	ವ	BA
+sub	ಶ	BB
+sub	ಷ	9B
+sub	ಸ	9C
+sub	ಹ	C0
+sub	ಳ	BF
+sub	ಱ	B1
+sub	ೞ	B2
+sub2	ತ+ರ	E9
+sub2	ತ+ಯ	EA
+sub2	ಟ+ರ	C4
+sub2	ಪ+ರ	C9
+sub2	ಸ+ರ	CB
+sub2	ಕ+ರ	CD
+sub-sign	78 E2	C2
+sub-sign	89 E2	C5
+sub-sign	C8 E2	CA
+sub-sign	89 E3	C6
+sub-sign	92 E3	C3
+vowel	ಅ	21
+vowel	ಆ	71
+vowel	ಇ	23
+vowel	ಈ	24
+vowel	ಉ	25
+vowel	ಊ	26
+vowel	ಋ	4D 22
+vowel	ೠ	4D 72
+vowel	ಎ	28
+vowel	ಏ	29
+vowel	ಐ	2A
+vowel	ಒ	2B
+vowel	ಓ	F8
+vowel	ಔ	F2
+vowel	ಌ	FF
+aspirate	ದ	ಧ
+aspirate	ಡ	ಢ
+aspirate	ಪ	ಫ
+aspirate	ಬ	ಭ
