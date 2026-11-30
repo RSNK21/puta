@@ -2990,11 +2990,7 @@ dependencies = [
 name = "puta-pagemaker"
 version = "0.1.0"
 dependencies = [
- "anyhow",
- "byteorder",
  "encoding_rs",
- "log",
- "puta-core",
  "thiserror 2.0.21",
 ]
 
