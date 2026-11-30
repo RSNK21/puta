@@ -1,11 +1,11 @@
-# Puta (పుట)
+# Puta (ಪುಟ — Kannada for "page")
 
 A standalone desktop typesetting application in Rust: PageMaker-style layout
 (9 menus, 14-tool toolbox, control palette, master pages, text blocks, story editor),
 opens PageMaker 5/6/6.5/7 publications, InDesign IDML/INDD, Word/RTF/text; exports PDF,
 IDML and HTML; converts legacy ASCII Indic fonts (Praja, Nudi, Baraha, Chanakya,
 Nalanda, Anu, Shree-Tel, Eenadu, Vaartha …) to Unicode and back; ships every
-publisher page size.
+publisher page size (catalogue referenced from print.wiki).
 
 ## Workspace
 
