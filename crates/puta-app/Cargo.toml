@@ -1,0 +1,20 @@
+[package]
+name = "puta-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+puta-core.workspace = true
+puta-text.workspace = true
+puta-render.workspace = true
+puta-pagemaker.workspace = true
+puta-indesign.workspace = true
+puta-legacy-fonts.workspace = true
+puta-office.workspace = true
+anyhow.workspace = true
+eframe.workspace = true
+egui.workspace = true
+rfd.workspace = true
+env_logger.workspace = true
+log.workspace = true

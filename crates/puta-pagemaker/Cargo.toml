@@ -1,0 +1,13 @@
+[package]
+name = "puta-pagemaker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+puta-core.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+log.workspace = true
+byteorder.workspace = true
+encoding_rs.workspace = true

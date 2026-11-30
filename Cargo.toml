@@ -1,0 +1,59 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/puta-core",
+  "crates/puta-text",
+  "crates/puta-render",
+  "crates/puta-pagemaker",
+  "crates/puta-indesign",
+  "crates/puta-legacy-fonts",
+  "crates/puta-office",
+  "crates/puta-cli",
+  "crates/puta-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/RSNK21/puta"
+
+[workspace.dependencies]
+puta-core = { path = "crates/puta-core" }
+puta-text = { path = "crates/puta-text" }
+puta-render = { path = "crates/puta-render" }
+puta-pagemaker = { path = "crates/puta-pagemaker" }
+puta-indesign = { path = "crates/puta-indesign" }
+puta-legacy-fonts = { path = "crates/puta-legacy-fonts" }
+puta-office = { path = "crates/puta-office" }
+
+anyhow = "1.0"
+thiserror = "2.0"
+log = "0.4"
+env_logger = "0.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+byteorder = "1.5"
+encoding_rs = "0.8"
+unicode-segmentation = "1.13"
+unicode-normalization = "0.1"
+unicode-linebreak = "0.1"
+hypher = "0.1"
+rustybuzz = "0.20"
+ttf-parser = "0.25"
+fontdb = "0.24"
+tiny-skia = "0.12"
+pdf-writer = "0.15"
+subsetter = "0.2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "bmp", "gif"] }
+quick-xml = { version = "0.42", features = ["serialize"] }
+zip = { version = "9.9", default-features = false, features = ["deflate"] }
+clap = { version = "4.6", features = ["derive"] }
+eframe = "0.37"
+egui = "0.37"
+rfd = "0.18"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

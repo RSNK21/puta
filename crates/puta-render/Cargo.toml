@@ -1,0 +1,17 @@
+[package]
+name = "puta-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+puta-core.workspace = true
+puta-text.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+log.workspace = true
+tiny-skia.workspace = true
+pdf-writer.workspace = true
+subsetter.workspace = true
+image.workspace = true
+ttf-parser.workspace = true
