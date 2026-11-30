@@ -52,6 +52,7 @@ clap = { version = "4.6", features = ["derive"] }
 eframe = "0.37"
 egui = "0.37"
 rfd = "0.18"
+indd = { git = "https://github.com/storytold/indd-utils", rev = "368a72e486749bf9689857d6fdc85292ebe017aa" }
 
 [profile.release]
 lto = "thin"
