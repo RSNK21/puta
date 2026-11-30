@@ -1,0 +1,496 @@
+# Parsed from https://print.wiki/data/paper-sizes/ (columns: name, series, mm, in)
+4A0	A	1682 x 2378	66.22 x 93.62
+2A0	A	1189 x 1682	46.81 x 66.22
+A0+	A	914 x 1292	35.98 x 50.87
+A0	A	841 x 1189	33.11 x 46.81
+A1+	A	609 x 914	23.98 x 35.98
+A1	A	594 x 841	23.39 x 33.11
+A2	A	420 x 594	16.54 x 23.39
+A3+	A	329 x 483	12.95 x 19.02
+A3	A	297 x 420	11.69 x 16.54
+A4	A	210 x 297	8.27 x 11.69
+A5	A	148 x 210	5.83 x 8.27
+A6	A	105 x 148	4.13 x 5.83
+A7	A	74 x 105	2.91 x 4.13
+A8	A	52 x 74	2.05 x 2.91
+A9	A	37 x 52	1.46 x 2.05
+A10	A	26 x 37	1.02 x 1.46
+A11	A	18 x 26	0.71 x 1.02
+A12	A	13 x 18	0.51 x 0.71
+Arch A	Architectural	229 x 305	9.02 x 12.01
+Arch B	Architectural	305 x 457	12.01 x 17.99
+Arch C	Architectural	457 x 610	17.99 x 24.02
+Arch D	Architectural	610 x 914	24.02 x 35.98
+Arch E2	Architectural	660 x 965	25.98 x 37.99
+Arch E3	Architectural	686 x 991	27.01 x 39.02
+Arch E1	Architectural	762 x 1067	30.00 x 42.01
+Arch E	Architectural	914 x 1219	35.98 x 47.99
+B0+	B	1020 x 1440	40.16 x 56.69
+B0	B	1000 x 1414	39.37 x 55.67
+B1+	B	720 x 1020	28.35 x 40.16
+B1	B	707 x 1000	27.83 x 39.37
+B2	B	500 x 707	19.69 x 27.83
+B3	B	353 x 500	13.90 x 19.69
+B4	B	250 x 353	9.84 x 13.90
+B5	B	176 x 250	6.93 x 9.84
+B6	B	125 x 176	4.92 x 6.93
+B7	B	88 x 125	3.46 x 4.92
+B8	B	62 x 88	2.44 x 3.46
+B9	B	44 x 62	1.73 x 2.44
+B10	B	31 x 44	1.22 x 1.73
+B11	B	22 x 31	0.87 x 1.22
+B12	B	15 x 22	0.59 x 0.87
+B13	B	11 x 15	0.43 x 0.59
+1 Sheet	Billboard	508 x 762	20.00 x 30.00
+2 Sheet	Billboard	762 x 1016	30.00 x 40.00
+4 Sheet	Billboard	1016 x 1524	40.00 x 60.00
+6 Sheet	Billboard	1200 x 1800	47.24 x 70.87
+8 Sheet	Billboard	2032 x 1524	80.00 x 60.00
+12 Sheet	Billboard	3048 x 1524	120.00 x 60.00
+16 Sheet	Billboard	2032 x 3048	80.00 x 120.00
+32 Sheet	Billboard	4064 x 3048	160.00 x 120.00
+48 Sheet	Billboard	6096 x 3048	240.00 x 120.00
+64 Sheet	Billboard	8128 x 3048	320.00 x 120.00
+96 Sheet	Billboard	12192 x 3048	480.00 x 120.00
+12mo	Books	127 x 187.3	5.00 x 7.37
+18mo	Books	114 x 178	4.49 x 7.01
+16mo	Books	101.6 x 171.4	4.00 x 6.75
+48mo	Books	75 x 125	2.95 x 4.92
+24mo	Books	108 x 175	4.25 x 6.89
+64mo	Books	63.5 x 95	2.50 x 3.74
+32mo	Books	95 x 140	3.74 x 5.51
+Mass Market Paperback	Books	107 x 178	4.21 x 7.01
+A Format	Books	110 x 178	4.33 x 7.01
+B Format	Books	130 x 198	5.12 x 7.80
+Foolscap Octavo	Books	134 x 203	5.28 x 7.99
+C Format	Books	135 x 216	5.31 x 8.50
+Crown Octavo	Books	136 x 186	5.35 x 7.32
+Demy Octavo	Books	138 x 216	5.43 x 8.50
+Trade Paperback	Books	152 x 230	5.98 x 9.06
+Royal Octavo	Books	152 x 235	5.98 x 9.25
+Imperial Octavo	Books	178 x 254	7.01 x 10.00
+Super Octavo	Books	178 x 279	7.01 x 10.98
+Quarto	Books	203 x 254	7.99 x 10.00
+Folio	Books	216 x 330	8.50 x 12.99
+Hardcover	Books	216 x 330	8.50 x 12.99
+Medium	Books	229 x 305	9.02 x 12.01
+Royal	Books	254 x 381	10.00 x 15.00
+Super Royal	Books	279 x 444	10.98 x 17.48
+Atlas	Books	381 x 533	15.00 x 20.98
+Double Demy	Books	444 x 572	17.48 x 22.52
+Elephant	Books	584 x 711	22.99 x 27.99
+Double Elephant	Books	679 x 1016	26.73 x 40.00
+Iran	Business Cards	85 x 48	3.35 x 1.89
+United Kingdom	Business Cards	85 x 55	3.35 x 2.17
+European	Business Cards	85 x 55	3.35 x 2.17
+ISO 216	Business Cards	85 x 55	3.35 x 2.17
+ISO 7810 ID-1	Business Cards	85.60 x 53.98	3.37 x 2.13
+Singapore	Business Cards	88.9 x 50.8	3.50 x 2.00
+India	Business Cards	89 x 51	3.50 x 2.01
+US / Canada	Business Cards	89 x 51	3.50 x 2.01
+Taiwan	Business Cards	90 x 54	3.54 x 2.13
+China	Business Cards	90 x 54	3.54 x 2.13
+Australia	Business Cards	90 x 55	3.54 x 2.17
+Hong Kong	Business Cards	90 x 54	3.54 x 2.13
+New Zealand	Business Cards	90 x 55	3.54 x 2.17
+Hungary	Business Cards	90 x 50	3.54 x 1.97
+Scandinavia	Business Cards	90 x 55	3.54 x 2.17
+Japan	Business Cards	91 x 55	3.58 x 2.17
+C0	C	917 x 1297	36.10 x 51.06
+C1	C	648 x 917	25.51 x 36.10
+C2	C	458 x 648	18.03 x 25.51
+C3	C	324 x 458	12.76 x 18.03
+C4	C	229 x 324	9.02 x 12.76
+C5	C	162 x 229	6.38 x 9.02
+C6	C	114 x 162	4.49 x 6.38
+C7	C	81 x 114	3.19 x 4.49
+C8	C	57 x 81	2.24 x 3.19
+C9	C	40 x 57	1.57 x 2.24
+C10	C	28 x 40	1.10 x 1.57
+C11	C	22 x 31	0.87 x 1.22
+C12	C	15 x 22	0.59 x 0.87
+P1	Canadian	560 x 860	22.05 x 33.86
+P2	Canadian	430 x 560	16.93 x 22.05
+P3	Canadian	280 x 430	11.02 x 16.93
+P4	Canadian	215 x 280	8.46 x 11.02
+P5	Canadian	140 x 215	5.51 x 8.46
+P6	Canadian	107 x 140	4.21 x 5.51
+P7	Canadian	55 x 140	2.17 x 5.51
+P8	Canadian	55 x 70	2.17 x 2.76
+P9	Canadian	25 x 70	0.98 x 2.76
+P10	Canadian	25 x 35	0.98 x 1.38
+D0	Chinese	764 x 1064	30.08 x 41.89
+D1	Chinese	532 x 760	20.94 x 29.92
+D2	Chinese	380 x 528	14.96 x 20.79
+D3	Chinese	264 x 376	10.39 x 14.80
+D4	Chinese	188 x 260	7.40 x 10.24
+D5	Chinese	130 x 184	5.12 x 7.24
+D6	Chinese	92 x 126	3.62 x 4.96
+RD0	Chinese	787 x 1092	30.98 x 42.99
+RD1	Chinese	546 x 787	21.50 x 30.98
+RD2	Chinese	393 x 546	15.47 x 21.50
+RD3	Chinese	273 x 393	10.75 x 15.47
+RD4	Chinese	196 x 273	7.72 x 10.75
+RD5	Chinese	136 x 196	5.35 x 7.72
+RD6	Chinese	98 x 136	3.86 x 5.35
+1/2 pliego	Columbian	500 x 700	19.69 x 27.56
+1/4 pliego	Columbian	350 x 500	13.78 x 19.69
+1/8 pliego	Columbian	250 x 350	9.84 x 13.78
+Carta	Columbian	216 x 279	8.50 x 10.98
+Oficio	Columbian	216 x 340	8.50 x 13.39
+Extra Tabloide	Columbian	304 x 457	11.97 x 17.99
+Pliego	Columbian	700 x 1000	27.56 x 39.37
+ANSI A (Engineering)	Engineering	216 x 279	8.50 x 10.98
+ANSI B (Engineering)	Engineering	279 x 432	10.98 x 17.01
+ANSI C (Engineering)	Engineering	432 x 559	17.01 x 22.01
+ANSI D (Engineering)	Engineering	559 x 864	22.01 x 34.02
+ANSI E (Engineering)	Engineering	864 x 1118	34.02 x 44.02
+ANSI F (Engineering)	Engineering	610 x 914	24.02 x 35.98
+ANSI G (Engineering)	Engineering	914 x 1219	35.98 x 47.99
+ANSI H (Engineering)	Engineering	1219 x 1829	47.99 x 72.01
+ANSI J (Engineering)	Engineering	1524 x 2438	60.00 x 95.98
+ANSI K (Engineering)	Engineering	2438 x 3048	95.98 x 120.00
+Cloche	French	300 x 400	11.81 x 15.75
+Pot, écolier	French	310 x 400	12.20 x 15.75
+Demi-raisin	French	325 x 500	12.80 x 19.69
+Tellière	French	340 x 440	13.39 x 17.32
+Couronne écriture	French	360 x 360	14.17 x 14.17
+Roberto	French	390 x 500	15.35 x 19.69
+Écu	French	400 x 520	15.75 x 20.47
+Coquille	French	440 x 560	17.32 x 22.05
+Carré	French	450 x 560	17.72 x 22.05
+Cavalier	French	460 x 620	18.11 x 24.41
+Raisin	French	500 x 650	19.69 x 25.59
+Jésus	French	560 x 760	22.05 x 29.92
+Soleil	French	600 x 800	23.62 x 31.50
+Colombier affiche	French	600 x 800	23.62 x 31.50
+Colombier commercial	French	630 x 900	24.80 x 35.43
+Double Raisin	French	650 x 1000	25.59 x 39.37
+Petit Aigle	French	700 x 940	27.56 x 37.01
+Grand Aigle	French	750 x 1050	29.53 x 41.34
+Grand Monde	French	900 x 1260	35.43 x 49.61
+Univers	French	1000 x 1130	39.37 x 44.49
+DIN A0	German	841 x 1189	33.11 x 46.81
+DIN A1	German	594 x 841	23.39 x 33.11
+DIN A10	German	26 x 37	1.02 x 1.46
+DIN A2	German	420 x 594	16.54 x 23.39
+DIN A3	German	297 x 420	11.69 x 16.54
+DIN A4	German	210 x 297	8.27 x 11.69
+DIN A5	German	148 x 210	5.83 x 8.27
+DIN A6	German	105 x 148	4.13 x 5.83
+DIN A7	German	74 x 105	2.91 x 4.13
+DIN A8	German	52 x 74	2.05 x 2.91
+DIN A9	German	37 x 52	1.46 x 2.05
+DIN B0	German	1000 x 1414	39.37 x 55.67
+DIN B1	German	707 x 1000	27.83 x 39.37
+DIN B10	German	31 x 44	1.22 x 1.73
+DIN B2	German	500 x 707	19.69 x 27.83
+DIN B3	German	353 x 500	13.90 x 19.69
+DIN B4	German	250 x 353	9.84 x 13.90
+DIN B5	German	176 x 250	6.93 x 9.84
+DIN B6	German	125 x 176	4.92 x 6.93
+DIN B7	German	88 x 125	3.46 x 4.92
+DIN B8	German	62 x 88	2.44 x 3.46
+DIN B9	German	44 x 62	1.73 x 2.44
+DIN C0	German	917 x 1297	36.10 x 51.06
+DIN C1	German	648 x 917	25.51 x 36.10
+DIN C10	German	28 x 40	1.10 x 1.57
+DIN C2	German	458 x 648	18.03 x 25.51
+DIN C3	German	324 x 458	12.76 x 18.03
+DIN C4	German	229 x 324	9.02 x 12.76
+DIN C5	German	162 x 229	6.38 x 9.02
+DIN C6	German	114 x 162	4.49 x 6.38
+DIN C7	German	81 x 114	3.19 x 4.49
+DIN C8	German	57 x 81	2.24 x 3.19
+DIN C9	German	40 x 57	1.57 x 2.24
+DIN Lang	German	99 x 210	3.90 x 8.27
+Indian Foolscap	Indian	203 x 330	7.99 x 12.99
+Indian Letter	Indian	216 x 279	8.50 x 10.98
+Indian Legal	Indian	216 x 356	8.50 x 14.02
+Indian Ledger	Indian	279 x 432	10.98 x 17.01
+Indian Demy	Indian	445 x 572	17.52 x 22.52
+Indian Medium	Indian	457 x 584	17.99 x 22.99
+Indian Super Royal	Indian	483 x 686	19.02 x 27.01
+Indian Royal	Indian	508 x 635	20.00 x 25.00
+Indian Imperial	Indian	559 x 762	22.01 x 30.00
+Indian Double Demy	Indian	572 x 902	22.52 x 35.51
+B4	International Envelope	250 x 353	9.84 x 13.90
+B7	International Envelope	88 x 125	3.46 x 4.92
+B8	International Envelope	62 x 88	2.44 x 3.46
+B9	International Envelope	44 x 62	1.73 x 2.44
+B10	International Envelope	31 x 44	1.22 x 1.73
+C0	International Envelope	917 x 1297	36.10 x 51.06
+C1	International Envelope	648 x 917	25.51 x 36.10
+C2	International Envelope	458 x 648	18.03 x 25.51
+C3	International Envelope	324 x 458	12.76 x 18.03
+C4	International Envelope	229 x 324	9.02 x 12.76
+C6/C5	International Envelope	114 x 229	4.49 x 9.02
+C7	International Envelope	81 x 114	3.19 x 4.49
+C7/C6	International Envelope	81 x 162	3.19 x 6.38
+C8	International Envelope	57 x 81	2.24 x 3.19
+C9	International Envelope	40 x 57	1.57 x 2.24
+C10	International Envelope	28 x 40	1.10 x 1.57
+E0	International Envelope	879 x 1241	34.61 x 48.86
+E1	International Envelope	620 x 879	24.41 x 34.61
+E2	International Envelope	438 x 620	17.24 x 24.41
+E3	International Envelope	310 x 438	12.20 x 17.24
+E4	International Envelope	280 x 400	11.02 x 15.75
+E4	International Envelope	280 x 400	11.02 x 15.75
+E5	International Envelope	220 x 310	8.66 x 12.20
+E8	International Envelope	78 x 110	3.07 x 4.33
+E9	International Envelope	55 x 78	2.17 x 3.07
+R0	International Envelope	114 x 229	4.49 x 9.02
+R1	International Envelope	114 x 229	4.49 x 9.02
+R2	International Envelope	114 x 229	4.49 x 9.02
+R3	International Envelope	114 x 229	4.49 x 9.02
+R4	International Envelope	114 x 229	4.49 x 9.02
+R5	International Envelope	114 x 229	4.49 x 9.02
+R6	International Envelope	114 x 229	4.49 x 9.02
+R7	International Envelope	81 x 114	3.19 x 4.49
+R8	International Envelope	82 x 114	3.23 x 4.49
+R9	International Envelope	98 x 139	3.86 x 5.47
+X0	International Envelope	120 x 235	4.72 x 9.25
+X1	International Envelope	114 x 162	4.49 x 6.38
+X2	International Envelope	114 x 162	4.49 x 6.38
+X3	International Envelope	114 x 162	4.49 x 6.38
+X4	International Envelope	114 x 162	4.49 x 6.38
+X5	International Envelope	114 x 162	4.49 x 6.38
+X6	International Envelope	114 x 162	4.49 x 6.38
+X7	International Envelope	81 x 114	3.19 x 4.49
+X8	International Envelope	82 x 114	3.23 x 4.49
+X9	International Envelope	98 x 139	3.86 x 5.47
+Chūban	Japanese	257 x 364	10.12 x 14.33
+Demy	Japanese	265 x 390	10.43 x 15.35
+Double Demy	Japanese	265 x 382	10.43 x 15.04
+Hanshi	Japanese	273 x 394	10.75 x 15.51
+JIS B0	Japanese	1030 x 1456	40.55 x 57.32
+JIS B1	Japanese	728 x 1030	28.66 x 40.55
+JIS B2	Japanese	515 x 728	20.28 x 28.66
+JIS B3	Japanese	364 x 515	14.33 x 20.28
+JIS B11	Japanese	263 x 370	10.35 x 14.57
+JIS B4	Japanese	257 x 364	10.12 x 14.33
+JIS B5	Japanese	182 x 257	7.17 x 10.12
+JIS B12	Japanese	182 x 257	7.17 x 10.12
+JIS B6	Japanese	128 x 182	5.04 x 7.17
+JIS B7	Japanese	91 x 128	3.58 x 5.04
+JIS B8	Japanese	64 x 91	2.52 x 3.58
+JIS B9	Japanese	45 x 64	1.77 x 2.52
+JIS B10	Japanese	32 x 45	1.26 x 1.77
+Kiku	Japanese	195 x 270	7.68 x 10.63
+Koban	Japanese	257 x 182	10.12 x 7.17
+Kyōma	Japanese	270 x 390	10.63 x 15.35
+Mino	Japanese	220 x 300	8.66 x 11.81
+Mutsu	Japanese	330 x 420	12.99 x 16.54
+Ōban	Japanese	385 x 545	15.16 x 21.46
+Yotsugiri	Japanese	270 x 378	10.63 x 14.88
+Berliner	Newspaper	315 x 470	12.40 x 18.50
+Broadsheet	Newspaper	375 x 600	14.76 x 23.62
+Canadian Tabloid	Newspaper	279 x 432	10.98 x 17.01
+Ciner	Newspaper	350 x 500	13.78 x 19.69
+Compact	Newspaper	229 x 300	9.02 x 11.81
+Financial Times	Newspaper	290 x 380	11.42 x 14.96
+Globe and Mail	Newspaper	279 x 432	10.98 x 17.01
+Le Monde	Newspaper	290 x 380	11.42 x 14.96
+New York Times	Newspaper	305 x 457	12.01 x 17.99
+Nordisch	Newspaper	400 x 570	15.75 x 22.44
+Norwegian Tabloid	Newspaper	280 x 400	11.02 x 15.75
+Rhenish	Newspaper	350 x 500	13.78 x 19.69
+South African Broadsheet	Newspaper	315 x 500	12.40 x 19.69
+Süddeutsche Zeitung	Newspaper	400 x 570	15.75 x 22.44
+Swiss	Newspaper	320 x 475	12.60 x 18.70
+Tabloid	Newspaper	280 x 430	11.02 x 16.93
+US Broadsheet	Newspaper	381 x 533	15.00 x 20.98
+Wall Street Journal	Newspaper	305 x 610	12.01 x 24.02
+44L	Photographic	1829 x 2743	72.01 x 107.99
+30L	Photographic	1524 x 2286	60.00 x 90.00
+24L	Photographic	1219 x 1829	47.99 x 72.01
+22L	Photographic	1118 x 1676	44.02 x 65.98
+44R	Photographic	1118 x 1626	44.02 x 64.02
+20L	Photographic	1016 x 1524	40.00 x 60.00
+16L	Photographic	813 x 1219	32.01 x 47.99
+30R	Photographic	762 x 1016	30.00 x 40.00
+14L	Photographic	711 x 1067	27.99 x 42.01
+12L	Photographic	610 x 914	24.02 x 35.98
+24R	Photographic	610 x 762	24.02 x 30.00
+11L	Photographic	559 x 838	22.01 x 32.99
+22R	Photographic	559 x 686	22.01 x 27.01
+10L	Photographic	508 x 762	20.00 x 30.00
+20R	Photographic	508 x 610	20.00 x 24.02
+16R	Photographic	406 x 508	15.98 x 20.00
+8L	Photographic	406 x 610	15.98 x 24.02
+14R	Photographic	356 x 457	14.02 x 17.99
+12R	Photographic	305 x 381	12.01 x 15.00
+6L	Photographic	305 x 457	12.01 x 17.99
+11R	Photographic	279 x 356	10.98 x 14.02
+10R	Photographic	254 x 305	10.00 x 12.01
+5L	Photographic	254 x 381	10.00 x 15.00
+4L	Photographic	203 x 305	7.99 x 12.01
+8R	Photographic	203 x 254	7.99 x 10.00
+3L	Photographic	178 x 254	7.01 x 10.00
+6R	Photographic	152 x 203	5.98 x 7.99
+2L	Photographic	127 x 178	5.00 x 7.01
+5R	Photographic	127 x 178	5.00 x 7.01
+4R	Photographic	102 x 152	4.02 x 5.98
+3R	Photographic	89 x 127	3.50 x 5.00
+2R	Photographic	64 x 89	2.52 x 3.50
+JIS B0	Photographic	1030 x 1456	40.55 x 57.32
+JIS B1	Photographic	728 x 1030	28.66 x 40.55
+JIS B2	Photographic	515 x 728	20.28 x 28.66
+JIS B3	Photographic	364 x 515	14.33 x 20.28
+JIS B4	Photographic	257 x 364	10.12 x 14.33
+JIS B5	Photographic	182 x 257	7.17 x 10.12
+JIS B6	Photographic	128 x 182	5.04 x 7.17
+JIS B7	Photographic	91 x 128	3.58 x 5.04
+JIS B8	Photographic	64 x 91	2.52 x 3.58
+JIS B9	Photographic	45 x 64	1.77 x 2.52
+JIS B10	Photographic	32 x 45	1.26 x 1.77
+KDG	Photographic	102 x 136	4.02 x 5.35
+LW	Photographic	89 x 133	3.50 x 5.24
+Passport	Photographic	88 x 125	3.46 x 4.92
+S10R	Photographic	254 x 381	10.00 x 15.00
+S11R	Photographic	279 x 432	10.98 x 17.01
+S12R	Photographic	305 x 457	12.01 x 17.99
+S14R	Photographic	356 x 533	14.02 x 20.98
+S16R	Photographic	406 x 610	15.98 x 24.02
+S20R	Photographic	508 x 762	20.00 x 30.00
+S22R	Photographic	559 x 838	22.01 x 32.99
+S24R	Photographic	610 x 914	24.02 x 35.98
+S30R	Photographic	762 x 1143	30.00 x 45.00
+S44R	Photographic	1118 x 1676	44.02 x 65.98
+S8R	Photographic	203 x 305	7.99 x 12.01
+3x4	Postcard	76 x 102	2.99 x 4.02
+4x6	Postcard	102 x 152	4.02 x 5.98
+4.25x5.5	Postcard	108 x 140	4.25 x 5.51
+4.25x6	Postcard	108 x 152	4.25 x 5.98
+5x7	Postcard	127 x 178	5.00 x 7.01
+5.5x8.5	Postcard	140 x 216	5.51 x 8.50
+6x11	Postcard	152 x 279	5.98 x 10.98
+6x9	Postcard	152 x 229	5.98 x 9.02
+6.5x9.5	Postcard	165 x 241	6.50 x 9.49
+11x17	Poster	279 x 432	10.98 x 17.01
+12x36	Poster	305 x 914	12.01 x 35.98
+12x28	Poster	305 x 711	12.01 x 27.99
+12x18	Poster	305 x 457	12.01 x 17.99
+18x24	Poster	457 x 610	17.99 x 24.02
+20x16	Poster	508 x 406	20.00 x 15.98
+22x28	Poster	559 x 711	22.01 x 27.99
+24x36	Poster	610 x 914	24.02 x 35.98
+25x39	Poster	635 x 991	25.00 x 39.02
+48x72	Poster	1219 x 1829	47.99 x 72.01
+81x81	Poster	2057 x 2057	80.98 x 80.98
+A0U	RAW	880 x 1230	34.65 x 48.43
+A1U	RAW	625 x 880	24.61 x 34.65
+A2U	RAW	450 x 625	17.72 x 24.61
+A3U	RAW	330 x 450	12.99 x 17.72
+A4U	RAW	240 x 330	9.45 x 12.99
+RA0	RAW	860 x 1220	33.86 x 48.03
+RA1	RAW	610 x 860	24.02 x 33.86
+RA2	RAW	430 x 610	16.93 x 24.02
+RA3	RAW	305 x 430	12.01 x 16.93
+RA4	RAW	215 x 305	8.46 x 12.01
+SRA0	RAW	900 x 1280	35.43 x 50.39
+SRA1	RAW	640 x 900	25.20 x 35.43
+SRA1+	RAW	660 x 920	25.98 x 36.22
+SRA2	RAW	450 x 640	17.72 x 25.20
+SRA2+	RAW	480 x 650	18.90 x 25.59
+SRA3	RAW	320 x 450	12.60 x 17.72
+SRA3+	RAW	320 x 460	12.60 x 18.11
+SRA3++	RAW	320 x 464	1.26 x 18.27
+SRA4	RAW	225 x 320	8.86 x 12.60
+Accounting-Light	Russian	210 x 297	8.27 x 11.69
+Lightened	Russian	210 x 297	8.27 x 11.69
+Accounting-Heavy	Russian	210 x 297	8.27 x 11.69
+Heavy	Russian	210 x 297	8.27 x 11.69
+Light	Russian	210 x 297	8.27 x 11.69
+Medium	Russian	210 x 297	8.27 x 11.69
+Super Heavy	Russian	297 x 420	11.69 x 16.54
+Geological Map	Specialist	660 x 965	25.98 x 37.99
+Aeronautical Chart	Specialist	510 x 760	20.08 x 29.92
+Maritime Chart	Specialist	650 x 1020	25.59 x 40.16
+Atlas	Traditional British	660 x 864	25.98 x 34.02
+Columbian	Traditional British	648 x 876	25.51 x 34.49
+Double Demy	Traditional British	572 x 902	22.52 x 35.51
+Double Elephant	Traditional British	679 x 1016	26.73 x 40.00
+Dukes	Traditional British	210 x 297	8.27 x 11.69
+Elephant	Traditional British	584 x 711	22.99 x 27.99
+Foolscap	Traditional British	203 x 330	7.99 x 12.99
+Imperial	Traditional British	559 x 762	22.01 x 30.00
+Kings	Traditional British	148 x 210	5.83 x 8.27
+Medium	Traditional British	457 x 584	17.99 x 22.99
+Princess	Traditional British	105 x 148	4.13 x 5.83
+Quarto	Traditional British	203 x 254	7.99 x 10.00
+Royal	Traditional British	508 x 635	20.00 x 25.00
+Super Royal	Traditional British	483 x 686	19.02 x 27.01
+ANSI A	US	216 x 279	8.50 x 10.98
+ANSI B	US	279 x 432	10.98 x 17.01
+ANSI C	US	432 x 559	17.01 x 22.01
+ANSI D	US	559 x 864	22.01 x 34.02
+ANSI E	US	864 x 1118	34.02 x 44.02
+Antiquarian	US	787 x 1346	30.98 x 52.99
+Arch A	US	229 x 305	9.02 x 12.01
+Arch B	US	305 x 457	12.01 x 17.99
+Arch C	US	457 x 610	17.99 x 24.02
+Arch D	US	610 x 914	24.02 x 35.98
+Arch E	US	914 x 1219	35.98 x 47.99
+Arch E1	US	762 x 1067	30.00 x 42.01
+Arch E2	US	660 x 965	25.98 x 37.99
+Arch E3	US	686 x 991	27.01 x 39.02
+Atlas	US	660 x 864	25.98 x 34.02
+Broadsheet	US	572 x 724	22.52 x 28.50
+Cartridge	US	533 x 660	20.98 x 25.98
+Columbian	US	648 x 876	25.51 x 34.49
+Crown	US	381 x 508	15.00 x 20.00
+Demy	US	445 x 572	17.52 x 22.52
+Double Demy	US	572 x 902	22.52 x 35.51
+Double Elephant	US	679 x 1016	26.73 x 40.00
+Double Large Post	US	838 x 1067	32.99 x 42.01
+Elephant	US	584 x 711	22.99 x 27.99
+Emperor	US	1219 x 1829	47.99 x 72.01
+Executive	US	184 x 267	7.24 x 10.51
+Extra Pinched Post	US	375 x 495	14.76 x 19.49
+Foolscap	US	203 x 330	7.99 x 12.99
+Government-Legal	US	216 x 330	8.50 x 12.99
+Government-Letter	US	203 x 267	7.99 x 10.51
+Grand Eagle	US	1067 x 1524	42.01 x 60.00
+Imperial	US	559 x 762	22.01 x 30.00
+Junior Legal	US	127 x 203	5.00 x 7.99
+Large Post	US	419 x 533	16.50 x 20.98
+Ledger	US	279 x 432	10.98 x 17.01
+Legal	US	216 x 356	8.50 x 14.02
+Letter	US	216 x 279	8.50 x 10.98
+Medium	US	457 x 584	17.99 x 22.99
+Pinched Post	US	375 x 470	14.76 x 18.50
+Post	US	394 x 489	15.51 x 19.25
+Princess	US	546 x 711	21.50 x 27.99
+Quad Demy	US	902 x 1143	35.51 x 45.00
+Royal	US	508 x 635	20.00 x 25.00
+Royal Octavo	US	165 x 254	6.50 x 10.00
+Statement	US	140 x 216	5.51 x 8.50
+Super B	US	330 x 483	12.99 x 19.02
+Super Royal	US	483 x 686	19.02 x 27.01
+Tabloid	US	279 x 432	10.98 x 17.01
+7	US Envelope	171 x 241	6.73 x 9.49
+9	US Envelope	229 x 324	9.02 x 12.76
+10	US Envelope	241 x 356	9.49 x 14.02
+11	US Envelope	279 x 324	10.98 x 12.76
+12	US Envelope	279 x 381	10.98 x 15.00
+14	US Envelope	292 x 406	11.50 x 15.98
+10 x 13 Clasp	US Envelope	254 x 330	10.00 x 12.99
+6 1/4	US Envelope	152 x 191	5.98 x 7.52
+6 3/4	US Envelope	165 x 241	6.50 x 9.49
+6 x 9 Clasp	US Envelope	152 x 229	5.98 x 9.02
+7 3/4 (Monarch)	US Envelope	191 x 267	7.52 x 10.51
+8 5/8	US Envelope	219 x 312	8.62 x 12.28
+9 x 12 Clasp	US Envelope	229 x 305	9.02 x 12.01
+A-10	US Envelope	159 x 244	6.26 x 9.61
+A-2 (Lady Grey)	US Envelope	111 x 146	4.37 x 5.75
+A-6	US Envelope	121 x 165	4.76 x 6.50
+A-7	US Envelope	133 x 184	5.24 x 7.24
+A-8	US Envelope	140 x 205	5.51 x 8.07
+A-9 (Diplomat)	US Envelope	145 x 216	5.71 x 8.50
+Announcement	US Envelope	92 x 165	3.62 x 6.50
+Baronial	US Envelope	98 x 152	3.86 x 5.98
+Booklet	US Envelope	152 x 229	5.98 x 9.02
+Catalog	US Envelope	152 x 229	5.98 x 9.02
+Commercial	US Envelope	98 x 225	3.86 x 8.86
+Square	US Envelope	216 x 216	8.50 x 8.50

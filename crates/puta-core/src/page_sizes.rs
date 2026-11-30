@@ -5,7 +5,8 @@ use std::sync::OnceLock;
 static RAW: &str = include_str!("../../../data/page-sizes.json");
 static CATALOGUE: OnceLock<Vec<PageSize>> = OnceLock::new();
 
-/// One named page (trim) size from the catalogue. Portrait orientation.
+/// One named page (trim) size from the catalogue, in the orientation it is
+/// usually quoted (mostly portrait; lookups ignore orientation).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PageSize {
@@ -13,7 +14,8 @@ pub struct PageSize {
     pub id: String,
     /// Display name, e.g. `1/8 Demy (Octavo)`.
     pub name: String,
-    /// Family: `iso`, `us`, `book-uk-india`, `trade`, `magazine`, `newspaper`, `envelope`, `misc`.
+    /// Family, e.g. `iso`, `us`, `book-uk-india`, `trade`, `newspaper`, `envelope`,
+    /// `photo`, `japanese`, `chinese`, `french`, `business-card`, `misc`.
     pub family: String,
     /// Width in points.
     pub width_pt: f64,
@@ -71,13 +73,15 @@ fn family_rank(f: &str) -> u8 {
         "newspaper" => 4,
         "magazine" => 5,
         "envelope" => 6,
+        "misc" => 8,
         _ => 7,
     }
 }
 
 /// Entries whose size matches `w_pt` × `h_pt` within `tolerance_pt`, in either
 /// orientation. Results are ordered best first: same orientation, then standard
-/// families before application presets (`misc`), then smallest error, then file order.
+/// families before regional/specialist ones and application presets (`misc`),
+/// then smallest error, then file order.
 pub fn find_by_dimensions(w_pt: f64, h_pt: f64, tolerance_pt: f64) -> Vec<&'static PageSize> {
     let mut hits: Vec<(bool, u8, f64, usize, &'static PageSize)> = Vec::new();
     for (i, p) in all().iter().enumerate() {
@@ -147,5 +151,48 @@ mod tests {
         assert!(by_id("india-demy-1-8-mm").is_some());
         assert!(find_by_dimensions(1.0, 1.0, 0.5).is_empty());
         assert!(by_family("us").iter().any(|p| p.id == "letter"));
+    }
+
+    #[test]
+    fn print_wiki_merge() {
+        const PW: &str = "https://print.wiki/data/paper-sizes/";
+        for fam in [
+            "photo",
+            "billboard",
+            "chinese",
+            "japanese",
+            "french",
+            "canadian",
+            "colombian",
+            "engineering",
+            "postcard",
+            "business-card",
+        ] {
+            assert!(!by_family(fam).is_empty(), "family {fam} missing");
+        }
+        assert!(all().len() > 600);
+        // Indian sheets and folds (inch-exact).
+        let size = |id: &str| {
+            let p = by_id(id).unwrap_or_else(|| panic!("{id} missing"));
+            (p.width_pt, p.height_pt)
+        };
+        assert_eq!(size("indian-demy"), (1260.0, 1620.0));
+        assert_eq!(size("indian-medium"), (1296.0, 1656.0));
+        assert_eq!(size("indian-demy-1-8"), (405.0, 630.0));
+        assert_eq!(size("indian-royal-1-4"), (720.0, 900.0));
+        assert_eq!(size("indian-letter"), (612.0, 792.0));
+        assert_eq!(by_id("indian-demy-1-8").unwrap().source, PW);
+        // Regional sizes are found but standard families still rank first.
+        assert_eq!(best_match(612.0, 792.0, 0.5).unwrap().id, "letter");
+        assert!(find_by_dimensions(612.0, 792.0, 0.5)
+            .iter()
+            .any(|p| p.id == "indian-letter"));
+        // Disagreements: print.wiki wins and the old value is noted.
+        let dd = by_id("sheet-double-demy").unwrap();
+        assert_eq!(dd.height_pt, 2556.0);
+        assert!(dd.notes.contains("Previously 571.5x889 mm"));
+        // Agreeing recalled entries are untouched.
+        assert!(by_id("a4").unwrap().source.contains("wikipedia"));
+        assert!(by_id("jis-b11").unwrap().width_mm < 30.0);
     }
 }

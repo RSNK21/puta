@@ -15,3 +15,9 @@ Runtime dependencies (linked via Cargo, not vendored):
 public paper/trim standards (ISO 216/269, ANSI, traditional British/Indian
 sheet sizes) and application preset sizes as facts; the source of each entry
 is recorded in its `source` field. See `docs/research/page-sizes.md` for caveats.
+
+Rows whose `source` is https://print.wiki/data/paper-sizes/ were merged from
+the print.wiki "Paper Sizes" chart (Wiki Team, reviewed 2026-11-22) by
+`data/merge_print_wiki.py`; `data/sources/print-wiki-paper-sizes.tsv` is the
+parsed snapshot (format name, series, mm, in). Only the dimensions, which are
+facts, are used; credit to print.wiki.
