@@ -1,0 +1,728 @@
+# Anu 6 (Anu Script Manager: Hemalatha, Priyanka, Padmini, Tikkana, Pothana...) glyph table: legacy bytes -> Unicode Telugu.
+# Source: "Unicode to Non Unicode (unicodetononunicode.com)", Anu font mapping table, CC BY 4.0,
+# https://unicodetononunicode.com/data/anu-mapping.csv (790 forms). Converted by tools/gen-tables.mjs.
+# completeness: complete
+# Byte sequences listed for more than 1 form (first kept): 7D=ణ 23=న 7C=బ 3D B0=మ 81=ల 8E=ఱ F3=్ౘ్ FB=్ౙ 7E A1 AD=్ఝ 48 B1=క్ 4D 98=ఖ్ 51 B7=గ్ 84 A6 B9 B0=ఘ్ 4B 9F=చ్ 4B 8F 9F=ఛ్ 2A 98=జ్ 7E 9F AD=ఝ్ 5C 98=ట్ 7E 94 9F=ఠ్ 5F A3=డ్ 5F 8F A3=ఢ్ 7D 9F=ణ్ 60 9F=త్ 5E 8A A3=థ్ 5E A3=ద్ 5E 8F A3=ధ్ 3C A3=న్ 84 B9=ప్ 84 A6 B9=ఫ్ 83 98=బ్ 83 8F 98=భ్ 22 A3 B0=మ్ 86 9F B0=య్ 7E 9F=ర్ 8E 9F=ఱ్ 85 98=ల్ 88 98=ళ్ 22 A3=వ్ 89 98=శ్ 2B B9=ష్ 8B B9=స్ 82 B9 EC=హ్ 48 9B C6=క్ష 48 C6 EA=క్షా 48 F7 C6=క్షి 48 A9 C6=క్షీ E4 9B C6 BD=క్షు E4 9B C6 80=క్షూ 48 9B C6 24=క్షృ 48 9B C6 24 EC=క్షౄ EF 48 C6=క్షె F6 48 C6=క్షే EF 48 C6 E5=క్షై 48 C6 F9=క్షొ 48 C6 CB=క్షో 48 C6 D2=క్షౌ 48 C6 B1=క్ష్ 4E=శ్రీ 52=ష్ట్ర 47=స్త్ర
+4A	letter	అ
+50	letter	ఆ
+57	letter	ఇ
+44	letter	ఈ
+4C	letter	ఉ
+54	letter	ఊ
+7C B0 B0	letter	ఋ
+5A	letter	ఎ
+55	letter	ఏ
+58	letter	ఒ
+46	letter	ఓ
+4F	mod	ం
+27	literal	‘
+D1	literal	’
+27 27	literal	“
+D1 D1	literal	”
+7C B0 B6	letter	ౠ
+7E 4C	letter	ౡ
+53	letter	ఐ
+42	letter	ఔ
+3A	mod	ః
+96	mod	ఁ
+8C	sign	ా
+8D	sign	ి
+99	sign	ీ
+95	sign	ు
+AF	sign	ూ
+24	sign	ృ
+B3	sign	ె
+C0	sign	ే
+B8	sign	ొ
+CB	sign	ో
+D8	sign	ౖ
+B3 D8	sign	ై
+BA	sign	ౌ
+48	letter	క
+4D	letter	ఖ
+51	letter	గ
+84 A6 B0	letter	ఘ
+4B	letter	చ
+4B 8F	letter	ఛ
+2A	letter	జ
+7E AD	letter	ఝ
+3E	letter	ట
+5F	letter	డ
+5F 8F	letter	ఢ
+7D	letter	ణ
+60	letter	త
+5E 89	letter	థ
+5E	letter	ద
+23	letter	న
+84	letter	ప
+7C	letter	బ
+83 8F	letter	భ
+3D B0	letter	మ
+86	letter	య
+7E	letter	ర
+81	letter	ల
+89	letter	శ
+2B	letter	ష
+8B	letter	స
+82	letter	హ
+88	letter	ళ
+8E	letter	ఱ
+56	letter	ఙ
+26	letter	ఞ
+30	sign	౦
+31	sign	౧
+32	sign	౨
+33	sign	౩
+34	sign	౪
+35	sign	౫
+36	sign	౬
+37	sign	౭
+38	sign	౮
+39	sign	౯
+49	literal	।
+49 49	literal	॥
+84 A6	letter	ఫ
+5E 8F	letter	ధ
+48 9B	letter	క
+48 EA	letter	కా
+48 F7	letter	కి
+48 A9	letter	కీ
+E4 9B BD	letter	కు
+E4 9B 80	letter	కూ
+EF 48	letter	కె
+F6 48	letter	కే
+EF 48 E1	letter	కై
+48 F9	letter	కొ
+48 CB	letter	కో
+48 D2	letter	కౌ
+48 9B 4F	letter	కం
+48 9B 3A	letter	కః
+59	letter	ఖ
+4D EC	letter	ఖా
+64	letter	ఖి
+76	letter	ఖీ
+59 B0	letter	ఖు
+59 B6	letter	ఖూ
+4D FF	letter	ఖె
+4D E8	letter	ఖే
+4D FF E1	letter	ఖై
+4D E7	letter	ఖొ
+4D D5	letter	ఖో
+4D BA	letter	ఖౌ
+59 4F	letter	ఖం
+59 3A	letter	ఖః
+51 AE	letter	గ
+51 EA	letter	గా
+79	letter	గి
+77	letter	గీ
+51 AE B0	letter	గు
+51 AE B6	letter	గూ
+EF 51	letter	గె
+F6 51	letter	గే
+EF 51 E1	letter	గై
+51 F9	letter	గొ
+51 CB	letter	గో
+51 D2	letter	గౌ
+51 AE 4F	letter	గం
+51 AE 3A	letter	గః
+84 A6 AC B0	letter	ఘ
+84 A6 AC B6	letter	ఘా
+84 A6 B2 B0	letter	ఘి
+84 A6 D4 B0	letter	ఘీ
+84 A6 AC F2	letter	ఘు
+84 A6 AC FC	letter	ఘూ
+CC 84 A6 B0	letter	ఘె
+C0 84 A6 B0	letter	ఘే
+CC 84 A6 B0 D8	letter	ఘై
+84 A6 AC B0 E7	letter	ఘొ
+84 A6 AC B0 D5	letter	ఘో
+84 A6 AC B0 BF	letter	ఘౌ
+84 A6 AC B0 4F	letter	ఘం
+84 A6 AC B0 3A	letter	ఘః
+4B C7	letter	చ
+4B 8C	letter	చా
+7A	letter	చి
+70	letter	చీ
+4B C7 B0	letter	చు
+4B C7 B6	letter	చూ
+4B B3	letter	చె
+4B CD	letter	చే
+4B B3 E1	letter	చై
+4B F9	letter	చొ
+4B CB	letter	చో
+4B F1	letter	చౌ
+4B C7 4F	letter	చం
+4B C7 3A	letter	చః
+4B 8F C7	letter	ఛ
+4B 8F 8C	letter	ఛా
+7A 8F	letter	ఛి
+70 8F	letter	ఛీ
+4B 8F C7 B0	letter	ఛు
+4B 8F C7 B6	letter	ఛూ
+4B 8F B3	letter	ఛె
+4B 8F CD	letter	ఛే
+4B 8F B3 E1	letter	ఛై
+4B 8F F9	letter	ఛొ
+4B 8F CB	letter	ఛో
+4B 8F F1	letter	ఛౌ
+4B 8F C7 4F	letter	ఛం
+4B 8F C7 3A	letter	ఛః
+5B	letter	జ
+2A EC	letter	జా
+6C	letter	జి
+72	letter	జీ
+41	letter	జు
+45	letter	జూ
+2A FF	letter	జె
+2A E8	letter	జే
+2A FF E1	letter	జై
+2A E7	letter	జొ
+2A D5	letter	జో
+2A BA	letter	జౌ
+5B 4F	letter	జం
+5B 3A	letter	జః
+7E A1 AD	letter	ఝ
+7E A1 AD EC	letter	ఝా
+69 AD	letter	ఝి
+73 AD	letter	ఝీ
+7E A1 AD B0	letter	ఝు
+7E A1 AD B6	letter	ఝూ
+EF 7E AD	letter	ఝె
+F6 7E AD	letter	ఝే
+EF 7E AD D8	letter	ఝై
+EF 7E AD B0	letter	ఝొ
+EF 7E AD EC	letter	ఝో
+7E A1 AD BF	letter	ఝౌ
+7E A1 AD 4F	letter	ఝం
+7E A1 AD 3A	letter	ఝః
+40	letter	ట
+5C EC	letter	టా
+5C F7	letter	టి
+5C A9	letter	టీ
+40 B0	letter	టు
+40 B6	letter	టూ
+3E FF	letter	టె
+3E E8	letter	టే
+3E FF D8	letter	టై
+5C E7	letter	టొ
+5C D5	letter	టో
+5C BA	letter	టౌ
+40 4F	letter	టం
+40 3A	letter	టః
+7E 94 A1	letter	ఠ
+7E 94 8C	letter	ఠా
+69 94	letter	ఠి
+73 94	letter	ఠీ
+7E 94 A1 B0	letter	ఠు
+7E 94 A1 B6	letter	ఠూ
+EF 7E 94	letter	ఠె
+F6 7E 94	letter	ఠే
+EF 7E 94 E1	letter	ఠై
+7E 94 F9	letter	ఠొ
+7E 94 CB	letter	ఠో
+7E 94 D2	letter	ఠౌ
+7E 94 A1 4F	letter	ఠం
+7E 94 A1 3A	letter	ఠః
+5F C8	letter	డ
+5F A8	letter	డా
+5F 8D	letter	డి
+5F 99	letter	డీ
+5F C8 B0	letter	డు
+5F C8 B6	letter	డూ
+5F B3	letter	డె
+5F CD	letter	డే
+5F B3 E1	letter	డై
+5F F9	letter	డొ
+5F CB	letter	డో
+5F F1	letter	డౌ
+5F C8 4F	letter	డం
+5F C8 3A	letter	డః
+5F 8F C8	letter	ఢ
+5F 8F A8	letter	ఢా
+5F 8F 8D	letter	ఢి
+5F 8F 99	letter	ఢీ
+5F 8F C8 B0	letter	ఢు
+5F 8F C8 B6	letter	ఢూ
+5F 8F B3	letter	ఢె
+5F 8F CD	letter	ఢే
+5F 8F B3 E1	letter	ఢై
+5F 8F F9	letter	ఢొ
+5F 8F CB	letter	ఢో
+5F 8F F1	letter	ఢౌ
+5F 8F C8 4F	letter	ఢం
+5F 8F C8 3A	letter	ఢః
+7D EC	letter	ణా
+7D F7	letter	ణి
+7D A9	letter	ణీ
+7D B0	letter	ణు
+7D B6	letter	ణూ
+7D FF	letter	ణె
+7D E8	letter	ణే
+7D FF D8	letter	ణై
+7D F9	letter	ణొ
+7D CB	letter	ణో
+7D BA	letter	ణౌ
+7D 4F	letter	ణం
+7D 3A	letter	ణః
+60 C7	letter	త
+60 8C	letter	తా
+75	letter	తి
+66	letter	తీ
+60 C7 B0	letter	తు
+60 C7 B6	letter	తూ
+60 B3	letter	తె
+60 CD	letter	తే
+60 B3 E1	letter	తై
+60 F9	letter	తొ
+60 CB	letter	తో
+60 F1	letter	తౌ
+60 C7 4F	letter	తం
+60 C7 3A	letter	తః
+5E 8A CE	letter	థ
+5E 8A A5	letter	థా
+6B 8A	letter	థి
+6E 8A	letter	థీ
+5E 8A CE B0	letter	థు
+5E 8A CE B6	letter	థూ
+5E 8A B3	letter	థె
+5E 8A CD	letter	థే
+5E 8A B3 E1	letter	థై
+5E 8A F9	letter	థొ
+5E 8A CB	letter	థో
+5E 8A F1	letter	థౌ
+5E 8A CE 4F	letter	థం
+5E 8A CE 3A	letter	థః
+5E CE	letter	ద
+5E A5	letter	దా
+6B	letter	ది
+6E	letter	దీ
+5E CE B0	letter	దు
+5E CE B6	letter	దూ
+5E B3	letter	దె
+5E CD	letter	దే
+5E B3 E1	letter	దై
+5E F9	letter	దొ
+5E CB	letter	దో
+5E F1	letter	దౌ
+5E CE 4F	letter	దం
+5E CE 3A	letter	దః
+5E 8F CE	letter	ధ
+5E 8F A5	letter	ధా
+6B 8F	letter	ధి
+6E 8F	letter	ధీ
+5E 8F CE B0	letter	ధు
+5E 8F CE B6	letter	ధూ
+5E 8F B3	letter	ధె
+5E 8F CD	letter	ధే
+5E 8F B3 E1	letter	ధై
+5E 8F F9	letter	ధొ
+5E 8F CB	letter	ధో
+5E 8F F1	letter	ధౌ
+5E 8F CE 4F	letter	ధం
+5E 8F CE 3A	letter	ధః
+3C 8C	letter	నా
+78	letter	ని
+68	letter	నీ
+23 B0	letter	ను
+23 B6	letter	నూ
+3C B3	letter	నె
+3C CD	letter	నే
+3C B3 E1	letter	నై
+3C F9	letter	నొ
+3C CB	letter	నో
+3C F1	letter	నౌ
+23 4F	letter	నం
+23 3A	letter	నః
+84 AC	letter	ప
+87 90	letter	పా
+84 B2	letter	పి
+84 D4	letter	పీ
+84 AC F4	letter	పు
+84 AC EE	letter	పూ
+CC 84	letter	పె
+C0 84	letter	పే
+CC 84 E1	letter	పై
+87 DA	letter	పొ
+87 E9	letter	పో
+87 CF	letter	పౌ
+84 AC 4F	letter	పం
+84 AC 3A	letter	పః
+84 A6 AC	letter	ఫ
+87 A6 90	letter	ఫా
+84 A6 B2	letter	ఫి
+84 A6 D4	letter	ఫీ
+84 A6 AC F4	letter	ఫు
+84 A6 AC EE	letter	ఫూ
+CC 84 A6	letter	ఫె
+C0 84 A6	letter	ఫే
+CC 84 A6 E1	letter	ఫై
+87 A6 DA	letter	ఫొ
+87 A6 E9	letter	ఫో
+87 A6 CF	letter	ఫౌ
+84 A6 AC 4F	letter	ఫం
+84 A6 AC 3A	letter	ఫః
+83 EC	letter	బా
+61	letter	బి
+63	letter	బీ
+7C B0	letter	బు
+7C B6	letter	బూ
+83 FF	letter	బె
+83 E8	letter	బే
+83 FF E1	letter	బై
+83 E7	letter	బొ
+83 D5	letter	బో
+83 BA	letter	బౌ
+7C 4F	letter	బం
+7C 3A	letter	బః
+83 8F 92	letter	భ
+83 8F EC	letter	భా
+61 8F	letter	భి
+63 8F	letter	భీ
+83 8F 92 B0	letter	భు
+83 8F 92 B6	letter	భూ
+83 8F FF	letter	భె
+83 8F E8	letter	భే
+83 8F FF E1	letter	భై
+83 8F E7	letter	భొ
+83 8F D5	letter	భో
+83 8F BA	letter	భౌ
+83 8F 92 4F	letter	భం
+83 8F 92 3A	letter	భః
+3D B6	letter	మా
+71 B0	letter	మి
+67 B0	letter	మీ
+3D F2	letter	ము
+3D FC	letter	మూ
+22 B3 B0	letter	మె
+22 CD B0	letter	మే
+22 B3 B0 D8	letter	మై
+22 B3 F2	letter	మొ
+22 B3 B6	letter	మో
+3D B0 BF	letter	మౌ
+3D B0 4F	letter	మం
+3D B0 3A	letter	మః
+86 C7 B0	letter	య
+86 C7 B6	letter	యా
+7E F2	letter	యి
+7E FC	letter	యీ
+86 C7 F2	letter	యు
+86 C7 FC	letter	యూ
+86 B3 B0	letter	యె
+86 CD B0	letter	యే
+86 B3 D8 B0	letter	యై
+86 B3 F2	letter	యొ
+86 B3 B6	letter	యో
+86 C7 B0 BF	letter	యౌ
+86 C7 B0 4F	letter	యం
+86 C7 B0 3A	letter	యః
+7E A1	letter	ర
+7E 8C	letter	రా
+69	letter	రి
+73	letter	రీ
+7E A1 B0	letter	రు
+7E A1 B6	letter	రూ
+EF 7E	letter	రె
+F6 7E	letter	రే
+EF 7E E1	letter	రై
+7E F9	letter	రొ
+7E CB	letter	రో
+7E D2	letter	రౌ
+7E A1 4F	letter	రం
+7E A1 3A	letter	రః
+85 EC	letter	లా
+65	letter	లి
+62	letter	లీ
+81 B0	letter	లు
+81 B6	letter	లూ
+85 FF	letter	లె
+85 E8	letter	లే
+85 FF E1	letter	లై
+85 E7	letter	లొ
+85 D5	letter	లో
+85 BA	letter	లౌ
+81 4F	letter	లం
+81 3A	letter	లః
+3D	letter	వ
+22 8C	letter	వా
+71	letter	వి
+67	letter	వీ
+3D F4	letter	వు
+3D EE	letter	వూ
+22 B3	letter	వె
+22 CD	letter	వే
+22 B3 E1	letter	వై
+22 F9	letter	వొ
+22 CB	letter	వో
+22 F1	letter	వౌ
+3D 4F	letter	వం
+3D 3A	letter	వః
+89 D7	letter	శ
+89 A7	letter	శా
+74	letter	శి
+6A	letter	శీ
+89 D7 C3	letter	శు
+89 D7 B4	letter	శూ
+89 DC	letter	శె
+89 F5	letter	శే
+89 DC E1	letter	శై
+89 E7	letter	శొ
+89 D5	letter	శో
+89 BA	letter	శౌ
+89 D7 4F	letter	శం
+89 D7 3A	letter	శః
+2B AC	letter	ష
+91 90	letter	షా
+2B B2	letter	షి
+2B D4	letter	షీ
+2B AC B5	letter	షు
+2B AC AF	letter	షూ
+CC 2B	letter	షె
+C0 2B	letter	షే
+CC 2B E1	letter	షై
+91 DA	letter	షొ
+91 E9	letter	షో
+91 CF	letter	షౌ
+2B AC 4F	letter	షం
+2B AC 3A	letter	షః
+8B AC	letter	స
+AA 90	letter	సా
+8B B2	letter	సి
+8B D4	letter	సీ
+8B AC B0	letter	సు
+8B AC B6	letter	సూ
+CC 8B	letter	సె
+C0 8B	letter	సే
+CC 8B E1	letter	సై
+AA DA	letter	సొ
+AA E9	letter	సో
+AA CF	letter	సౌ
+8B AC 4F	letter	సం
+8B AC 3A	letter	సః
+82 AC EC	letter	హ
+82 AC F0	letter	హా
+82 B2 EC	letter	హి
+82 D4 EC	letter	హీ
+82 AC 95	letter	హు
+82 AC FA	letter	హూ
+CC 82 EC	letter	హె
+C0 82 EC	letter	హే
+CC 82 E1 EC	letter	హై
+82 AC EC B8	letter	హొ
+82 AC EC D9	letter	హో
+82 AC EC BA	letter	హౌ
+82 AC EC 4F	letter	హం
+82 AC EC 3A	letter	హః
+88 D7	letter	ళ
+88 EC	letter	ళా
+6F	letter	ళి
+6D	letter	ళీ
+88 D7 C3	letter	ళు
+88 D7 B4	letter	ళూ
+88 DC	letter	ళె
+88 F5	letter	ళే
+88 DC E1	letter	ళై
+88 E7	letter	ళొ
+88 D5	letter	ళో
+88 BA	letter	ళౌ
+88 D7 4F	letter	ళం
+88 D7 3A	letter	ళః
+8E EC	letter	ఱా
+8E F7	letter	ఱి
+8E A9	letter	ఱీ
+8E B0	letter	ఱు
+8E B6	letter	ఱూ
+8E FF	letter	ఱె
+8E E8	letter	ఱే
+8E FF D8	letter	ఱై
+8E F9	letter	ఱొ
+8E D5	letter	ఱో
+8E BA	letter	ఱౌ
+8E 4F	letter	ఱం
+8E 3A	letter	ఱః
+48 9B C6	letter	క్ష
+48 C6 EA	letter	క్షా
+48 F7 C6	letter	క్షి
+48 A9 C6	letter	క్షీ
+E4 9B C6 BD	letter	క్షు
+E4 9B C6 80	letter	క్షూ
+EF 48 C6	letter	క్షె
+F6 48 C6	letter	క్షే
+EF 48 C6 E5	letter	క్షై
+48 C6 F9	letter	క్షొ
+48 C6 CB	letter	క్షో
+48 C6 D2	letter	క్షౌ
+48 9B C6 4F	letter	క్షం
+48 9B C6 3A	letter	క్షః
+48 B1	letter	క్
+4D 98	letter	ఖ్
+51 B7	letter	గ్
+84 A6 B9 B0	letter	ఘ్
+4B 9F	letter	చ్
+4B 8F 9F	letter	ఛ్
+2A 98	letter	జ్
+7E 9F AD	letter	ఝ్
+5C 98	letter	ట్
+7E 94 9F	letter	ఠ్
+5F A3	letter	డ్
+5F 8F A3	letter	ఢ్
+7D 9F	letter	ణ్
+60 9F	letter	త్
+5E 8A A3	letter	థ్
+5E A3	letter	ద్
+5E 8F A3	letter	ధ్
+3C A3	letter	న్
+84 B9	letter	ప్
+84 A6 B9	letter	ఫ్
+83 98	letter	బ్
+83 8F 98	letter	భ్
+22 A3 B0	letter	మ్
+86 9F B0	letter	య్
+7E 9F	letter	ర్
+85 98	letter	ల్
+22 A3	letter	వ్
+89 98	letter	శ్
+2B B9	letter	ష్
+8B B9	letter	స్
+82 B9 EC	letter	హ్
+88 98	letter	ళ్
+48 C6 B1	letter	క్ష్
+8E 9F	letter	ఱ్
+47	letter	స్త్ర
+52	letter	ష్ట్ర
+4E	letter	శ్రీ
+48 9B 24	letter	కృ
+48 9B 24 EC	letter	కౄ
+48 9B 96	letter	కఁ
+59 24	letter	ఖృ
+59 24 EC	letter	ఖౄ
+59 96	letter	ఖఁ
+51 AE 24	letter	గృ
+51 AE 24 EC	letter	గౄ
+51 AE 96	letter	గఁ
+84 A6 AC B0 24	letter	ఘృ
+84 A6 AC B0 24 EC	letter	ఘౄ
+84 A6 AC B0 96	letter	ఘఁ
+4B C7 24	letter	చృ
+4B C7 24 EC	letter	చౄ
+4B C7 96	letter	చఁ
+4B 8F C7 24	letter	ఛృ
+4B 8F C7 24 EC	letter	ఛౄ
+4B 8F C7 96	letter	ఛఁ
+5B 24	letter	జృ
+5B 24 EC	letter	జౄ
+5B 96	letter	జఁ
+7E A1 AD 24	letter	ఝృ
+7E A1 AD 24 EC	letter	ఝౄ
+7E A1 AD 96	letter	ఝఁ
+40 24	letter	టృ
+40 24 EC	letter	టౄ
+40 96	letter	టఁ
+7E 94 A1 24	letter	ఠృ
+7E 94 A1 24 EC	letter	ఠౄ
+7E 94 A1 96	letter	ఠఁ
+5F C8 24	letter	డృ
+5F C8 24 EC	letter	డౄ
+5F C8 96	letter	డఁ
+5F 8F C8 24	letter	ఢృ
+5F 8F C8 24 EC	letter	ఢౄ
+5F 8F C8 96	letter	ఢఁ
+7D 24	letter	ణృ
+7D 24 EC	letter	ణౄ
+7D 96	letter	ణఁ
+60 C7 24	letter	తృ
+60 C7 24 EC	letter	తౄ
+60 C7 96	letter	తఁ
+5E 8A CE 24	letter	థృ
+5E 8A CE 24 EC	letter	థౄ
+5E 8A CE 96	letter	థఁ
+5E CE 24	letter	దృ
+5E CE 24 EC	letter	దౄ
+5E CE 96	letter	దఁ
+5E 8F CE 24	letter	ధృ
+5E 8F CE 24 EC	letter	ధౄ
+5E 8F CE 96	letter	ధఁ
+23 24	letter	నృ
+23 24 EC	letter	నౄ
+23 96	letter	నఁ
+84 AC 24	letter	పృ
+84 AC 24 EC	letter	పౄ
+84 AC 96	letter	పఁ
+84 A6 AC 24	letter	ఫృ
+84 A6 AC 24 EC	letter	ఫౄ
+84 A6 AC 96	letter	ఫఁ
+7C 24	letter	బృ
+7C 24 EC	letter	బౄ
+7C 96	letter	బఁ
+83 8F 92 24	letter	భృ
+83 8F 92 24 EC	letter	భౄ
+83 8F 92 96	letter	భఁ
+3D B0 24	letter	మృ
+3D B0 24 EC	letter	మౄ
+3D B0 96	letter	మఁ
+86 C7 B0 24	letter	యృ
+86 C7 B0 24 EC	letter	యౄ
+86 C7 B0 96	letter	యఁ
+7E A1 24	letter	రృ
+7E A1 24 EC	letter	రౄ
+7E A1 96	letter	రఁ
+81 24	letter	లృ
+81 24 EC	letter	లౄ
+81 96	letter	లఁ
+3D 24	letter	వృ
+3D 24 EC	letter	వౄ
+3D 96	letter	వఁ
+89 D7 24	letter	శృ
+89 D7 24 EC	letter	శౄ
+89 D7 96	letter	శఁ
+2B AC 24	letter	షృ
+2B AC 24 EC	letter	షౄ
+2B AC 96	letter	షఁ
+8B AC 24	letter	సృ
+8B AC 24 EC	letter	సౄ
+8B AC 96	letter	సఁ
+82 AC EC 24	letter	హృ
+82 AC EC 24 EC	letter	హౄ
+82 AC EC 96	letter	హఁ
+88 D7 24	letter	ళృ
+88 D7 24 EC	letter	ళౄ
+88 D7 96	letter	ళఁ
+48 9B C6 24	letter	క్షృ
+48 9B C6 24 EC	letter	క్షౄ
+48 9B C6 96	letter	క్షఁ
+8E 24	letter	ఱృ
+8E 24 EC	letter	ఱౄ
+8E 96	letter	ఱఁ
+F8	ottu	క
+9A	ottu	ఖ
+BE	ottu	గ
+C9	ottu	ఘ
+F3	ottu	చ
+F3 9D	ottu	ఛ
+FB	ottu	జ
+FD	ottu	ఞ
+93	ottu	ట
+BB	ottu	ఠ
+DB	ottu	డ
+E2	ottu	ణ
+EB	ottu	త
+D6	ottu	థ
+ED	ottu	ద
+9C	ottu	ధ
+DF	ottu	న
+E6	ottu	ప
+E6 9D	ottu	ఫ
+C4	ottu	బ
+C4 9D	ottu	భ
+E0	ottu	మ
+BC	ottu	య
+E3	ottu	ర
+C1	ottu	ల
+DE	ottu	వ
+C5	ottu	శ
+C2	ottu	ష
+9E	ottu	స
+9D	ottu	హ
+A4	ottu	ళ
+5D	ottu	ఱ
+3B	ottu	షమ
+43	ottu	పు

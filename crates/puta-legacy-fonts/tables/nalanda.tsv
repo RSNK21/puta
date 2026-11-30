@@ -1,0 +1,229 @@
+# Nalanda / Nalandagar (IAST) glyph table: legacy byte -> Unicode Latin.
+# `accent` rows are zero-width dead-key accents typed BEFORE the letter; the 4th column names
+# the glyph written over capital-height (cap) or lower-case (lower) letters; read = never written.
+# Source: BV Mudrana bv-legacy-converters.js (NALANDA, NAL_PREFIX, NAL_CAP, NAL_LC), by the repository owner.
+# completeness: complete
+20	literal	 
+21	literal	!
+22	literal	"
+23	literal	#
+24	literal	$
+25	literal	%
+26	literal	&
+27	literal	'
+28	literal	(
+29	literal	)
+2A	literal	*
+2B	literal	+
+2C	literal	,
+2D	literal	-
+2E	literal	.
+2F	literal	/
+30	literal	0
+31	literal	1
+32	literal	2
+33	literal	3
+34	literal	4
+35	literal	5
+36	literal	6
+37	literal	7
+38	literal	8
+39	literal	9
+3A	literal	:
+3B	literal	;
+3C	literal	<
+3D	literal	=
+3E	literal	>
+3F	literal	?
+40	literal	@
+41	literal	A
+42	literal	B
+43	literal	C
+44	literal	D
+45	literal	E
+46	literal	F
+47	literal	G
+48	literal	H
+49	literal	I
+4A	literal	J
+4B	literal	K
+4C	literal	L
+4D	literal	M
+4E	literal	N
+4F	literal	O
+50	literal	P
+51	literal	Q
+52	literal	R
+53	literal	S
+54	literal	T
+55	literal	U
+56	literal	V
+57	literal	W
+58	literal	X
+59	literal	Y
+5A	literal	Z
+5B	literal	[
+5C	literal	\
+5D	literal	]
+5F	literal	_
+61	literal	a
+62	literal	b
+63	literal	c
+64	literal	d
+65	literal	e
+66	literal	f
+67	literal	g
+68	literal	h
+69	literal	i
+6A	literal	j
+6B	literal	k
+6C	literal	l
+6D	literal	m
+6E	literal	n
+6F	literal	o
+70	literal	p
+71	literal	q
+72	literal	r
+73	literal	s
+74	literal	t
+75	literal	u
+76	literal	v
+77	literal	w
+78	literal	x
+79	literal	y
+7A	literal	z
+7B	literal	{
+7D	literal	}
+7F	literal	ū̀
+80	literal	Ä
+81	literal	Ā
+82	literal	Ç
+83	literal	É
+84	literal	Ñ
+85	literal	Ö
+86	literal	Ü
+87	literal	á
+88	literal	à
+89	literal	â
+8A	literal	ä
+8B	literal	ã
+8C	literal	ā
+8D	literal	ç
+8E	literal	é
+8F	literal	è
+90	literal	ê
+91	literal	‘
+92	literal	’
+93	literal	“
+94	literal	”
+95	literal	´
+96	literal	–
+97	literal	—
+98	literal	ò
+99	literal	ô
+9A	literal	ö
+9B	literal	ĩ
+9C	literal	ú
+9D	literal	ù
+9E	literal	û
+9F	literal	ü
+A2	literal	ṭ
+A6	literal	ṣ
+A7	literal	s̤
+A8	literal	Ṣ
+A9	literal	S̤
+AA	literal	ẓ
+AB	literal	z̤
+AC	literal	ḥ
+AD	literal	r̄́
+AE	literal	ẕ
+B0	literal	ā̃
+B2	literal	ī̃
+B3	literal	m̐
+B6	literal	ī
+B7	literal	ă
+B8	literal	ĭ
+B9	literal	Ē
+BA	literal	Ī
+BE	literal	ṛ
+BF	literal	ṟ
+C0	literal	ṝ
+C1	literal	ṛ́
+C2	literal	ṛ̀
+C3	literal	ṃ
+C4	literal	ṇ
+C5	literal	ṁ
+C6	literal	ṅ
+C7	literal	ṉ
+C8	literal	ī́
+C9	literal	ī̀
+CB	literal	Ṁ
+CC	literal	Ṅ
+CD	literal	Ṉ
+CE	literal	ḍ
+CF	literal	Ḍ
+D0	literal	†
+D2	literal	●
+D3	literal	§
+D4	literal	g̱ẖ
+D5	literal	°
+D7	literal	r̄
+D8	literal	ÿ
+D9	literal	Ÿ
+DA	literal	ï
+DB	literal	ñ
+DC	literal	ś
+DD	literal	Ś
+DE	literal	̲
+DF	literal	̲
+E0	literal	ë
+E1	literal	í
+E2	literal	g̱
+E3	literal	G̱
+E4	literal	¤
+E5	literal	Â
+E6	literal	Ê
+E7	literal	Á
+E8	literal	Ë
+E9	literal	È
+EA	literal	Í
+EB	literal	Î
+EC	literal	Ï
+ED	literal	Ì
+EE	literal	Ó
+EF	literal	Ô
+F1	literal	Ò
+F2	literal	Ú
+F3	literal	Û
+F4	literal	Ù
+F5	literal	À
+F6	literal	Ĩ
+F7	literal	ū́
+F8	literal	ì
+F9	literal	î
+FA	literal	ó
+FC	literal	Ḷ
+FD	literal	Ḻ
+FE	literal	ā́
+FF	literal	ā̀
+CA	ignore
+5E	accent	́	cap
+60	accent	̆	read
+7C	accent	̌	lower
+7E	accent	̆	lower
+A0	accent	̃	cap
+A1	accent	̣	read
+A3	accent	̤	read
+A4	accent	̣	lower
+A5	accent	̤	lower
+AF	accent	̱	lower
+B1	accent	̃	read
+B4	accent	̃̄	read
+B5	accent	̄	lower
+BB	accent	̄	cap
+BC	accent	̌	cap
+BD	accent	́	lower
+D1	accent	̆	cap
+D6	accent	̃	lower
+F0	accent	̃	read
+FB	accent	̆	read
