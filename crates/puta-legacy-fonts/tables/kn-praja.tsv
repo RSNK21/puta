@@ -1,0 +1,524 @@
+# Copyright Brahmavidya. Ported from BV Mudrana by permission of the repository owner.
+#
+# Praja (Prajavani) Kannada glyph table: the fonts Praja, Praja_Medium, Praja_Bold,
+# Praja_Demi, Praja_Light and their italics.
+# (Praja01 to Praja08 use the Nudi layout; see kn-nudi.tsv.)
+#
+# Source: BV Mudrana's praja2unicode (bv-legacy-converters.js) by Brahmavidya, ported
+# to Rust by permission of the repository owner. The rows are the data tables of that
+# converter, written out by a script; src/praja.rs ports its syllable assembler.
+# completeness: partial
+# The glyph codes come from the BV converter, not from the font files. The codes in
+# the `ignore` section and the codes that appear in no section (they decode to
+# themselves and are reported as unknown) are not identified; tests/praja.rs lists them.
+#
+# Format: tab-separated, as in tables/README.md. Codes are Windows-1252 byte values in
+# hex. Several rows with the same code are applied in order (one glyph that draws
+# two things). Tab, line feed and carriage return (09, 0A, 0D) pass through unchanged.
+#
+# DECODE kinds (glyph -> Unicode):
+#   vowel         independent vowel (value may be a sequence, e.g. ಓಂ)
+#   mod           visarga
+#   ri            vocalic r base; becomes ಋ, or ೠ once an arkavattu-uu follows
+#   anusvara      ಂ (when it directly precedes arm-i or arm-aa it is a ya glyph)
+#   digit, punct, spacer    drawn as themselves (value)
+#   consonant     full consonant; consonant-i / consonant-e: consonant with the i-matra
+#                 or e-matra drawn into the glyph
+#   va, va-i, ya, ya-i, ya-e   ವ / ಯ (and with i / e); arkavattu turns ವ into ಮ
+#   zha           ಝ already carrying its arkavattu; zr: the ಝ stroke that follows ರ
+#   sign          vowel sign (value); pref names the part: aa i e u uu r rr ai au len vir
+#   arm, arm-i, arm-aa    arkavattu pieces (ು after a plain consonant, ಮ after ವ)
+#   oo, oo-d      the ೂ stroke
+#   tick          aspirate tick (ಪ→ಫ, ದ→ಧ, ...); tick-s: aspirate tick for an ottakshara
+#   dot           dot mark: ರ→ಠ, ದ/ಧ→ಥ
+#   reph          repha ರ್ moved to the front of the syllable; reph-len: repha combined
+#                 with the ೕ length mark
+#   ottu          below-base consonant (value: one consonant, or two for a pair)
+#   tail, ignore  no text
+#
+# ENCODE kinds (Unicode -> glyphs); the codes are the glyphs written:
+#   form-b / form-f / form-i   consonant (value) before a right-hand sign / on its own /
+#                              with the i-matra
+#   special       ಮ ಯ ಝ recipe for one vowel sign; pref = `vowel=<name>` and optional
+#                 `right=<hex glyphs>` drawn after the ottakshara
+#   ottu-write    glyph for a below-base consonant (value); two characters = one glyph
+#   merge         glyph that draws an ottakshara and a vowel sign together; pref = the pair
+#   vowel-write   independent vowel
+#   glyph         vowel-sign glyph used by the recipes; pref = recipe name
+
+## DECODE: independent vowels, visarga, vocalic r
+21	vowel	ಅ
+23	vowel	ಇ
+24	vowel	ಈ
+25	vowel	ಉ
+26	vowel	ಊ
+28	vowel	ಎ
+29	vowel	ಏ
+2A	vowel	ಐ
+2B	vowel	ಒ
+2F	mod	ಃ
+4D	ri
+71	vowel	ಆ
+C1	vowel	ಓಂ
+F2	vowel	ಔ
+F8	vowel	ಓ
+FF	vowel	ಌ
+
+## DECODE: digits, punctuation, space
+20	spacer	 
+30	digit	೦
+31	digit	೧
+32	digit	೨
+33	digit	೩
+34	digit	೪
+35	digit	೫
+36	digit	೬
+37	digit	೭
+38	digit	೮
+39	digit	೯
+E4	punct	,
+E5	punct	.
+
+## DECODE: consonants (full, with attached i-matra or e-matra) and the va / ya / jha glyphs
+27	consonant	ಪ
+3A	consonant	ತ
+3B	consonant	ದ
+3C	consonant	ನ
+3D	consonant	ಪ
+3F	consonant	ಲ
+40	consonant-i	ಣ
+41	va
+42	consonant	ಶ
+43	consonant	ಷ
+44	consonant	ಸ
+45	consonant	ಹ
+46	consonant	ಜ
+46	ottu	ಞ
+47	consonant	ಖ
+48	consonant	ಙ
+49	consonant	ಜ
+4A	consonant	ಞ
+4B	consonant	ಟ
+4C	consonant	ಣ
+4E	consonant	ಬ
+4F	ya
+50	consonant	ಲ
+51	consonant	ಜ
+51	ottu	ಞ
+52	consonant-i	ಕ
+53	consonant-i	ಖ
+54	consonant-i	ಗ
+55	consonant-i	ಚ
+56	consonant	ೞ
+57	consonant-i	ಜ
+58	consonant-i	ಟ
+59	consonant-i	ರ
+5A	consonant-i	ಡ
+5C	consonant-i	ತ
+5D	consonant-i	ದ
+5E	consonant-i	ನ
+5F	consonant-i	ಪ
+61	va-i
+62	consonant-i	ಲ
+63	consonant-i	ಷ
+64	consonant-i	ಸ
+65	consonant-i	ಹ
+66	consonant-i	ಳ
+67	consonant-i	ಜ
+67	ottu	ಞ
+68	ya-i
+69	consonant-i	ಶ
+73	zr
+76	consonant-i	ಬ
+96	consonant	ೞ
+97	consonant	ಱ
+B3	consonant	ೞ
+B4	consonant	ಱ
+CF	zha
+D2	ya-e
+D3	consonant	ಕ
+D4	consonant	ಗ
+D5	consonant	ಘ
+D6	consonant	ಚ
+D8	consonant	ಜ
+D9	consonant	ಟ
+DA	consonant	ರ
+DB	consonant	ಡ
+DC	consonant	ಣ
+E1	consonant-i	ಶ
+E1	ottu	ರ
+E6	consonant	ಬ
+E8	consonant	ಳ
+ED	consonant	ಫ
+EE	consonant	ಖ
+F6	consonant-i	ಘ
+F9	consonant	ಕ
+FA	consonant-e	ಕ
+FC	consonant	ಛ
+
+## DECODE: vowel signs, anusvara, arkavattu, aspirate ticks, reph and other marks
+22	arm
+3E	arm
+60	sign	ೆ	e
+60	sign	ೕ	len
+6A	tail
+6B	tick
+6C	tick
+6D	dot
+6E	dot
+6F	sign	ಾ	aa
+70	sign	ಿ	i
+72	oo
+74	arm-aa
+75	sign	ೆ	e
+77	sign	ೆ	e
+79	sign	ೄ	rr
+7A	sign	ೌ	au
+7B	arm-i
+7C	sign	ೕ	len
+7D	sign	್	vir
+7E	reph
+87	tick-s
+A0	sign	ೆ	e
+A0	oo
+CE	sign	ೆ	e
+D1	oo-d
+E0	anusvara
+E2	sign	ೃ	r
+E3	sign	ೖ	ai
+E7	reph-len
+EC	arm
+FB	sign	ು	u
+
+## DECODE: ottakshara (below-base consonant) glyphs
+2C	ottu	ಫ
+2E	ottu	ಝ
+78	ottu	ಕ
+86	ottu	ಡ
+89	ottu	ತ
+8A	ottu	ದ
+8B	ottu	ನ
+8C	ottu	ಪ
+91	ottu	ಫ
+92	ottu	ಬ
+93	ottu	ಱ
+94	ottu	ೞ
+9A	ottu	ಲ
+9B	ottu	ಷ
+9C	ottu	ಸ
+A1	ottu	ಖ
+A2	ottu	ಗ
+A3	ottu	ಘ
+A4	ottu	ಙ
+A5	ottu	ಚ
+A7	ottu	ಜ
+A9	ottu	ಞ
+AA	ottu	ಟ
+AB	ottu	ಠ
+AE	ottu	ಣ
+B0	ottu	ಥ
+B1	ottu	ಱ
+B2	ottu	ೞ
+B6	ottu	ಮ
+B7	ottu	ತಯ
+B8	ottu	ತರ
+BA	ottu	ವ
+BB	ottu	ಶ
+BF	ottu	ಳ
+C0	ottu	ಹ
+C2	ottu	ಕ
+C2	sign	ೃ	r
+C3	ottu	ಬ
+C3	sign	ೖ	ai
+C4	ottu	ಟರ
+C5	ottu	ತ
+C5	sign	ೃ	r
+C6	ottu	ತ
+C6	sign	ೖ	ai
+C7	ottu	ಯ
+C8	ottu	ರ
+C9	ottu	ಪರ
+CA	ottu	ರ
+CA	sign	ೃ	r
+CB	ottu	ಸರ
+CC	ottu	ಕಷ
+CD	ottu	ಕರ
+E9	ottu	ತರ
+EA	ottu	ತಯ
+EB	ottu	ಷ
+
+## DECODE: glyph codes BV Mudrana ignores (decorative or not identified)
+2D	ignore
+5B	ignore
+7F	ignore
+80	ignore
+81	ignore
+82	ignore
+83	ignore
+84	ignore
+85	ignore
+88	ignore
+8D	ignore
+8E	ignore
+8F	ignore
+90	ignore
+95	ignore
+98	ignore
+99	ignore
+9D	ignore
+9E	ignore
+9F	ignore
+A6	ignore
+A8	ignore
+AC	ignore
+AD	ignore
+AF	ignore
+B5	ignore
+B9	ignore
+BC	ignore
+BD	ignore
+BE	ignore
+D0	ignore
+D7	ignore
+DD	ignore
+DE	ignore
+DF	ignore
+EF	ignore
+F0	ignore
+F1	ignore
+F3	ignore
+F4	ignore
+F5	ignore
+F7	ignore
+FD	ignore
+FE	ignore
+
+## ENCODE: consonant forms (b = base before a right-hand sign, f = final or standalone, i = with i-matra)
+D3	form-b	ಕ
+D3 6A	form-f	ಕ
+52	form-i	ಕ
+EE	form-b	ಖ
+47	form-f	ಖ
+53	form-i	ಖ
+D4	form-b	ಗ
+D4 6A	form-f	ಗ
+54	form-i	ಗ
+D5	form-b	ಘ
+D5 6A	form-f	ಘ
+F6	form-i	ಘ
+48	form-b	ಙ
+48	form-f	ಙ
+48 70	form-i	ಙ
+D6	form-b	ಚ
+D6 6A	form-f	ಚ
+55	form-i	ಚ
+FC 6B	form-b	ಛ
+FC 6B 6A	form-f	ಛ
+55 6C	form-i	ಛ
+D8	form-b	ಜ
+49	form-f	ಜ
+57	form-i	ಜ
+4A	form-b	ಞ
+4A	form-f	ಞ
+4A 70	form-i	ಞ
+D9	form-b	ಟ
+4B	form-f	ಟ
+58	form-i	ಟ
+DA 6D	form-b	ಠ
+DA 6D 6A	form-f	ಠ
+59 6D	form-i	ಠ
+DB	form-b	ಡ
+DB 6A	form-f	ಡ
+5A	form-i	ಡ
+DB 6B	form-b	ಢ
+DB 6B 6A	form-f	ಢ
+5A 6C	form-i	ಢ
+DC	form-b	ಣ
+4C	form-f	ಣ
+40	form-i	ಣ
+3A	form-b	ತ
+3A 6A	form-f	ತ
+5C	form-i	ತ
+3B 6D 6B	form-b	ಥ
+3B 6D 6B 6A	form-f	ಥ
+5D 6D 6C	form-i	ಥ
+3B	form-b	ದ
+3B 6A	form-f	ದ
+5D	form-i	ದ
+3B 6B	form-b	ಧ
+3B 6B 6A	form-f	ಧ
+5D 6C	form-i	ಧ
+3C	form-b	ನ
+3C 6A	form-f	ನ
+5E	form-i	ನ
+27	form-b	ಪ
+27 6A	form-f	ಪ
+5F	form-i	ಪ
+ED	form-b	ಫ
+ED 6A	form-f	ಫ
+5F 6C	form-i	ಫ
+E6	form-b	ಬ
+4E	form-f	ಬ
+76	form-i	ಬ
+E6 6B	form-b	ಭ
+E6 6B 6A	form-f	ಭ
+76 6C	form-i	ಭ
+DA	form-b	ರ
+DA 6A	form-f	ರ
+59	form-i	ರ
+3F	form-b	ಲ
+50	form-f	ಲ
+62	form-i	ಲ
+41	form-b	ವ
+41 6A	form-f	ವ
+61	form-i	ವ
+42	form-b	ಶ
+42 6A	form-f	ಶ
+69	form-i	ಶ
+43	form-b	ಷ
+43 6A	form-f	ಷ
+63	form-i	ಷ
+44	form-b	ಸ
+44 6A	form-f	ಸ
+64	form-i	ಸ
+45	form-b	ಹ
+45 6A	form-f	ಹ
+65	form-i	ಹ
+E8	form-b	ಳ
+E8 6A	form-f	ಳ
+66	form-i	ಳ
+B4	form-b	ಱ
+B4	form-f	ಱ
+B4 70	form-i	ಱ
+B3	form-b	ೞ
+B3	form-f	ೞ
+B3 70	form-i	ೞ
+
+## ENCODE: consonants with their own vowel-sign recipes (pref = vowel, then the right-hand glyphs)
+41 6A 22	special	ಮ	vowel=
+41 6A 74	special	ಮ	vowel=aa
+61 22	special	ಮ	vowel=i
+61 22	special	ಮ	vowel=ii right=7C
+41 6A 22	special	ಮ	vowel=u right=22
+41 6A 22	special	ಮ	vowel=uu right=72
+41 6A 22	special	ಮ	vowel=r right=E2
+41 6A 22	special	ಮ	vowel=rr right=79
+41 75 22	special	ಮ	vowel=e
+41 75 22	special	ಮ	vowel=ee right=7C
+41 75 22	special	ಮ	vowel=ai right=E3
+41 75	special	ಮ	vowel=o right=72
+41 75	special	ಮ	vowel=oo right=72 7C
+41 6A 7B 7A	special	ಮ	vowel=au
+41 6A 7B 7D	special	ಮ	vowel=vir
+4F 22	special	ಯ	vowel=
+4F 74	special	ಯ	vowel=aa
+68 22	special	ಯ	vowel=i
+68 22	special	ಯ	vowel=ii right=7C
+4F 22	special	ಯ	vowel=u right=22
+4F 22	special	ಯ	vowel=uu right=72
+4F 22	special	ಯ	vowel=r right=E2
+4F 22	special	ಯ	vowel=rr right=79
+D2 22	special	ಯ	vowel=e
+D2 22	special	ಯ	vowel=ee right=7C
+D2 22	special	ಯ	vowel=ai right=E3
+D2	special	ಯ	vowel=o right=72
+D2	special	ಯ	vowel=oo right=72 7C
+4F 7B 7A	special	ಯ	vowel=au
+4F 7B 7D	special	ಯ	vowel=vir
+CF	special	ಝ	vowel=
+DA 6A 73 74	special	ಝ	vowel=aa
+59 73 22	special	ಝ	vowel=i
+59 73 22	special	ಝ	vowel=ii right=7C
+CF	special	ಝ	vowel=u right=22
+CF	special	ಝ	vowel=uu right=72
+CF	special	ಝ	vowel=r right=E2
+CF	special	ಝ	vowel=rr right=79
+DA 75 73 22	special	ಝ	vowel=e
+DA 75 73 22	special	ಝ	vowel=ee right=7C
+DA 75 73 22	special	ಝ	vowel=ai right=E3
+DA 75 73	special	ಝ	vowel=o right=72
+DA 75 73	special	ಝ	vowel=oo right=72 7C
+DA 6A 73 7B 7A	special	ಝ	vowel=au
+DA 6A 73 7B 7D	special	ಝ	vowel=vir
+
+## ENCODE: ottakshara glyphs (value = the below-base consonant, or a pair drawn as one glyph)
+78	ottu-write	ಕ
+A1	ottu-write	ಖ
+A2	ottu-write	ಗ
+A3	ottu-write	ಘ
+A4	ottu-write	ಙ
+A5	ottu-write	ಚ
+A5 87	ottu-write	ಛ
+A7	ottu-write	ಜ
+2E	ottu-write	ಝ
+A9	ottu-write	ಞ
+AA	ottu-write	ಟ
+AB	ottu-write	ಠ
+86	ottu-write	ಡ
+86 87	ottu-write	ಢ
+AE	ottu-write	ಣ
+89	ottu-write	ತ
+B0	ottu-write	ಥ
+8A	ottu-write	ದ
+8A 87	ottu-write	ಧ
+8B	ottu-write	ನ
+8C	ottu-write	ಪ
+2C	ottu-write	ಫ
+92	ottu-write	ಬ
+92 87	ottu-write	ಭ
+B6	ottu-write	ಮ
+C7	ottu-write	ಯ
+C8	ottu-write	ರ
+9A	ottu-write	ಲ
+BA	ottu-write	ವ
+BB	ottu-write	ಶ
+9B	ottu-write	ಷ
+9C	ottu-write	ಸ
+C0	ottu-write	ಹ
+BF	ottu-write	ಳ
+B1	ottu-write	ಱ
+B2	ottu-write	ೞ
+E9	ottu-write	ತರ
+EA	ottu-write	ತಯ
+C4	ottu-write	ಟರ
+C9	ottu-write	ಪರ
+CB	ottu-write	ಸರ
+CD	ottu-write	ಕರ
+
+## ENCODE: ottakshara + vowel sign merged into one glyph (code = merged glyph, pref = the pair)
+C2	merge		78 E2
+C5	merge		89 E2
+CA	merge		C8 E2
+C6	merge		89 E3
+C3	merge		92 E3
+
+## ENCODE: independent vowels
+21	vowel-write	ಅ
+71	vowel-write	ಆ
+23	vowel-write	ಇ
+24	vowel-write	ಈ
+25	vowel-write	ಉ
+26	vowel-write	ಊ
+4D 22	vowel-write	ಋ
+4D 72	vowel-write	ೠ
+28	vowel-write	ಎ
+29	vowel-write	ಏ
+2A	vowel-write	ಐ
+2B	vowel-write	ಒ
+F8	vowel-write	ಓ
+F2	vowel-write	ಔ
+FF	vowel-write	ಌ
+
+## ENCODE: vowel-sign glyphs used by the recipes (pref = recipe name)
+6F	glyph	ಾ	aa
+75	glyph	ೆ	e
+7A	glyph	ೌ	au
+7D	glyph	್	vir
+22	glyph	ು	u
+FB	glyph	ು	u-desc
+72	glyph	ೂ	uu
+D1	glyph	ೂ	uu-desc
+E2	glyph	ೃ	r
+79	glyph	ೄ	rr
+E3	glyph	ೈ	ai
+7C	glyph	ೕ	len

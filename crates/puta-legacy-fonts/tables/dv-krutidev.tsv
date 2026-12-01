@@ -1,0 +1,214 @@
+# Kruti Dev 010 / DevLys 010 to Unicode Devanagari (Remington layout).
+# source: Unicode to Non Unicode (unicodetononunicode.com), hindi-mapping.json, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/);
+#   facts read from the fonts themselves. Attribution: "Unicode to Non Unicode (unicodetononunicode.com)". See THIRD_PARTY.md.
+# completeness: partial (the 1997 font draws glyphs on codes the source does not list; see the unmapped-code test). Digits 0-9 are inferred.
+# columns: hex code(s) <TAB> class <TAB> Unicode (\u{XXXX} = an invisible character) <TAB> note
+# note: "read" = recognised when decoding, never written; "write" = written, never recognised; "reph" on sign-pre = the glyph also carries a reph.
+# sign-pre / reph: value = text that follows the sign (an anusvara or ii-sign carried by the same glyph).
+# independent vowels (long forms such as आ = अ + ा are composed from parts)
+76	vowel	अ	
+62	vowel	इ	
+6D	vowel	उ	
+C5	vowel	ऊ	
+5F	vowel	ऋ	
+2C	vowel	ए	
+# consonants and conjuncts: full glyph and half form
+# consonants [full, half]; a full form that is half + aa-sign is not listed
+64	consonant	क	
+44	half	क्	
+5B	half	ख्	
+78	consonant	ग	
+58	half	ग्	
+3F	half	घ्	
+B3	consonant	ङ	
+70	consonant	च	
+50	half	च्	
+4E	consonant	छ	
+74	consonant	ज	
+54	half	ज्	
+3E	consonant	झ	
+F7	half	झ्	
+A5	consonant	ञ	
+56	consonant	ट	
+42	consonant	ठ	
+4D	consonant	ड	
+3C	consonant	ढ	
+2E	half	ण्	
+72	consonant	त	
+52	half	त्	
+46	half	थ्	
+6E	consonant	द	
+2F	half	ध्	
+75	consonant	न	
+55	half	न्	
+69	consonant	प	
+49	half	प्	
+51	consonant	फ	
+B6	half	फ्	
+63	consonant	ब	
+43	half	ब्	
+48	half	भ्	
+65	consonant	म	
+45	half	म्	
+3B	consonant	य	
+B8	half	य्	
+6A	consonant	र	
+79	consonant	ल	
+59	half	ल्	
+47	consonant	ळ	
+6F	consonant	व	
+4F	half	व्	
+27	half	श्	
+22	half	ष्	
+6C	consonant	स	
+4C	half	स्	
+67	consonant	ह	
+BA	half	ह्	
+# two-consonant conjuncts with glyphs of their own
+7B	half	क्ष्	
+3D	conjunct	त्र	
+AB	half	त्र्	
+4B	conjunct	ज्ञ	
+4A	conjunct	श्र	
+29	conjunct	द्ध	
+7D	conjunct	द्व	
+7C	conjunct	द्य	
+ED	conjunct	द्द	
+EA	conjunct	ट्ट	
+EB	conjunct	ट्ठ	
+EC	conjunct	ड्ड	
+EF	conjunct	ड्ढ	
+D9	half	त्त्	
+E4	conjunct	क्त	
+E0	conjunct	ह्न	
+E1	conjunct	ह्य	
+E3	conjunct	ह्म	
+BA 7A	conjunct	ह्र	
+D8	conjunct	क्र	
+DD	conjunct	फ्र	
+E6	conjunct	द्र	
+E7	conjunct	प्र	
+56 AA	conjunct	ट्र	
+4D AA	conjunct	ड्र	
+3C AA	conjunct	ढ्र	
+4E AA	conjunct	छ्र	
+4E EE	conjunct	छ्य	
+56 EE	conjunct	ट्य	
+42 EE	conjunct	ठ्य	
+4D EE	conjunct	ड्य	
+3C EE	conjunct	ढ्य	
+# consonant + vowel sign glyphs
+23	consonant	रु	
+3A	consonant	रू	
+97	consonant	कृ	
+96	consonant	दृ	
+E2	consonant	हृ	
+# vowel signs: i-sign is typed before its cluster
+6B	sign-post	ा	
+66	sign-pre		
+68	sign-post	ी	
+71	sign-below	ु	
+77	sign-below	ू	
+60	sign-below	ृ	
+73	sign-above	े	
+53	sign-above	ै	
+57	sign-above	ॅ	
+82	sign-post	ॉ	
+# rakar, reph, halant, nukta, modifiers
+7A	vattu	्र	
+5A	reph		
+7E	virama	्	
+2B	nukta	़	
+61	mod	ं	
+A1	mod	ँ	
+25	mod	ः	
+# combined glyphs
+C6	sign-pre		reph
+C7	sign-pre	ं	
+C9	sign-pre	ं	reph
+CA	reph	ी	
+C8	sign-post	ीं	
+B1	reph	ं	
+# digits and symbols
+E5	digit	०	
+83	digit	१	
+84	digit	२	
+85	digit	३	
+86	digit	४	
+87	digit	५	
+88	digit	६	
+89	digit	७	
+8A	digit	८	
+8B	digit	९	
+30	digit	0	inferred
+31	digit	1	inferred
+32	digit	2	inferred
+33	digit	3	inferred
+34	digit	4	inferred
+35	digit	5	inferred
+36	digit	6	inferred
+37	digit	7	inferred
+38	digit	8	inferred
+39	digit	9	inferred
+41	punct	।	
+41 41	punct	॥	
+2D	punct	.	
+5D	punct	,	
+5C	punct	?	
+26	punct	-	
+BC	punct	(	
+BD	punct	)	
+BF	punct	{	
+C0	punct	}	
+BE	punct	=	
+28	punct	;	
+40	punct	/	
+24	punct	+	
+5E	punct	‘	
+2A	punct	’	
+DF	punct	“	
+DE	punct	”	
+8C	punct	॰	
+B7	punct	ऽ	
+BB	punct	÷	
+# encode-only spellings
+25	punct	:	write
+26	punct	–	write
+26	punct	—	write
+2D 2D 2D	punct	…	write
+76 6B 73 A1	punct	ॐ	
+# decode-only glyphs (alternative and combined forms)
+C3	vowel	ई	read
+F4	conjunct	क्क	read
+C4	consonant	घ	read
+D2	consonant	भ	read
+D1	consonant	कृ	read
+C1	conjunct	प्र	read
+CC	conjunct	द्द	read
+CD	conjunct	ट्ट	read
+CE	conjunct	ट्ठ	read
+CF	conjunct	ड्ड	read
+D4	conjunct	ड्ढ	read
+D6	half	झ्	read
+CB	half	ध्	read
+E8	half	ध्	read
+DC	half	श्	read
+E9	conjunct	न्न	read
+99	half	न्न्	read
+F3	conjunct	स्त्र	read
+F9	conjunct	द्म	read
+A3	conjunct	ख्र	read
+B4	consonant	ञ	read
+D3	vattu	्य	read
+EE	vattu	्य	read
+AA	vattu	्र	read
+A8	sign-post	ो	read
+AE	sign-post	ो	read
+A2	sign-above	े	read
+F1	punct	॰	read
+# Windows smart quotes and 0x90: Kruti Dev draws these letters (DevLys differs, see THIRD_PARTY.md)
+91	half	ष्	read
+92	half	ष्	read
+93	half	श्	read
+94	half	श्	read
+90	consonant	भ	read

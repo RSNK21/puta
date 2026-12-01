@@ -6,9 +6,5 @@ license.workspace = true
 
 [dependencies]
 puta-core.workspace = true
-anyhow.workspace = true
 thiserror.workspace = true
-log.workspace = true
 unicode-normalization.workspace = true
-serde.workspace = true
-serde_json.workspace = true
