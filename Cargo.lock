@@ -2998,12 +2998,13 @@ dependencies = [
 name = "puta-render"
 version = "0.1.0"
 dependencies = [
- "anyhow",
+ "flate2",
  "image",
  "log",
  "pdf-writer",
  "puta-core",
  "puta-text",
+ "rustybuzz",
  "subsetter",
  "thiserror 2.0.21",
  "tiny-skia 0.12.0",

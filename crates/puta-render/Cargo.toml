@@ -7,7 +7,6 @@ license.workspace = true
 [dependencies]
 puta-core.workspace = true
 puta-text.workspace = true
-anyhow.workspace = true
 thiserror.workspace = true
 log.workspace = true
 tiny-skia.workspace = true
@@ -15,3 +14,7 @@ pdf-writer.workspace = true
 subsetter.workspace = true
 image.workspace = true
 ttf-parser.workspace = true
+flate2.workspace = true
+
+[dev-dependencies]
+rustybuzz.workspace = true
