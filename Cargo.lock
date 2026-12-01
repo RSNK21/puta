@@ -2981,10 +2981,8 @@ dependencies = [
 name = "puta-office"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "encoding_rs",
  "log",
- "puta-core",
  "quick-xml 0.42.0",
  "thiserror 2.0.21",
  "zip",
