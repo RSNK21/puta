@@ -432,7 +432,7 @@ impl Writer<'_> {
                 return Some((format!("{key}{}", aspirate()), n));
             }
         }
-        let on_letter = signs.first().map_or(true, |s| LETTER_SIGNS.contains(s));
+        let on_letter = signs.first().is_none_or(|s| LETTER_SIGNS.contains(s));
         if on_letter {
             if let Some(key) = letter(consonant, &[]) {
                 return Some((key.clone(), 0));

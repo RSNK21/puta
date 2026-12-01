@@ -168,7 +168,7 @@ fn parse_ottu(value: &str, file: &str) -> Entry {
     let mut rest = value.chars().skip(consonants.len());
     let sign = rest.next();
     let valid = !consonants.is_empty()
-        && sign.map_or(true, |s| class(s) == Class::VowelSign)
+        && sign.is_none_or(|s| class(s) == Class::VowelSign)
         && rest.next().is_none();
     assert!(
         valid,

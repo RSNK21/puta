@@ -2964,11 +2964,7 @@ dependencies = [
 name = "puta-legacy-fonts"
 version = "0.1.0"
 dependencies = [
- "anyhow",
- "log",
  "puta-core",
- "serde",
- "serde_json",
  "thiserror 2.0.21",
  "unicode-normalization",
 ]

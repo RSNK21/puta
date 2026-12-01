@@ -1,0 +1,902 @@
+# Oracle fixtures from BV Mudrana bv-legacy-converters.js (DevLegacy, nalanda).
+# kind	input	bytes (hex)	expected
+# enc: Unicode input -> oracle bytes; dec: oracle bytes -> oracle Unicode.
+enc	saṃskṛtam	73 61 C3 73 6B BE 74 61 6D	saṃskṛtam
+enc	bhagavadgītā	62 68 61 67 61 76 61 64 67 B6 74 8C	bhagavadgītā
+enc	śrīmadbhāgavatam	DC 72 B6 6D 61 64 62 68 8C 67 61 76 61 74 61 6D	śrīmadbhāgavatam
+enc	ṛgveda	BE 67 76 65 64 61	ṛgveda
+enc	Ṛgveda	A4 52 67 76 65 64 61	Ṛgveda
+enc	pitṝṇām	70 69 74 C0 C4 8C 6D	pitṝṇām
+enc	kḷpta	6B A4 6C 70 74 61	kḷpta
+enc	aṅga	61 C6 67 61	aṅga
+enc	ñāna	DB 8C 6E 61	ñāna
+enc	jñāna	6A DB 8C 6E 61	jñāna
+enc	ṭīkā	A2 B6 6B 8C	ṭīkā
+enc	ḍamaru	CE 61 6D 61 72 75	ḍamaru
+enc	praṇava	70 72 61 C4 61 76 61	praṇava
+enc	Śiva	DD 69 76 61	Śiva
+enc	Ṣaṭ	A8 61 A2	Ṣaṭ
+enc	Ṇ	A4 4E	Ṇ
+enc	ṭhakkura	A2 68 61 6B 6B 75 72 61	ṭhakkura
+enc	ḍhakkā	CE 68 61 6B 6B 8C	ḍhakkā
+enc	Ṭīkā	A4 54 B6 6B 8C	Ṭīkā
+enc	Ḍākinī	CF 8C 6B 69 6E B6	Ḍākinī
+enc	Ṇamaḥ	A4 4E 61 6D 61 AC	Ṇamaḥ
+enc	namaḥ	6E 61 6D 61 AC	namaḥ
+enc	Ḥ	A4 48	Ḥ
+enc	aḥ	61 AC	aḥ
+enc	Ṃ	A4 4D	Ṃ
+enc	oṃ	6F C3	oṃ
+enc	Oṃ	4F C3	Oṃ
+enc	Ṅ	CC	Ṅ
+enc	Ñ	84	Ñ
+enc	Ū	BB 55	Ū
+enc	Ī	BA	Ī
+enc	Ā	81	Ā
+enc	Ṛ	A4 52	Ṛ
+enc	Ṝ	A4 BB 52	Ṝ
+enc	Ḷ	FC	Ḷ
+enc	ḷ	A4 6C	ḷ
+enc	ḹ	A4 BB 6C	ḹ
+enc	vedāntasāra	76 65 64 8C 6E 74 61 73 8C 72 61	vedāntasāra
+enc	upaniṣad	75 70 61 6E 69 A6 61 64	upaniṣad
+enc	Upaniṣad	55 70 61 6E 69 A6 61 64	Upaniṣad
+enc	brahmasūtra	62 72 61 68 6D 61 73 B5 75 74 72 61	brahmasūtra
+enc	Brahmavidyā	42 72 61 68 6D 61 76 69 64 79 8C	Brahmavidyā
+enc	Īśāvāsyopaniṣad	BA DC 8C 76 8C 73 79 6F 70 61 6E 69 A6 61 64	Īśāvāsyopaniṣad
+enc	Ūrdhva	BB 55 72 64 68 76 61	Ūrdhva
+enc	Ānanda	81 6E 61 6E 64 61	Ānanda
+enc	śāstra	DC 8C 73 74 72 61	śāstra
+enc	Śāstra	DD 8C 73 74 72 61	Śāstra
+enc	ṣaṣṭi	A6 61 A6 A2 69	ṣaṣṭi
+enc	kṣetra	6B A6 65 74 72 61	kṣetra
+enc	Kṣetra	4B A6 65 74 72 61	Kṣetra
+enc	jñānam	6A DB 8C 6E 61 6D	jñānam
+enc	Jñānam	4A DB 8C 6E 61 6D	Jñānam
+enc	rājñī	72 8C 6A DB B6	rājñī
+enc	ātmā	8C 74 6D 8C	ātmā
+enc	ātman	8C 74 6D 61 6E	ātman
+enc	Ātman	81 74 6D 61 6E	Ātman
+enc	dharmakṣetre kurukṣetre	64 68 61 72 6D 61 6B A6 65 74 72 65 20 6B 75 72 75 6B A6 65 74 72 65	dharmakṣetre kurukṣetre
+enc	karmaṇy evādhikāras te	6B 61 72 6D 61 C4 79 20 65 76 8C 64 68 69 6B 8C 72 61 73 20 74 65	karmaṇy evādhikāras te
+enc	mā phaleṣu kadācana	6D 8C 20 70 68 61 6C 65 A6 75 20 6B 61 64 8C 63 61 6E 61	mā phaleṣu kadācana
+enc	tat savitur vareṇyaṃ	74 61 74 20 73 61 76 69 74 75 72 20 76 61 72 65 C4 79 61 C3	tat savitur vareṇyaṃ
+enc	bhargo devasya dhīmahi	62 68 61 72 67 6F 20 64 65 76 61 73 79 61 20 64 68 B6 6D 61 68 69	bhargo devasya dhīmahi
+enc	dhiyo yo naḥ pracodayāt	64 68 69 79 6F 20 79 6F 20 6E 61 AC 20 70 72 61 63 6F 64 61 79 8C 74	dhiyo yo naḥ pracodayāt
+enc	Rāmāyaṇa	52 8C 6D 8C 79 61 C4 61	Rāmāyaṇa
+enc	Mahābhārata	4D 61 68 8C 62 68 8C 72 61 74 61	Mahābhārata
+enc	Pāṇini	50 8C C4 69 6E 69	Pāṇini
+enc	Patañjali	50 61 74 61 DB 6A 61 6C 69	Patañjali
+enc	Kālidāsa	4B 8C 6C 69 64 8C 73 61	Kālidāsa
+enc	Śaṅkarācārya	DD 61 C6 6B 61 72 8C 63 8C 72 79 61	Śaṅkarācārya
+enc	Rāmānujācārya	52 8C 6D 8C 6E 75 6A 8C 63 8C 72 79 61	Rāmānujācārya
+enc	Madhvācārya	4D 61 64 68 76 8C 63 8C 72 79 61	Madhvācārya
+enc	Nārāyaṇa	4E 8C 72 8C 79 61 C4 61	Nārāyaṇa
+enc	Kṛṣṇa	4B BE A6 C4 61	Kṛṣṇa
+enc	Viṣṇu	56 69 A6 C4 75	Viṣṇu
+enc	Śrī Lakṣmī	DD 72 B6 20 4C 61 6B A6 6D B6	Śrī Lakṣmī
+enc	Sarasvatī	53 61 72 61 73 76 61 74 B6	Sarasvatī
+enc	Gaṇeśa	47 61 C4 65 DC 61	Gaṇeśa
+enc	Hanumān	48 61 6E 75 6D 8C 6E	Hanumān
+enc	Bhīṣma	42 68 B6 A6 6D 61	Bhīṣma
+enc	Droṇa	44 72 6F C4 61	Droṇa
+enc	Arjuna	41 72 6A 75 6E 61	Arjuna
+enc	Yudhiṣṭhira	59 75 64 68 69 A6 A2 68 69 72 61	Yudhiṣṭhira
+enc	Duryodhana	44 75 72 79 6F 64 68 61 6E 61	Duryodhana
+enc	Ṛṣi	A4 52 A6 69	Ṛṣi
+enc	ṛṣi	BE A6 69	ṛṣi
+enc	ṛtu	BE 74 75	ṛtu
+enc	mṛtyu	6D BE 74 79 75	mṛtyu
+enc	pṛthivī	70 BE 74 68 69 76 B6	pṛthivī
+enc	vṛkṣa	76 BE 6B A6 61	vṛkṣa
+enc	kṛṣṇa	6B BE A6 C4 61	kṛṣṇa
+enc	dṛṣṭi	64 BE A6 A2 69	dṛṣṭi
+enc	smṛti	73 6D BE 74 69	smṛti
+enc	śruti	DC 72 75 74 69	śruti
+enc	ā́ī́ū́ṛ́	FE C8 F7 C1	ā́ī́ū́ṛ́
+enc	á é í ó ú	87 20 8E 20 E1 20 FA 20 9C	á é í ó ú
+enc	à è ì ò ù	88 20 8F 20 F8 20 98 20 9D	à è ì ò ù
+enc	Á É Í Ó Ú	E7 20 83 20 EA 20 EE 20 F2	Á É Í Ó Ú
+enc	À È Ì Ò Ù	F5 20 E9 20 ED 20 F1 20 F4	À È Ì Ò Ù
+enc	ḗ ṓ	B5 BD 65 20 B5 BD 6F	ḗ ṓ
+enc	ū́ ū̀	F7 20 7F	ū́ ū̀
+enc	ī́ ī̀	C8 20 C9	ī́ ī̀
+enc	ṛ́ ṛ̀	C1 20 C2	ṛ́ ṛ̀
+enc	ã ĩ ũ	8B 20 9B 20 D6 75	ã ĩ ũ
+enc	ẽ õ	D6 65 20 D6 6F	ẽ õ
+enc	ā̃ ī̃	B0 20 B2	ā̃ ī̃
+enc	ĕ ŏ ă	7E 65 20 7E 6F 20 B7	ĕ ŏ ă
+enc	ǎ ě ǐ ǒ ǔ	7C 61 20 7C 65 20 7C 69 20 7C 6F 20 7C 75	ǎ ě ǐ ǒ ǔ
+enc	ṭ ṭh ḍ ḍh ṇ	A2 20 A2 68 20 CE 20 CE 68 20 C4	ṭ ṭh ḍ ḍh ṇ
+enc	ś ṣ s ṣ	DC 20 A6 20 73 20 A6	ś ṣ s ṣ
+enc	Ḥ Ḵ	A4 48 20 AF 4B	Ḥ Ḵ
+enc	ṯ	AF 74	ṯ
+enc	ṉ	C7	ṉ
+enc	ḻ	AF 6C	ḻ
+enc	Ḻ	FD	Ḻ
+enc	ṟ	BF	ṟ
+enc	Ḷ	FC	Ḷ
+enc	ṁ	C5	ṁ
+enc	Ṁ	CB	Ṁ
+enc	ṅ	C6	ṅ
+enc	Ṅ	CC	Ṅ
+enc	ñ	DB	ñ
+enc	Ñ	84	Ñ
+enc	ṇ	C4	ṇ
+enc	Ṇ	A4 4E	Ṇ
+enc	àá	88 87	àá
+enc	oṁ	6F C5	oṁ
+enc	ṇ ṅ ñ ṃ ḥ	C4 20 C6 20 DB 20 C3 20 AC	ṇ ṅ ñ ṃ ḥ
+enc	a-b c.d e;f g,h (i) [j] {k} 'l' "m" 	61 2D 62 20 63 2E 64 20 65 3B 66 20 67 2C 68 20 28 69 29 20 5B 6A 5D 20 7B 6B 7D 20 27 6C 27 20 22 6D 22 20	a-b c.d e;f g,h (i) [j] {k} 'l' "m" 
+enc	0 1 2 3 4 5 6 7 8 9	30 20 31 20 32 20 33 20 34 20 35 20 36 20 37 20 38 20 39	0 1 2 3 4 5 6 7 8 9
+enc	The quick brown fox jumps over the lazy dog	54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67	The quick brown fox jumps over the lazy dog
+enc	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	54 48 45 20 51 55 49 43 4B 20 42 52 4F 57 4E 20 46 4F 58 20 4A 55 4D 50 53 20 4F 56 45 52 20 54 48 45 20 4C 41 5A 59 20 44 4F 47	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG
+enc	Dhammapada: Ṭhāna—Aṭṭhakathā –	44 68 61 6D 6D 61 70 61 64 61 3A 20 A4 54 68 8C 6E 61 97 41 A2 A2 68 61 6B 61 74 68 8C 20 96	Dhammapada: Ṭhāna—Aṭṭhakathā –
+enc	‘Ānanda’ “Ṛṣi”	91 81 6E 61 6E 64 61 92 20 93 A4 52 A6 69 94	‘Ānanda’ “Ṛṣi”
+enc	Brhaspati	42 72 68 61 73 70 61 74 69	Brhaspati
+enc	śrī́	DC 72 C8	śrī́
+enc	Ṅ Ñ Ṭ Ḍ Ṇ Ś Ṣ Ḥ Ṃ Ṛ Ṝ Ḷ Ḹ Ā Ī Ū	CC 20 84 20 A4 54 20 CF 20 A4 4E 20 DD 20 A8 20 A4 48 20 A4 4D 20 A4 52 20 A4 BB 52 20 FC 20 A4 BB 4C 20 81 20 BA 20 BB 55	Ṅ Ñ Ṭ Ḍ Ṇ Ś Ṣ Ḥ Ṃ Ṛ Ṝ Ḷ Ḹ Ā Ī Ū
+dec		20	 
+dec		21	!
+dec		22	"
+dec		23	#
+dec		24	$
+dec		25	%
+dec		26	&
+dec		27	'
+dec		28	(
+dec		29	)
+dec		2A	*
+dec		2B	+
+dec		2C	,
+dec		2D	-
+dec		2E	.
+dec		2F	/
+dec		30	0
+dec		31	1
+dec		32	2
+dec		33	3
+dec		34	4
+dec		35	5
+dec		36	6
+dec		37	7
+dec		38	8
+dec		39	9
+dec		3A	:
+dec		3B	;
+dec		3C	<
+dec		3D	=
+dec		3E	>
+dec		3F	?
+dec		40	@
+dec		41	A
+dec		42	B
+dec		43	C
+dec		44	D
+dec		45	E
+dec		46	F
+dec		47	G
+dec		48	H
+dec		49	I
+dec		4A	J
+dec		4B	K
+dec		4C	L
+dec		4D	M
+dec		4E	N
+dec		4F	O
+dec		50	P
+dec		51	Q
+dec		52	R
+dec		53	S
+dec		54	T
+dec		55	U
+dec		56	V
+dec		57	W
+dec		58	X
+dec		59	Y
+dec		5A	Z
+dec		5B	[
+dec		5C	\
+dec		5D	]
+dec		5E	́
+dec		5F	_
+dec		60	̆
+dec		61	a
+dec		62	b
+dec		63	c
+dec		64	d
+dec		65	e
+dec		66	f
+dec		67	g
+dec		68	h
+dec		69	i
+dec		6A	j
+dec		6B	k
+dec		6C	l
+dec		6D	m
+dec		6E	n
+dec		6F	o
+dec		70	p
+dec		71	q
+dec		72	r
+dec		73	s
+dec		74	t
+dec		75	u
+dec		76	v
+dec		77	w
+dec		78	x
+dec		79	y
+dec		7A	z
+dec		7B	{
+dec		7C	̌
+dec		7D	}
+dec		7E	̆
+dec		7F	ū̀
+dec		80	Ä
+dec		81	Ā
+dec		82	Ç
+dec		83	É
+dec		84	Ñ
+dec		85	Ö
+dec		86	Ü
+dec		87	á
+dec		88	à
+dec		89	â
+dec		8A	ä
+dec		8B	ã
+dec		8C	ā
+dec		8D	ç
+dec		8E	é
+dec		8F	è
+dec		90	ê
+dec		91	‘
+dec		92	’
+dec		93	“
+dec		94	”
+dec		95	´
+dec		96	–
+dec		97	—
+dec		98	ò
+dec		99	ô
+dec		9A	ö
+dec		9B	ĩ
+dec		9C	ú
+dec		9D	ù
+dec		9E	û
+dec		9F	ü
+dec		A0	̃
+dec		A1	̣
+dec		A2	ṭ
+dec		A3	̤
+dec		A4	̣
+dec		A5	̤
+dec		A6	ṣ
+dec		A7	s̤
+dec		A8	Ṣ
+dec		A9	S̤
+dec		AA	ẓ
+dec		AB	z̤
+dec		AC	ḥ
+dec		AD	r̄́
+dec		AE	ẕ
+dec		AF	̱
+dec		B0	ā̃
+dec		B1	̃
+dec		B2	ī̃
+dec		B3	m̐
+dec		B4	̃̄
+dec		B5	̄
+dec		B6	ī
+dec		B7	ă
+dec		B8	ĭ
+dec		B9	Ē
+dec		BA	Ī
+dec		BB	̄
+dec		BC	̌
+dec		BD	́
+dec		BE	ṛ
+dec		BF	ṟ
+dec		C0	ṝ
+dec		C1	ṛ́
+dec		C2	ṛ̀
+dec		C3	ṃ
+dec		C4	ṇ
+dec		C5	ṁ
+dec		C6	ṅ
+dec		C7	ṉ
+dec		C8	ī́
+dec		C9	ī̀
+dec		CA	
+dec		CB	Ṁ
+dec		CC	Ṅ
+dec		CD	Ṉ
+dec		CE	ḍ
+dec		CF	Ḍ
+dec		D0	†
+dec		D1	̆
+dec		D2	●
+dec		D3	§
+dec		D4	g̱ẖ
+dec		D5	°
+dec		D6	̃
+dec		D7	r̄
+dec		D8	ÿ
+dec		D9	Ÿ
+dec		DA	ï
+dec		DB	ñ
+dec		DC	ś
+dec		DD	Ś
+dec		DE	̲
+dec		DF	̲
+dec		E0	ë
+dec		E1	í
+dec		E2	g̱
+dec		E3	G̱
+dec		E4	¤
+dec		E5	Â
+dec		E6	Ê
+dec		E7	Á
+dec		E8	Ë
+dec		E9	È
+dec		EA	Í
+dec		EB	Î
+dec		EC	Ï
+dec		ED	Ì
+dec		EE	Ó
+dec		EF	Ô
+dec		F0	̃
+dec		F1	Ò
+dec		F2	Ú
+dec		F3	Û
+dec		F4	Ù
+dec		F5	À
+dec		F6	Ĩ
+dec		F7	ū́
+dec		F8	ì
+dec		F9	î
+dec		FA	ó
+dec		FB	̆
+dec		FC	Ḷ
+dec		FD	Ḻ
+dec		FE	ā́
+dec		FF	ā̀
+dec		5E 61	á
+dec		5E 41	Á
+dec		5E 6E	ń
+dec		5E 4E	Ń
+dec		5E 74	t́
+dec		5E 54	T́
+dec		5E 64	d́
+dec		5E 44	D́
+dec		5E 73	ś
+dec		5E 53	Ś
+dec		5E 6D	ḿ
+dec		5E 4D	Ḿ
+dec		5E 72	ŕ
+dec		5E 52	Ŕ
+dec		5E 6C	ĺ
+dec		5E 4C	Ĺ
+dec		5E 68	h́
+dec		5E 48	H́
+dec		5E 67	ǵ
+dec		5E 47	Ǵ
+dec		5E 6B	ḱ
+dec		5E 4B	Ḱ
+dec		5E 62	b́
+dec		5E 42	B́
+dec		5E 20	 ́
+dec		5E 5E 61	á́
+dec		61 5E	á
+dec		60 61	ă
+dec		60 41	Ă
+dec		60 6E	n̆
+dec		60 4E	N̆
+dec		60 74	t̆
+dec		60 54	T̆
+dec		60 64	d̆
+dec		60 44	D̆
+dec		60 73	s̆
+dec		60 53	S̆
+dec		60 6D	m̆
+dec		60 4D	M̆
+dec		60 72	r̆
+dec		60 52	R̆
+dec		60 6C	l̆
+dec		60 4C	L̆
+dec		60 68	h̆
+dec		60 48	H̆
+dec		60 67	ğ
+dec		60 47	Ğ
+dec		60 6B	k̆
+dec		60 4B	K̆
+dec		60 62	b̆
+dec		60 42	B̆
+dec		60 20	 ̆
+dec		60 60 61	ă̆
+dec		61 60	ă
+dec		7C 61	ǎ
+dec		7C 41	Ǎ
+dec		7C 6E	ň
+dec		7C 4E	Ň
+dec		7C 74	ť
+dec		7C 54	Ť
+dec		7C 64	ď
+dec		7C 44	Ď
+dec		7C 73	š
+dec		7C 53	Š
+dec		7C 6D	m̌
+dec		7C 4D	M̌
+dec		7C 72	ř
+dec		7C 52	Ř
+dec		7C 6C	ľ
+dec		7C 4C	Ľ
+dec		7C 68	ȟ
+dec		7C 48	Ȟ
+dec		7C 67	ǧ
+dec		7C 47	Ǧ
+dec		7C 6B	ǩ
+dec		7C 4B	Ǩ
+dec		7C 62	b̌
+dec		7C 42	B̌
+dec		7C 20	 ̌
+dec		7C 7C 61	ǎ̌
+dec		61 7C	ǎ
+dec		7E 61	ă
+dec		7E 41	Ă
+dec		7E 6E	n̆
+dec		7E 4E	N̆
+dec		7E 74	t̆
+dec		7E 54	T̆
+dec		7E 64	d̆
+dec		7E 44	D̆
+dec		7E 73	s̆
+dec		7E 53	S̆
+dec		7E 6D	m̆
+dec		7E 4D	M̆
+dec		7E 72	r̆
+dec		7E 52	R̆
+dec		7E 6C	l̆
+dec		7E 4C	L̆
+dec		7E 68	h̆
+dec		7E 48	H̆
+dec		7E 67	ğ
+dec		7E 47	Ğ
+dec		7E 6B	k̆
+dec		7E 4B	K̆
+dec		7E 62	b̆
+dec		7E 42	B̆
+dec		7E 20	 ̆
+dec		7E 7E 61	ă̆
+dec		61 7E	ă
+dec		A0 61	ã
+dec		A0 41	Ã
+dec		A0 6E	ñ
+dec		A0 4E	Ñ
+dec		A0 74	t̃
+dec		A0 54	T̃
+dec		A0 64	d̃
+dec		A0 44	D̃
+dec		A0 73	s̃
+dec		A0 53	S̃
+dec		A0 6D	m̃
+dec		A0 4D	M̃
+dec		A0 72	r̃
+dec		A0 52	R̃
+dec		A0 6C	l̃
+dec		A0 4C	L̃
+dec		A0 68	h̃
+dec		A0 48	H̃
+dec		A0 67	g̃
+dec		A0 47	G̃
+dec		A0 6B	k̃
+dec		A0 4B	K̃
+dec		A0 62	b̃
+dec		A0 42	B̃
+dec		A0 20	 ̃
+dec		A0 A0 61	ã̃
+dec		61 A0	ã
+dec		A1 61	ạ
+dec		A1 41	Ạ
+dec		A1 6E	ṇ
+dec		A1 4E	Ṇ
+dec		A1 74	ṭ
+dec		A1 54	Ṭ
+dec		A1 64	ḍ
+dec		A1 44	Ḍ
+dec		A1 73	ṣ
+dec		A1 53	Ṣ
+dec		A1 6D	ṃ
+dec		A1 4D	Ṃ
+dec		A1 72	ṛ
+dec		A1 52	Ṛ
+dec		A1 6C	ḷ
+dec		A1 4C	Ḷ
+dec		A1 68	ḥ
+dec		A1 48	Ḥ
+dec		A1 67	g̣
+dec		A1 47	G̣
+dec		A1 6B	ḳ
+dec		A1 4B	Ḳ
+dec		A1 62	ḅ
+dec		A1 42	Ḅ
+dec		A1 20	 ̣
+dec		A1 A1 61	ạ̣
+dec		61 A1	ạ
+dec		A3 61	a̤
+dec		A3 41	A̤
+dec		A3 6E	n̤
+dec		A3 4E	N̤
+dec		A3 74	t̤
+dec		A3 54	T̤
+dec		A3 64	d̤
+dec		A3 44	D̤
+dec		A3 73	s̤
+dec		A3 53	S̤
+dec		A3 6D	m̤
+dec		A3 4D	M̤
+dec		A3 72	r̤
+dec		A3 52	R̤
+dec		A3 6C	l̤
+dec		A3 4C	L̤
+dec		A3 68	h̤
+dec		A3 48	H̤
+dec		A3 67	g̤
+dec		A3 47	G̤
+dec		A3 6B	k̤
+dec		A3 4B	K̤
+dec		A3 62	b̤
+dec		A3 42	B̤
+dec		A3 20	 ̤
+dec		A3 A3 61	a̤̤
+dec		61 A3	a̤
+dec		A4 61	ạ
+dec		A4 41	Ạ
+dec		A4 6E	ṇ
+dec		A4 4E	Ṇ
+dec		A4 74	ṭ
+dec		A4 54	Ṭ
+dec		A4 64	ḍ
+dec		A4 44	Ḍ
+dec		A4 73	ṣ
+dec		A4 53	Ṣ
+dec		A4 6D	ṃ
+dec		A4 4D	Ṃ
+dec		A4 72	ṛ
+dec		A4 52	Ṛ
+dec		A4 6C	ḷ
+dec		A4 4C	Ḷ
+dec		A4 68	ḥ
+dec		A4 48	Ḥ
+dec		A4 67	g̣
+dec		A4 47	G̣
+dec		A4 6B	ḳ
+dec		A4 4B	Ḳ
+dec		A4 62	ḅ
+dec		A4 42	Ḅ
+dec		A4 20	 ̣
+dec		A4 A4 61	ạ̣
+dec		61 A4	ạ
+dec		A5 61	a̤
+dec		A5 41	A̤
+dec		A5 6E	n̤
+dec		A5 4E	N̤
+dec		A5 74	t̤
+dec		A5 54	T̤
+dec		A5 64	d̤
+dec		A5 44	D̤
+dec		A5 73	s̤
+dec		A5 53	S̤
+dec		A5 6D	m̤
+dec		A5 4D	M̤
+dec		A5 72	r̤
+dec		A5 52	R̤
+dec		A5 6C	l̤
+dec		A5 4C	L̤
+dec		A5 68	h̤
+dec		A5 48	H̤
+dec		A5 67	g̤
+dec		A5 47	G̤
+dec		A5 6B	k̤
+dec		A5 4B	K̤
+dec		A5 62	b̤
+dec		A5 42	B̤
+dec		A5 20	 ̤
+dec		A5 A5 61	a̤̤
+dec		61 A5	a̤
+dec		AF 61	a̱
+dec		AF 41	A̱
+dec		AF 6E	ṉ
+dec		AF 4E	Ṉ
+dec		AF 74	ṯ
+dec		AF 54	Ṯ
+dec		AF 64	ḏ
+dec		AF 44	Ḏ
+dec		AF 73	s̱
+dec		AF 53	S̱
+dec		AF 6D	m̱
+dec		AF 4D	M̱
+dec		AF 72	ṟ
+dec		AF 52	Ṟ
+dec		AF 6C	ḻ
+dec		AF 4C	Ḻ
+dec		AF 68	ẖ
+dec		AF 48	H̱
+dec		AF 67	g̱
+dec		AF 47	G̱
+dec		AF 6B	ḵ
+dec		AF 4B	Ḵ
+dec		AF 62	ḇ
+dec		AF 42	Ḇ
+dec		AF 20	 ̱
+dec		AF AF 61	a̱̱
+dec		61 AF	a̱
+dec		B1 61	ã
+dec		B1 41	Ã
+dec		B1 6E	ñ
+dec		B1 4E	Ñ
+dec		B1 74	t̃
+dec		B1 54	T̃
+dec		B1 64	d̃
+dec		B1 44	D̃
+dec		B1 73	s̃
+dec		B1 53	S̃
+dec		B1 6D	m̃
+dec		B1 4D	M̃
+dec		B1 72	r̃
+dec		B1 52	R̃
+dec		B1 6C	l̃
+dec		B1 4C	L̃
+dec		B1 68	h̃
+dec		B1 48	H̃
+dec		B1 67	g̃
+dec		B1 47	G̃
+dec		B1 6B	k̃
+dec		B1 4B	K̃
+dec		B1 62	b̃
+dec		B1 42	B̃
+dec		B1 20	 ̃
+dec		B1 B1 61	ã̃
+dec		61 B1	ã
+dec		B4 61	ã̄
+dec		B4 41	Ã̄
+dec		B4 6E	ñ̄
+dec		B4 4E	Ñ̄
+dec		B4 74	t̃̄
+dec		B4 54	T̃̄
+dec		B4 64	d̃̄
+dec		B4 44	D̃̄
+dec		B4 73	s̃̄
+dec		B4 53	S̃̄
+dec		B4 6D	m̃̄
+dec		B4 4D	M̃̄
+dec		B4 72	r̃̄
+dec		B4 52	R̃̄
+dec		B4 6C	l̃̄
+dec		B4 4C	L̃̄
+dec		B4 68	h̃̄
+dec		B4 48	H̃̄
+dec		B4 67	g̃̄
+dec		B4 47	G̃̄
+dec		B4 6B	k̃̄
+dec		B4 4B	K̃̄
+dec		B4 62	b̃̄
+dec		B4 42	B̃̄
+dec		B4 20	 ̃̄
+dec		B4 B4 61	ã̄̃̄
+dec		61 B4	ã̄
+dec		B5 61	ā
+dec		B5 41	Ā
+dec		B5 6E	n̄
+dec		B5 4E	N̄
+dec		B5 74	t̄
+dec		B5 54	T̄
+dec		B5 64	d̄
+dec		B5 44	D̄
+dec		B5 73	s̄
+dec		B5 53	S̄
+dec		B5 6D	m̄
+dec		B5 4D	M̄
+dec		B5 72	r̄
+dec		B5 52	R̄
+dec		B5 6C	l̄
+dec		B5 4C	L̄
+dec		B5 68	h̄
+dec		B5 48	H̄
+dec		B5 67	ḡ
+dec		B5 47	Ḡ
+dec		B5 6B	k̄
+dec		B5 4B	K̄
+dec		B5 62	b̄
+dec		B5 42	B̄
+dec		B5 20	 ̄
+dec		B5 B5 61	ā̄
+dec		61 B5	ā
+dec		BB 61	ā
+dec		BB 41	Ā
+dec		BB 6E	n̄
+dec		BB 4E	N̄
+dec		BB 74	t̄
+dec		BB 54	T̄
+dec		BB 64	d̄
+dec		BB 44	D̄
+dec		BB 73	s̄
+dec		BB 53	S̄
+dec		BB 6D	m̄
+dec		BB 4D	M̄
+dec		BB 72	r̄
+dec		BB 52	R̄
+dec		BB 6C	l̄
+dec		BB 4C	L̄
+dec		BB 68	h̄
+dec		BB 48	H̄
+dec		BB 67	ḡ
+dec		BB 47	Ḡ
+dec		BB 6B	k̄
+dec		BB 4B	K̄
+dec		BB 62	b̄
+dec		BB 42	B̄
+dec		BB 20	 ̄
+dec		BB BB 61	ā̄
+dec		61 BB	ā
+dec		BC 61	ǎ
+dec		BC 41	Ǎ
+dec		BC 6E	ň
+dec		BC 4E	Ň
+dec		BC 74	ť
+dec		BC 54	Ť
+dec		BC 64	ď
+dec		BC 44	Ď
+dec		BC 73	š
+dec		BC 53	Š
+dec		BC 6D	m̌
+dec		BC 4D	M̌
+dec		BC 72	ř
+dec		BC 52	Ř
+dec		BC 6C	ľ
+dec		BC 4C	Ľ
+dec		BC 68	ȟ
+dec		BC 48	Ȟ
+dec		BC 67	ǧ
+dec		BC 47	Ǧ
+dec		BC 6B	ǩ
+dec		BC 4B	Ǩ
+dec		BC 62	b̌
+dec		BC 42	B̌
+dec		BC 20	 ̌
+dec		BC BC 61	ǎ̌
+dec		61 BC	ǎ
+dec		BD 61	á
+dec		BD 41	Á
+dec		BD 6E	ń
+dec		BD 4E	Ń
+dec		BD 74	t́
+dec		BD 54	T́
+dec		BD 64	d́
+dec		BD 44	D́
+dec		BD 73	ś
+dec		BD 53	Ś
+dec		BD 6D	ḿ
+dec		BD 4D	Ḿ
+dec		BD 72	ŕ
+dec		BD 52	Ŕ
+dec		BD 6C	ĺ
+dec		BD 4C	Ĺ
+dec		BD 68	h́
+dec		BD 48	H́
+dec		BD 67	ǵ
+dec		BD 47	Ǵ
+dec		BD 6B	ḱ
+dec		BD 4B	Ḱ
+dec		BD 62	b́
+dec		BD 42	B́
+dec		BD 20	 ́
+dec		BD BD 61	á́
+dec		61 BD	á
+dec		D1 61	ă
+dec		D1 41	Ă
+dec		D1 6E	n̆
+dec		D1 4E	N̆
+dec		D1 74	t̆
+dec		D1 54	T̆
+dec		D1 64	d̆
+dec		D1 44	D̆
+dec		D1 73	s̆
+dec		D1 53	S̆
+dec		D1 6D	m̆
+dec		D1 4D	M̆
+dec		D1 72	r̆
+dec		D1 52	R̆
+dec		D1 6C	l̆
+dec		D1 4C	L̆
+dec		D1 68	h̆
+dec		D1 48	H̆
+dec		D1 67	ğ
+dec		D1 47	Ğ
+dec		D1 6B	k̆
+dec		D1 4B	K̆
+dec		D1 62	b̆
+dec		D1 42	B̆
+dec		D1 20	 ̆
+dec		D1 D1 61	ă̆
+dec		61 D1	ă
+dec		D6 61	ã
+dec		D6 41	Ã
+dec		D6 6E	ñ
+dec		D6 4E	Ñ
+dec		D6 74	t̃
+dec		D6 54	T̃
+dec		D6 64	d̃
+dec		D6 44	D̃
+dec		D6 73	s̃
+dec		D6 53	S̃
+dec		D6 6D	m̃
+dec		D6 4D	M̃
+dec		D6 72	r̃
+dec		D6 52	R̃
+dec		D6 6C	l̃
+dec		D6 4C	L̃
+dec		D6 68	h̃
+dec		D6 48	H̃
+dec		D6 67	g̃
+dec		D6 47	G̃
+dec		D6 6B	k̃
+dec		D6 4B	K̃
+dec		D6 62	b̃
+dec		D6 42	B̃
+dec		D6 20	 ̃
+dec		D6 D6 61	ã̃
+dec		61 D6	ã
+dec		F0 61	ã
+dec		F0 41	Ã
+dec		F0 6E	ñ
+dec		F0 4E	Ñ
+dec		F0 74	t̃
+dec		F0 54	T̃
+dec		F0 64	d̃
+dec		F0 44	D̃
+dec		F0 73	s̃
+dec		F0 53	S̃
+dec		F0 6D	m̃
+dec		F0 4D	M̃
+dec		F0 72	r̃
+dec		F0 52	R̃
+dec		F0 6C	l̃
+dec		F0 4C	L̃
+dec		F0 68	h̃
+dec		F0 48	H̃
+dec		F0 67	g̃
+dec		F0 47	G̃
+dec		F0 6B	k̃
+dec		F0 4B	K̃
+dec		F0 62	b̃
+dec		F0 42	B̃
+dec		F0 20	 ̃
+dec		F0 F0 61	ã̃
+dec		61 F0	ã
+dec		FB 61	ă
+dec		FB 41	Ă
+dec		FB 6E	n̆
+dec		FB 4E	N̆
+dec		FB 74	t̆
+dec		FB 54	T̆
+dec		FB 64	d̆
+dec		FB 44	D̆
+dec		FB 73	s̆
+dec		FB 53	S̆
+dec		FB 6D	m̆
+dec		FB 4D	M̆
+dec		FB 72	r̆
+dec		FB 52	R̆
+dec		FB 6C	l̆
+dec		FB 4C	L̆
+dec		FB 68	h̆
+dec		FB 48	H̆
+dec		FB 67	ğ
+dec		FB 47	Ğ
+dec		FB 6B	k̆
+dec		FB 4B	K̆
+dec		FB 62	b̆
+dec		FB 42	B̆
+dec		FB 20	 ̆
+dec		FB FB 61	ă̆
+dec		61 FB	ă

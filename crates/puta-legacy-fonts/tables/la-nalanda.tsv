@@ -1,0 +1,240 @@
+# Nalanda / Nalandagar (IAST transliteration fonts): glyph code -> Unicode Latin.
+# Source: BV Mudrana, bv-legacy-converters.js (NALANDA, NAL_PREFIX, NAL_CAP, NAL_LC), by the
+# repository owner, ported with attribution. The glyphs were matched outline for outline against
+# the BV fonts, which were made from Nalanda. Licence: see THIRD_PARTY.md.
+# completeness: complete
+#
+# Columns: code, class, Unicode, preference, codepoints (comment, ignored by the reader).
+# letter  glyph drawn on its own; the value is the text it stands for (a base letter, a precomposed
+#         letter, or a letter with its accents).
+# accent  zero-width dead-key accent typed BEFORE its letter; decoding appends the value (a
+#         combining mark) to the next glyph's text. Preference: `cap` / `lc` = the glyph to write
+#         for that mark on a capital or ascender letter / on a lower-case letter; `read` = decoded
+#         only, never written.
+# spacer  empty glyph (code CA).
+# Preference `read` on a letter row: another, lower code already writes the same value.
+# Bytes below 0x20 have no row: they pass through unchanged.
+20	letter	 		U+0020
+21	letter	!		U+0021
+22	letter	"		U+0022
+23	letter	#		U+0023
+24	letter	$		U+0024
+25	letter	%		U+0025
+26	letter	&		U+0026
+27	letter	'		U+0027
+28	letter	(		U+0028
+29	letter	)		U+0029
+2A	letter	*		U+002A
+2B	letter	+		U+002B
+2C	letter	,		U+002C
+2D	letter	-		U+002D
+2E	letter	.		U+002E
+2F	letter	/		U+002F
+30	letter	0		U+0030
+31	letter	1		U+0031
+32	letter	2		U+0032
+33	letter	3		U+0033
+34	letter	4		U+0034
+35	letter	5		U+0035
+36	letter	6		U+0036
+37	letter	7		U+0037
+38	letter	8		U+0038
+39	letter	9		U+0039
+3A	letter	:		U+003A
+3B	letter	;		U+003B
+3C	letter	<		U+003C
+3D	letter	=		U+003D
+3E	letter	>		U+003E
+3F	letter	?		U+003F
+40	letter	@		U+0040
+41	letter	A		U+0041
+42	letter	B		U+0042
+43	letter	C		U+0043
+44	letter	D		U+0044
+45	letter	E		U+0045
+46	letter	F		U+0046
+47	letter	G		U+0047
+48	letter	H		U+0048
+49	letter	I		U+0049
+4A	letter	J		U+004A
+4B	letter	K		U+004B
+4C	letter	L		U+004C
+4D	letter	M		U+004D
+4E	letter	N		U+004E
+4F	letter	O		U+004F
+50	letter	P		U+0050
+51	letter	Q		U+0051
+52	letter	R		U+0052
+53	letter	S		U+0053
+54	letter	T		U+0054
+55	letter	U		U+0055
+56	letter	V		U+0056
+57	letter	W		U+0057
+58	letter	X		U+0058
+59	letter	Y		U+0059
+5A	letter	Z		U+005A
+5B	letter	[		U+005B
+5C	letter	\		U+005C
+5D	letter	]		U+005D
+5E	accent	́	cap	U+0301
+5F	letter	_		U+005F
+60	accent	̆	read	U+0306
+61	letter	a		U+0061
+62	letter	b		U+0062
+63	letter	c		U+0063
+64	letter	d		U+0064
+65	letter	e		U+0065
+66	letter	f		U+0066
+67	letter	g		U+0067
+68	letter	h		U+0068
+69	letter	i		U+0069
+6A	letter	j		U+006A
+6B	letter	k		U+006B
+6C	letter	l		U+006C
+6D	letter	m		U+006D
+6E	letter	n		U+006E
+6F	letter	o		U+006F
+70	letter	p		U+0070
+71	letter	q		U+0071
+72	letter	r		U+0072
+73	letter	s		U+0073
+74	letter	t		U+0074
+75	letter	u		U+0075
+76	letter	v		U+0076
+77	letter	w		U+0077
+78	letter	x		U+0078
+79	letter	y		U+0079
+7A	letter	z		U+007A
+7B	letter	{		U+007B
+7C	accent	̌	lc	U+030C
+7D	letter	}		U+007D
+7E	accent	̆	lc	U+0306
+7F	letter	ū̀		U+016B U+0300
+80	letter	Ä		U+00C4
+81	letter	Ā		U+0100
+82	letter	Ç		U+00C7
+83	letter	É		U+00C9
+84	letter	Ñ		U+00D1
+85	letter	Ö		U+00D6
+86	letter	Ü		U+00DC
+87	letter	á		U+00E1
+88	letter	à		U+00E0
+89	letter	â		U+00E2
+8A	letter	ä		U+00E4
+8B	letter	ã		U+00E3
+8C	letter	ā		U+0101
+8D	letter	ç		U+00E7
+8E	letter	é		U+00E9
+8F	letter	è		U+00E8
+90	letter	ê		U+00EA
+91	letter	‘		U+2018
+92	letter	’		U+2019
+93	letter	“		U+201C
+94	letter	”		U+201D
+95	letter	´		U+00B4
+96	letter	–		U+2013
+97	letter	—		U+2014
+98	letter	ò		U+00F2
+99	letter	ô		U+00F4
+9A	letter	ö		U+00F6
+9B	letter	ĩ		U+0129
+9C	letter	ú		U+00FA
+9D	letter	ù		U+00F9
+9E	letter	û		U+00FB
+9F	letter	ü		U+00FC
+A0	accent	̃	cap	U+0303
+A1	accent	̣	read	U+0323
+A2	letter	ṭ		U+1E6D
+A3	accent	̤	read	U+0324
+A4	accent	̣	lc	U+0323
+A5	accent	̤	lc	U+0324
+A6	letter	ṣ		U+1E63
+A7	letter	s̤		U+0073 U+0324
+A8	letter	Ṣ		U+1E62
+A9	letter	S̤		U+0053 U+0324
+AA	letter	ẓ		U+1E93
+AB	letter	z̤		U+007A U+0324
+AC	letter	ḥ		U+1E25
+AD	letter	r̄́		U+0072 U+0304 U+0301
+AE	letter	ẕ		U+1E95
+AF	accent	̱	lc	U+0331
+B0	letter	ā̃		U+0101 U+0303
+B1	accent	̃	read	U+0303
+B2	letter	ī̃		U+012B U+0303
+B3	letter	m̐		U+006D U+0310
+B4	accent	̃̄	read	U+0303 U+0304
+B5	accent	̄	lc	U+0304
+B6	letter	ī		U+012B
+B7	letter	ă		U+0103
+B8	letter	ĭ		U+012D
+B9	letter	Ē		U+0112
+BA	letter	Ī		U+012A
+BB	accent	̄	cap	U+0304
+BC	accent	̌	cap	U+030C
+BD	accent	́	lc	U+0301
+BE	letter	ṛ		U+1E5B
+BF	letter	ṟ		U+1E5F
+C0	letter	ṝ		U+1E5D
+C1	letter	ṛ́		U+1E5B U+0301
+C2	letter	ṛ̀		U+1E5B U+0300
+C3	letter	ṃ		U+1E43
+C4	letter	ṇ		U+1E47
+C5	letter	ṁ		U+1E41
+C6	letter	ṅ		U+1E45
+C7	letter	ṉ		U+1E49
+C8	letter	ī́		U+012B U+0301
+C9	letter	ī̀		U+012B U+0300
+CA	spacer			
+CB	letter	Ṁ		U+1E40
+CC	letter	Ṅ		U+1E44
+CD	letter	Ṉ		U+1E48
+CE	letter	ḍ		U+1E0D
+CF	letter	Ḍ		U+1E0C
+D0	letter	†		U+2020
+D1	accent	̆	cap	U+0306
+D2	letter	●		U+25CF
+D3	letter	§		U+00A7
+D4	letter	g̱ẖ		U+0067 U+0331 U+0068 U+0331
+D5	letter	°		U+00B0
+D6	accent	̃	lc	U+0303
+D7	letter	r̄		U+0072 U+0304
+D8	letter	ÿ		U+00FF
+D9	letter	Ÿ		U+0178
+DA	letter	ï		U+00EF
+DB	letter	ñ		U+00F1
+DC	letter	ś		U+015B
+DD	letter	Ś		U+015A
+DE	letter	̲		U+0332
+DF	letter	̲	read	U+0332
+E0	letter	ë		U+00EB
+E1	letter	í		U+00ED
+E2	letter	g̱		U+0067 U+0331
+E3	letter	G̱		U+0047 U+0331
+E4	letter	¤		U+00A4
+E5	letter	Â		U+00C2
+E6	letter	Ê		U+00CA
+E7	letter	Á		U+00C1
+E8	letter	Ë		U+00CB
+E9	letter	È		U+00C8
+EA	letter	Í		U+00CD
+EB	letter	Î		U+00CE
+EC	letter	Ï		U+00CF
+ED	letter	Ì		U+00CC
+EE	letter	Ó		U+00D3
+EF	letter	Ô		U+00D4
+F0	accent	̃	read	U+0303
+F1	letter	Ò		U+00D2
+F2	letter	Ú		U+00DA
+F3	letter	Û		U+00DB
+F4	letter	Ù		U+00D9
+F5	letter	À		U+00C0
+F6	letter	Ĩ		U+0128
+F7	letter	ū́		U+016B U+0301
+F8	letter	ì		U+00EC
+F9	letter	î		U+00EE
+FA	letter	ó		U+00F3
+FB	accent	̆	read	U+0306
+FC	letter	Ḷ		U+1E36
+FD	letter	Ḻ		U+1E3A
+FE	letter	ā́		U+0101 U+0301
+FF	letter	ā̀		U+0101 U+0300

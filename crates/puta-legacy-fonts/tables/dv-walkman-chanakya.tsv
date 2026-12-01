@@ -1,0 +1,142 @@
+# Walkman-Chanakya-901 to Unicode Devanagari. Generated from BV Mudrana's bv-legacy-converters.js (BV.DevLegacy.tables).
+# source: BV Mudrana (brahmavidya.co.in/bv-mudrana), by the repository owner; tables matched glyph outline by glyph outline against the BV Chitkala fonts.
+# completeness: partial (the BV table covers 136 codes; letters such as ङ ऊ ऋ and the digits are not mapped)
+# columns: hex code(s) <TAB> class <TAB> Unicode (\u{XXXX} = an invisible character) <TAB> note
+# sign-pre: value = text that follows the i-sign (e.g. an anusvara); note "reph" = the glyph also carries a reph.
+# reph: value = text that follows the reph. note "read" = recognised when decoding, never written.
+21	punct	!	
+22	half	ष्	
+23	consonant	रु	
+24	punct	+	
+25	mod	ः	
+26	punct	-	
+27	conjunct	ष्ठ	
+28	punct	(	
+29	punct	)	
+2A	punct	’	
+2B	nukta	़	
+2C	vowel	ए	
+2D	punct	.	
+2E	half	ण्	
+2F	consonant	ध	
+30	digit	0	
+31	digit	1	
+32	digit	2	
+33	digit	3	
+34	digit	4	
+35	digit	5	
+36	digit	6	
+37	digit	7	
+38	digit	8	
+39	digit	9	
+3A	consonant	रू	
+3B	consonant	य	
+3C	consonant	ढ	
+3D	half	त्र्	
+3E	consonant	झ	
+3F	half	घ्	
+40	punct	/	
+41	punct	।	
+42	consonant	ठ	
+43	half	ब्	
+44	half	क्	
+45	half	म्	
+46	half	थ्	
+47	consonant	ळ	
+48	half	भ्	
+49	half	प्	
+4A	conjunct	श्र	
+4B	conjunct	ज्ञ	
+4C	half	स्	
+4D	consonant	ड	
+4E	consonant	छ	
+4F	half	व्	
+50	half	च्	
+51	half	फ्	
+52	half	त्	
+53	sign-above	ै	
+54	half	ज्	
+55	half	न्	
+56	consonant	ट	
+57	sign-above	ॅ	
+58	half	ग्	
+59	half	ल्	
+5A	reph		
+5B	half	ख्	
+5C	punct	?	
+5D	punct	,	
+5E	punct	‘	
+5F	punct	;	
+60	conjunct	ष्ट	
+61	mod	ं	
+62	vowel	इ	
+63	consonant	ब	
+64	consonant	क	
+65	consonant	म	
+66	sign-pre		
+67	consonant	ह	
+68	sign-post	ी	
+69	consonant	प	
+6A	consonant	र	
+6B	sign-post	ा	
+6C	consonant	स	
+6D	vowel	उ	
+6E	consonant	द	
+6F	consonant	व	
+70	consonant	च	
+71	sign-below	ु	
+72	consonant	त	
+73	sign-above	े	
+74	consonant	ज	
+75	consonant	न	
+76	vowel	अ	
+77	sign-below	ू	
+78	consonant	ग	
+79	consonant	ल	
+7A	vattu	्र	
+7B	half	क्ष्	
+7C	conjunct	द्य	
+7D	conjunct	द्व	
+7E	virama	्	
+A1	mod	ँ	
+A2	mod	ः	read
+A3	sign-pre		reph
+A5	punct	ॐ	
+A6	conjunct	ङ्क्ष	
+A7	mod	ँ	read
+A8	punct	ॐ	read
+A9	half	श्	
+AA	vattu	्र	read
+AB	punct	卐	
+AC	conjunct	ष्ट्व	
+AD	consonant	ळ	read
+B1	conjunct	ख्र	
+B2	conjunct	ङ्घ	
+B3	conjunct	क्व	
+B4	punct	*	
+B6	punct	“	
+B7	consonant	ख	
+B8	conjunct	क्च	
+B9	conjunct	छ्व	
+BA	half	ज़्	
+BB	punct	%	
+BC	conjunct	ङ्ख	
+BD	conjunct	द्भ	
+BF	punct	ऽ	
+C1	sign-below	ृ	
+C2	mark	॓	
+C3	conjunct	द्ब	
+C4	sign-below	ु	read
+C5	sign-pre	ं	
+C8	spacer		read
+CB	punct	”	
+D0	conjunct	ख्न	
+E1	vowel	ऌ	
+E3	vattu	्र	read
+E9	conjunct	क्र	
+EA	conjunct	ङ्क्ष	read
+EB	punct	]	
+F1	conjunct	द्र	
+F9	digit	८	
+FA	conjunct	द्ब्र	
+FB	conjunct	ह्र	
