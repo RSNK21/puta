@@ -8,6 +8,7 @@ members = [
   "crates/puta-indesign",
   "crates/puta-legacy-fonts",
   "crates/puta-office",
+  "crates/puta-convert",
   "crates/puta-cli",
   "crates/puta-app",
 ]
@@ -26,6 +27,7 @@ puta-pagemaker = { path = "crates/puta-pagemaker" }
 puta-indesign = { path = "crates/puta-indesign" }
 puta-legacy-fonts = { path = "crates/puta-legacy-fonts" }
 puta-office = { path = "crates/puta-office" }
+puta-convert = { path = "crates/puta-convert" }
 
 anyhow = "1.0"
 thiserror = "2.0"
