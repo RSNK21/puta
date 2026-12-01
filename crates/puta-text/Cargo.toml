@@ -6,13 +6,13 @@ license.workspace = true
 
 [dependencies]
 puta-core.workspace = true
-anyhow.workspace = true
 thiserror.workspace = true
 log.workspace = true
 rustybuzz.workspace = true
 ttf-parser.workspace = true
 fontdb.workspace = true
 unicode-segmentation.workspace = true
-unicode-normalization.workspace = true
 unicode-linebreak.workspace = true
 hypher.workspace = true
+unicode-script.workspace = true
+unicode-bidi.workspace = true

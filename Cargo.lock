@@ -1794,6 +1794,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "indd"
+version = "0.1.0"
+source = "git+https://github.com/storytold/indd-utils?rev=368a72e486749bf9689857d6fdc85292ebe017aa#368a72e486749bf9689857d6fdc85292ebe017aa"
+
+[[package]]
 name = "indexmap"
 version = "2.14.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2951,10 +2956,9 @@ dependencies = [
 name = "puta-indesign"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "byteorder",
+ "indd",
  "log",
- "puta-core",
  "quick-xml 0.42.0",
  "thiserror 2.0.21",
  "zip",
@@ -2973,10 +2977,8 @@ dependencies = [
 name = "puta-office"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "encoding_rs",
  "log",
- "puta-core",
  "quick-xml 0.42.0",
  "thiserror 2.0.21",
  "zip",
@@ -3010,7 +3012,6 @@ dependencies = [
 name = "puta-text"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "fontdb",
  "hypher",
  "log",
@@ -3018,8 +3019,9 @@ dependencies = [
  "rustybuzz",
  "thiserror 2.0.21",
  "ttf-parser",
+ "unicode-bidi",
  "unicode-linebreak",
- "unicode-normalization",
+ "unicode-script",
  "unicode-segmentation",
 ]
 
@@ -3905,6 +3907,12 @@ dependencies = [
  "tempfile",
  "windows-sys 0.61.2",
 ]
+
+[[package]]
+name = "unicode-bidi"
+version = "0.3.18"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5c1cb5db39152898a79168971543b1cb5020dff7fe43c8dc468b0885f5e29df5"
 
 [[package]]
 name = "unicode-bidi-mirroring"
