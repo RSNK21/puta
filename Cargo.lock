@@ -1794,6 +1794,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "indd"
+version = "0.1.0"
+source = "git+https://github.com/storytold/indd-utils?rev=368a72e486749bf9689857d6fdc85292ebe017aa#368a72e486749bf9689857d6fdc85292ebe017aa"
+
+[[package]]
 name = "indexmap"
 version = "2.14.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2951,10 +2956,9 @@ dependencies = [
 name = "puta-indesign"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "byteorder",
+ "indd",
  "log",
- "puta-core",
  "quick-xml 0.42.0",
  "thiserror 2.0.21",
  "zip",
