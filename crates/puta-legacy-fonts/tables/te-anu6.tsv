@@ -1,0 +1,765 @@
+# Anu Script 6 (Telugu) glyph table
+# Source: unicodetononunicode.com Anu font mapping table (anu-mapping.csv, 790 Unicode forms),
+#   https://unicodetononunicode.com/data/anu-mapping.csv  (updated 2026-11-10)
+# Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+# Attribution: "Unicode to Non Unicode, unicodetononunicode.com". Reformatted into this TSV.
+# completeness: partial
+# Codes are Windows-1252 bytes. Rows with the same bytes but different Unicode values are
+# context-dependent (a sign glyph vs. a vattu, say); the decoder tries whole forms first,
+# then vattus after a consonant, then bare signs. Class `vattu-pre` is the ra-vattu that Anu
+# draws before its base consonant: it is moved to the end of the consonant cluster.
+# Class `half` = consonant + virama (pollu form); `conjunct` = cluster with its own glyph;
+# `consonant` also covers consonant + vowel sign written as one glyph (gunintam).
+# Preference `bare`: a ready-made ligature, written only when no anusvara or visarga follows.
+# Preference `read`: a bare body glyph, recognised when decoding but not written because
+# a complete glyph sequence exists for the same consonant.
+
+# --- vowel
+4A	vowel	అ
+50	vowel	ఆ
+57	vowel	ఇ
+44	vowel	ఈ
+4C	vowel	ఉ
+54	vowel	ఊ
+7C B0 B0	vowel	ఋ
+5A	vowel	ఎ
+55	vowel	ఏ
+58	vowel	ఒ
+46	vowel	ఓ
+7C B0 B6	vowel	ౠ
+7E 4C	vowel	ౡ
+53	vowel	ఐ
+42	vowel	ఔ
+
+# --- mod
+4F	mod	ం
+3A	mod	ః
+96	mod	ఁ
+
+# --- sign-post
+8C	sign-post	ా
+
+# --- sign-above
+8D	sign-above	ి
+99	sign-above	ీ
+B3	sign-above	ె
+C0	sign-above	ే
+B8	sign-above	ొ
+CB	sign-above	ో
+D8	sign-above	ౖ
+B3 D8	sign-above	ై
+BA	sign-above	ౌ
+
+# --- sign-below
+95	sign-below	ు
+AF	sign-below	ూ
+24	sign-below	ృ
+
+# --- consonant
+48	consonant	క	read
+4D	consonant	ఖ	read
+51	consonant	గ	read
+84 A6 B0	consonant	ఘ	read
+4B	consonant	చ	read
+4B 8F	consonant	ఛ	read
+2A	consonant	జ	read
+7E AD	consonant	ఝ	read
+3E	consonant	ట	read
+5F	consonant	డ	read
+5F 8F	consonant	ఢ	read
+7D	consonant	ణ
+60	consonant	త	read
+5E 89	consonant	థ	read
+5E	consonant	ద	read
+23	consonant	న
+84	consonant	ప	read
+7C	consonant	బ
+83 8F	consonant	భ	read
+3D B0	consonant	మ
+86	consonant	య	read
+7E	consonant	ర	read
+81	consonant	ల
+89	consonant	శ	read
+2B	consonant	ష	read
+8B	consonant	స	read
+82	consonant	హ	read
+88	consonant	ళ	read
+8E	consonant	ఱ
+56	consonant	ఙ
+26	consonant	ఞ
+84 A6	consonant	ఫ	read
+5E 8F	consonant	ధ	read
+48 9B	consonant	క
+48 EA	consonant	కా
+48 F7	consonant	కి
+48 A9	consonant	కీ
+E4 9B BD	consonant	కు
+E4 9B 80	consonant	కూ
+EF 48	consonant	కె
+F6 48	consonant	కే
+EF 48 E1	consonant	కై
+48 F9	consonant	కొ
+48 CB	consonant	కో
+48 D2	consonant	కౌ
+48 9B 4F	consonant	కం
+48 9B 3A	consonant	కః
+59	consonant	ఖ
+4D EC	consonant	ఖా
+64	consonant	ఖి
+76	consonant	ఖీ
+59 B0	consonant	ఖు
+59 B6	consonant	ఖూ
+4D FF	consonant	ఖె
+4D E8	consonant	ఖే
+4D FF E1	consonant	ఖై
+4D E7	consonant	ఖొ
+4D D5	consonant	ఖో
+4D BA	consonant	ఖౌ
+59 4F	consonant	ఖం
+59 3A	consonant	ఖః
+51 AE	consonant	గ
+51 EA	consonant	గా
+79	consonant	గి
+77	consonant	గీ
+51 AE B0	consonant	గు
+51 AE B6	consonant	గూ
+EF 51	consonant	గె
+F6 51	consonant	గే
+EF 51 E1	consonant	గై
+51 F9	consonant	గొ
+51 CB	consonant	గో
+51 D2	consonant	గౌ
+51 AE 4F	consonant	గం
+51 AE 3A	consonant	గః
+84 A6 AC B0	consonant	ఘ
+84 A6 AC B6	consonant	ఘా
+84 A6 B2 B0	consonant	ఘి
+84 A6 D4 B0	consonant	ఘీ
+84 A6 AC F2	consonant	ఘు
+84 A6 AC FC	consonant	ఘూ
+CC 84 A6 B0	consonant	ఘె
+C0 84 A6 B0	consonant	ఘే
+CC 84 A6 B0 D8	consonant	ఘై
+84 A6 AC B0 E7	consonant	ఘొ
+84 A6 AC B0 D5	consonant	ఘో
+84 A6 AC B0 BF	consonant	ఘౌ
+84 A6 AC B0 4F	consonant	ఘం
+84 A6 AC B0 3A	consonant	ఘః
+4B C7	consonant	చ
+4B 8C	consonant	చా
+7A	consonant	చి
+70	consonant	చీ
+4B C7 B0	consonant	చు
+4B C7 B6	consonant	చూ
+4B B3	consonant	చె
+4B CD	consonant	చే
+4B B3 E1	consonant	చై
+4B F9	consonant	చొ
+4B CB	consonant	చో
+4B F1	consonant	చౌ
+4B C7 4F	consonant	చం
+4B C7 3A	consonant	చః
+4B 8F C7	consonant	ఛ
+4B 8F 8C	consonant	ఛా
+7A 8F	consonant	ఛి
+70 8F	consonant	ఛీ
+4B 8F C7 B0	consonant	ఛు
+4B 8F C7 B6	consonant	ఛూ
+4B 8F B3	consonant	ఛె
+4B 8F CD	consonant	ఛే
+4B 8F B3 E1	consonant	ఛై
+4B 8F F9	consonant	ఛొ
+4B 8F CB	consonant	ఛో
+4B 8F F1	consonant	ఛౌ
+4B 8F C7 4F	consonant	ఛం
+4B 8F C7 3A	consonant	ఛః
+5B	consonant	జ
+2A EC	consonant	జా
+6C	consonant	జి
+72	consonant	జీ
+41	consonant	జు
+45	consonant	జూ
+2A FF	consonant	జె
+2A E8	consonant	జే
+2A FF E1	consonant	జై
+2A E7	consonant	జొ
+2A D5	consonant	జో
+2A BA	consonant	జౌ
+5B 4F	consonant	జం
+5B 3A	consonant	జః
+7E A1 AD	consonant	ఝ
+7E A1 AD EC	consonant	ఝా
+69 AD	consonant	ఝి
+73 AD	consonant	ఝీ
+7E A1 AD B0	consonant	ఝు
+7E A1 AD B6	consonant	ఝూ
+EF 7E AD	consonant	ఝె
+F6 7E AD	consonant	ఝే
+EF 7E AD D8	consonant	ఝై
+EF 7E AD B0	consonant	ఝొ
+EF 7E AD EC	consonant	ఝో
+7E A1 AD BF	consonant	ఝౌ
+7E A1 AD 4F	consonant	ఝం
+7E A1 AD 3A	consonant	ఝః
+40	consonant	ట
+5C EC	consonant	టా
+5C F7	consonant	టి
+5C A9	consonant	టీ
+40 B0	consonant	టు
+40 B6	consonant	టూ
+3E FF	consonant	టె
+3E E8	consonant	టే
+3E FF D8	consonant	టై
+5C E7	consonant	టొ
+5C D5	consonant	టో
+5C BA	consonant	టౌ
+40 4F	consonant	టం
+40 3A	consonant	టః
+7E 94 A1	consonant	ఠ
+7E 94 8C	consonant	ఠా
+69 94	consonant	ఠి
+73 94	consonant	ఠీ
+7E 94 A1 B0	consonant	ఠు
+7E 94 A1 B6	consonant	ఠూ
+EF 7E 94	consonant	ఠె
+F6 7E 94	consonant	ఠే
+EF 7E 94 E1	consonant	ఠై
+7E 94 F9	consonant	ఠొ
+7E 94 CB	consonant	ఠో
+7E 94 D2	consonant	ఠౌ
+7E 94 A1 4F	consonant	ఠం
+7E 94 A1 3A	consonant	ఠః
+5F C8	consonant	డ
+5F A8	consonant	డా
+5F 8D	consonant	డి
+5F 99	consonant	డీ
+5F C8 B0	consonant	డు
+5F C8 B6	consonant	డూ
+5F B3	consonant	డె
+5F CD	consonant	డే
+5F B3 E1	consonant	డై
+5F F9	consonant	డొ
+5F CB	consonant	డో
+5F F1	consonant	డౌ
+5F C8 4F	consonant	డం
+5F C8 3A	consonant	డః
+5F 8F C8	consonant	ఢ
+5F 8F A8	consonant	ఢా
+5F 8F 8D	consonant	ఢి
+5F 8F 99	consonant	ఢీ
+5F 8F C8 B0	consonant	ఢు
+5F 8F C8 B6	consonant	ఢూ
+5F 8F B3	consonant	ఢె
+5F 8F CD	consonant	ఢే
+5F 8F B3 E1	consonant	ఢై
+5F 8F F9	consonant	ఢొ
+5F 8F CB	consonant	ఢో
+5F 8F F1	consonant	ఢౌ
+5F 8F C8 4F	consonant	ఢం
+5F 8F C8 3A	consonant	ఢః
+7D EC	consonant	ణా
+7D F7	consonant	ణి
+7D A9	consonant	ణీ
+7D B0	consonant	ణు
+7D B6	consonant	ణూ
+7D FF	consonant	ణె
+7D E8	consonant	ణే
+7D FF D8	consonant	ణై
+7D F9	consonant	ణొ
+7D CB	consonant	ణో
+7D BA	consonant	ణౌ
+7D 4F	consonant	ణం
+7D 3A	consonant	ణః
+60 C7	consonant	త
+60 8C	consonant	తా
+75	consonant	తి
+66	consonant	తీ
+60 C7 B0	consonant	తు
+60 C7 B6	consonant	తూ
+60 B3	consonant	తె
+60 CD	consonant	తే
+60 B3 E1	consonant	తై
+60 F9	consonant	తొ
+60 CB	consonant	తో
+60 F1	consonant	తౌ
+60 C7 4F	consonant	తం
+60 C7 3A	consonant	తః
+5E 8A CE	consonant	థ
+5E 8A A5	consonant	థా
+6B 8A	consonant	థి
+6E 8A	consonant	థీ
+5E 8A CE B0	consonant	థు
+5E 8A CE B6	consonant	థూ
+5E 8A B3	consonant	థె
+5E 8A CD	consonant	థే
+5E 8A B3 E1	consonant	థై
+5E 8A F9	consonant	థొ
+5E 8A CB	consonant	థో
+5E 8A F1	consonant	థౌ
+5E 8A CE 4F	consonant	థం
+5E 8A CE 3A	consonant	థః
+5E CE	consonant	ద
+5E A5	consonant	దా
+6B	consonant	ది
+6E	consonant	దీ
+5E CE B0	consonant	దు
+5E CE B6	consonant	దూ
+5E B3	consonant	దె
+5E CD	consonant	దే
+5E B3 E1	consonant	దై
+5E F9	consonant	దొ
+5E CB	consonant	దో
+5E F1	consonant	దౌ
+5E CE 4F	consonant	దం
+5E CE 3A	consonant	దః
+5E 8F CE	consonant	ధ
+5E 8F A5	consonant	ధా
+6B 8F	consonant	ధి
+6E 8F	consonant	ధీ
+5E 8F CE B0	consonant	ధు
+5E 8F CE B6	consonant	ధూ
+5E 8F B3	consonant	ధె
+5E 8F CD	consonant	ధే
+5E 8F B3 E1	consonant	ధై
+5E 8F F9	consonant	ధొ
+5E 8F CB	consonant	ధో
+5E 8F F1	consonant	ధౌ
+5E 8F CE 4F	consonant	ధం
+5E 8F CE 3A	consonant	ధః
+3C 8C	consonant	నా
+78	consonant	ని
+68	consonant	నీ
+23 B0	consonant	ను
+23 B6	consonant	నూ
+3C B3	consonant	నె
+3C CD	consonant	నే
+3C B3 E1	consonant	నై
+3C F9	consonant	నొ
+3C CB	consonant	నో
+3C F1	consonant	నౌ
+23 4F	consonant	నం
+23 3A	consonant	నః
+84 AC	consonant	ప
+87 90	consonant	పా
+84 B2	consonant	పి
+84 D4	consonant	పీ
+84 AC F4	consonant	పు
+84 AC EE	consonant	పూ
+CC 84	consonant	పె
+C0 84	consonant	పే
+CC 84 E1	consonant	పై
+87 DA	consonant	పొ
+87 E9	consonant	పో
+87 CF	consonant	పౌ
+84 AC 4F	consonant	పం
+84 AC 3A	consonant	పః
+84 A6 AC	consonant	ఫ
+87 A6 90	consonant	ఫా
+84 A6 B2	consonant	ఫి
+84 A6 D4	consonant	ఫీ
+84 A6 AC F4	consonant	ఫు
+84 A6 AC EE	consonant	ఫూ
+CC 84 A6	consonant	ఫె
+C0 84 A6	consonant	ఫే
+CC 84 A6 E1	consonant	ఫై
+87 A6 DA	consonant	ఫొ
+87 A6 E9	consonant	ఫో
+87 A6 CF	consonant	ఫౌ
+84 A6 AC 4F	consonant	ఫం
+84 A6 AC 3A	consonant	ఫః
+83 EC	consonant	బా
+61	consonant	బి
+63	consonant	బీ
+7C B0	consonant	బు
+7C B6	consonant	బూ
+83 FF	consonant	బె
+83 E8	consonant	బే
+83 FF E1	consonant	బై
+83 E7	consonant	బొ
+83 D5	consonant	బో
+83 BA	consonant	బౌ
+7C 4F	consonant	బం
+7C 3A	consonant	బః
+83 8F 92	consonant	భ
+83 8F EC	consonant	భా
+61 8F	consonant	భి
+63 8F	consonant	భీ
+83 8F 92 B0	consonant	భు
+83 8F 92 B6	consonant	భూ
+83 8F FF	consonant	భె
+83 8F E8	consonant	భే
+83 8F FF E1	consonant	భై
+83 8F E7	consonant	భొ
+83 8F D5	consonant	భో
+83 8F BA	consonant	భౌ
+83 8F 92 4F	consonant	భం
+83 8F 92 3A	consonant	భః
+3D B6	consonant	మా
+71 B0	consonant	మి
+67 B0	consonant	మీ
+3D F2	consonant	ము
+3D FC	consonant	మూ
+22 B3 B0	consonant	మె
+22 CD B0	consonant	మే
+22 B3 B0 D8	consonant	మై
+22 B3 F2	consonant	మొ
+22 B3 B6	consonant	మో
+3D B0 BF	consonant	మౌ
+3D B0 4F	consonant	మం
+3D B0 3A	consonant	మః
+86 C7 B0	consonant	య
+86 C7 B6	consonant	యా
+7E F2	consonant	యి
+7E FC	consonant	యీ
+86 C7 F2	consonant	యు
+86 C7 FC	consonant	యూ
+86 B3 B0	consonant	యె
+86 CD B0	consonant	యే
+86 B3 D8 B0	consonant	యై
+86 B3 F2	consonant	యొ
+86 B3 B6	consonant	యో
+86 C7 B0 BF	consonant	యౌ
+86 C7 B0 4F	consonant	యం
+86 C7 B0 3A	consonant	యః
+7E A1	consonant	ర
+7E 8C	consonant	రా
+69	consonant	రి
+73	consonant	రీ
+7E A1 B0	consonant	రు
+7E A1 B6	consonant	రూ
+EF 7E	consonant	రె
+F6 7E	consonant	రే
+EF 7E E1	consonant	రై
+7E F9	consonant	రొ
+7E CB	consonant	రో
+7E D2	consonant	రౌ
+7E A1 4F	consonant	రం
+7E A1 3A	consonant	రః
+85 EC	consonant	లా
+65	consonant	లి
+62	consonant	లీ
+81 B0	consonant	లు
+81 B6	consonant	లూ
+85 FF	consonant	లె
+85 E8	consonant	లే
+85 FF E1	consonant	లై
+85 E7	consonant	లొ
+85 D5	consonant	లో
+85 BA	consonant	లౌ
+81 4F	consonant	లం
+81 3A	consonant	లః
+3D	consonant	వ
+22 8C	consonant	వా
+71	consonant	వి
+67	consonant	వీ
+3D F4	consonant	వు
+3D EE	consonant	వూ
+22 B3	consonant	వె
+22 CD	consonant	వే
+22 B3 E1	consonant	వై
+22 F9	consonant	వొ
+22 CB	consonant	వో
+22 F1	consonant	వౌ
+3D 4F	consonant	వం
+3D 3A	consonant	వః
+89 D7	consonant	శ
+89 A7	consonant	శా
+74	consonant	శి
+6A	consonant	శీ
+89 D7 C3	consonant	శు
+89 D7 B4	consonant	శూ
+89 DC	consonant	శె
+89 F5	consonant	శే
+89 DC E1	consonant	శై
+89 E7	consonant	శొ
+89 D5	consonant	శో
+89 BA	consonant	శౌ
+89 D7 4F	consonant	శం
+89 D7 3A	consonant	శః
+2B AC	consonant	ష
+91 90	consonant	షా
+2B B2	consonant	షి
+2B D4	consonant	షీ
+2B AC B5	consonant	షు
+2B AC AF	consonant	షూ
+CC 2B	consonant	షె
+C0 2B	consonant	షే
+CC 2B E1	consonant	షై
+91 DA	consonant	షొ
+91 E9	consonant	షో
+91 CF	consonant	షౌ
+2B AC 4F	consonant	షం
+2B AC 3A	consonant	షః
+8B AC	consonant	స
+AA 90	consonant	సా
+8B B2	consonant	సి
+8B D4	consonant	సీ
+8B AC B0	consonant	సు
+8B AC B6	consonant	సూ
+CC 8B	consonant	సె
+C0 8B	consonant	సే
+CC 8B E1	consonant	సై
+AA DA	consonant	సొ
+AA E9	consonant	సో
+AA CF	consonant	సౌ
+8B AC 4F	consonant	సం
+8B AC 3A	consonant	సః
+82 AC EC	consonant	హ
+82 AC F0	consonant	హా
+82 B2 EC	consonant	హి
+82 D4 EC	consonant	హీ
+82 AC 95	consonant	హు
+82 AC FA	consonant	హూ
+CC 82 EC	consonant	హె
+C0 82 EC	consonant	హే
+CC 82 E1 EC	consonant	హై
+82 AC EC B8	consonant	హొ
+82 AC EC D9	consonant	హో
+82 AC EC BA	consonant	హౌ
+82 AC EC 4F	consonant	హం
+82 AC EC 3A	consonant	హః
+88 D7	consonant	ళ
+88 EC	consonant	ళా
+6F	consonant	ళి
+6D	consonant	ళీ
+88 D7 C3	consonant	ళు
+88 D7 B4	consonant	ళూ
+88 DC	consonant	ళె
+88 F5	consonant	ళే
+88 DC E1	consonant	ళై
+88 E7	consonant	ళొ
+88 D5	consonant	ళో
+88 BA	consonant	ళౌ
+88 D7 4F	consonant	ళం
+88 D7 3A	consonant	ళః
+8E EC	consonant	ఱా
+8E F7	consonant	ఱి
+8E A9	consonant	ఱీ
+8E B0	consonant	ఱు
+8E B6	consonant	ఱూ
+8E FF	consonant	ఱె
+8E E8	consonant	ఱే
+8E FF D8	consonant	ఱై
+8E F9	consonant	ఱొ
+8E D5	consonant	ఱో
+8E BA	consonant	ఱౌ
+8E 4F	consonant	ఱం
+8E 3A	consonant	ఱః
+48 9B 24	consonant	కృ
+48 9B 24 EC	consonant	కౄ
+48 9B 96	consonant	కఁ
+59 24	consonant	ఖృ
+59 24 EC	consonant	ఖౄ
+59 96	consonant	ఖఁ
+51 AE 24	consonant	గృ
+51 AE 24 EC	consonant	గౄ
+51 AE 96	consonant	గఁ
+84 A6 AC B0 24	consonant	ఘృ
+84 A6 AC B0 24 EC	consonant	ఘౄ
+84 A6 AC B0 96	consonant	ఘఁ
+4B C7 24	consonant	చృ
+4B C7 24 EC	consonant	చౄ
+4B C7 96	consonant	చఁ
+4B 8F C7 24	consonant	ఛృ
+4B 8F C7 24 EC	consonant	ఛౄ
+4B 8F C7 96	consonant	ఛఁ
+5B 24	consonant	జృ
+5B 24 EC	consonant	జౄ
+5B 96	consonant	జఁ
+7E A1 AD 24	consonant	ఝృ
+7E A1 AD 24 EC	consonant	ఝౄ
+7E A1 AD 96	consonant	ఝఁ
+40 24	consonant	టృ
+40 24 EC	consonant	టౄ
+40 96	consonant	టఁ
+7E 94 A1 24	consonant	ఠృ
+7E 94 A1 24 EC	consonant	ఠౄ
+7E 94 A1 96	consonant	ఠఁ
+5F C8 24	consonant	డృ
+5F C8 24 EC	consonant	డౄ
+5F C8 96	consonant	డఁ
+5F 8F C8 24	consonant	ఢృ
+5F 8F C8 24 EC	consonant	ఢౄ
+5F 8F C8 96	consonant	ఢఁ
+7D 24	consonant	ణృ
+7D 24 EC	consonant	ణౄ
+7D 96	consonant	ణఁ
+60 C7 24	consonant	తృ
+60 C7 24 EC	consonant	తౄ
+60 C7 96	consonant	తఁ
+5E 8A CE 24	consonant	థృ
+5E 8A CE 24 EC	consonant	థౄ
+5E 8A CE 96	consonant	థఁ
+5E CE 24	consonant	దృ
+5E CE 24 EC	consonant	దౄ
+5E CE 96	consonant	దఁ
+5E 8F CE 24	consonant	ధృ
+5E 8F CE 24 EC	consonant	ధౄ
+5E 8F CE 96	consonant	ధఁ
+23 24	consonant	నృ
+23 24 EC	consonant	నౄ
+23 96	consonant	నఁ
+84 AC 24	consonant	పృ
+84 AC 24 EC	consonant	పౄ
+84 AC 96	consonant	పఁ
+84 A6 AC 24	consonant	ఫృ
+84 A6 AC 24 EC	consonant	ఫౄ
+84 A6 AC 96	consonant	ఫఁ
+7C 24	consonant	బృ
+7C 24 EC	consonant	బౄ
+7C 96	consonant	బఁ
+83 8F 92 24	consonant	భృ
+83 8F 92 24 EC	consonant	భౄ
+83 8F 92 96	consonant	భఁ
+3D B0 24	consonant	మృ
+3D B0 24 EC	consonant	మౄ
+3D B0 96	consonant	మఁ
+86 C7 B0 24	consonant	యృ
+86 C7 B0 24 EC	consonant	యౄ
+86 C7 B0 96	consonant	యఁ
+7E A1 24	consonant	రృ
+7E A1 24 EC	consonant	రౄ
+7E A1 96	consonant	రఁ
+81 24	consonant	లృ
+81 24 EC	consonant	లౄ
+81 96	consonant	లఁ
+3D 24	consonant	వృ
+3D 24 EC	consonant	వౄ
+3D 96	consonant	వఁ
+89 D7 24	consonant	శృ
+89 D7 24 EC	consonant	శౄ
+89 D7 96	consonant	శఁ
+2B AC 24	consonant	షృ
+2B AC 24 EC	consonant	షౄ
+2B AC 96	consonant	షఁ
+8B AC 24	consonant	సృ
+8B AC 24 EC	consonant	సౄ
+8B AC 96	consonant	సఁ
+82 AC EC 24	consonant	హృ
+82 AC EC 24 EC	consonant	హౄ
+82 AC EC 96	consonant	హఁ
+88 D7 24	consonant	ళృ
+88 D7 24 EC	consonant	ళౄ
+88 D7 96	consonant	ళఁ
+8E 24	consonant	ఱృ
+8E 24 EC	consonant	ఱౄ
+8E 96	consonant	ఱఁ
+
+# --- conjunct
+48 9B C6	conjunct	క్ష
+48 C6 EA	conjunct	క్షా
+48 F7 C6	conjunct	క్షి
+48 A9 C6	conjunct	క్షీ
+E4 9B C6 BD	conjunct	క్షు
+E4 9B C6 80	conjunct	క్షూ
+EF 48 C6	conjunct	క్షె
+F6 48 C6	conjunct	క్షే
+EF 48 C6 E5	conjunct	క్షై
+48 C6 F9	conjunct	క్షొ
+48 C6 CB	conjunct	క్షో
+48 C6 D2	conjunct	క్షౌ
+48 9B C6 4F	conjunct	క్షం
+48 9B C6 3A	conjunct	క్షః
+47	conjunct	స్త్ర	bare
+52	conjunct	ష్ట్ర	bare
+4E	conjunct	శ్రీ	bare
+48 9B C6 24	conjunct	క్షృ
+48 9B C6 24 EC	conjunct	క్షౄ
+48 9B C6 96	conjunct	క్షఁ
+
+# --- half
+48 B1	half	క్
+4D 98	half	ఖ్
+51 B7	half	గ్
+84 A6 B9 B0	half	ఘ్
+4B 9F	half	చ్
+4B 8F 9F	half	ఛ్
+2A 98	half	జ్
+7E 9F AD	half	ఝ్
+5C 98	half	ట్
+7E 94 9F	half	ఠ్
+5F A3	half	డ్
+5F 8F A3	half	ఢ్
+7D 9F	half	ణ్
+60 9F	half	త్
+5E 8A A3	half	థ్
+5E A3	half	ద్
+5E 8F A3	half	ధ్
+3C A3	half	న్
+84 B9	half	ప్
+84 A6 B9	half	ఫ్
+83 98	half	బ్
+83 8F 98	half	భ్
+22 A3 B0	half	మ్
+86 9F B0	half	య్
+7E 9F	half	ర్
+85 98	half	ల్
+22 A3	half	వ్
+89 98	half	శ్
+2B B9	half	ష్
+8B B9	half	స్
+82 B9 EC	half	హ్
+88 98	half	ళ్
+48 C6 B1	half	క్ష్
+8E 9F	half	ఱ్
+
+# --- vattu-pre
+E3	vattu-pre	్ర
+
+# --- vattu
+7E A1 AD	vattu	్ఝ
+F8	vattu	్క
+9A	vattu	్ఖ
+BE	vattu	్గ
+C9	vattu	్ఘ
+F3	vattu	్చ
+F3	vattu	్ౘ్
+F3 9D	vattu	్ఛ
+FB	vattu	్జ
+FB	vattu	్ౙ
+FD	vattu	్ఞ
+93	vattu	్ట
+BB	vattu	్ఠ
+DB	vattu	్డ
+E2	vattu	్ణ
+EB	vattu	్త
+D6	vattu	్థ
+ED	vattu	్ద
+9C	vattu	్ధ
+DF	vattu	్న
+E6	vattu	్ప
+E6 9D	vattu	్ఫ
+C4	vattu	్బ
+C4 9D	vattu	్భ
+E0	vattu	్మ
+BC	vattu	్య
+C1	vattu	్ల
+DE	vattu	్వ
+C5	vattu	్శ
+C2	vattu	్ష
+9E	vattu	్స
+9D	vattu	్హ
+A4	vattu	్ళ
+5D	vattu	్ఱ
+3B	vattu	్ష్మ
+43	vattu	్పు
+
+# --- digit
+30	digit	౦
+31	digit	౧
+32	digit	౨
+33	digit	౩
+34	digit	౪
+35	digit	౫
+36	digit	౬
+37	digit	౭
+38	digit	౮
+39	digit	౯
+
+# --- punct
+27	punct	‘
+D1	punct	’
+27 27	punct	“
+D1 D1	punct	”
+49	punct	।
+49 49	punct	॥

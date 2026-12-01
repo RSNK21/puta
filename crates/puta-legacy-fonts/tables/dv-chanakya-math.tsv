@@ -1,0 +1,233 @@
+# Chanakya Math (Chanakyamath) to Unicode Devanagari. Generated from BV Mudrana's bv-legacy-converters.js (BV.DevLegacy.tables).
+# source: BV Mudrana (brahmavidya.co.in/bv-mudrana), by the repository owner; tables matched glyph outline by glyph outline against the BV Chitkala fonts.
+# completeness: complete
+# columns: hex code(s) <TAB> class <TAB> Unicode (\u{XXXX} = an invisible character) <TAB> note
+# sign-pre: value = text that follows the i-sign (e.g. an anusvara); note "reph" = the glyph also carries a reph.
+# reph: value = text that follows the reph. note "read" = recognised when decoding, never written.
+10	vowel	ऍ	
+12	vowel	ऑ	
+16	sign-post	ा	read
+18	vowel	औ	
+19	sign-post	ॉ	
+21	punct	!	
+22	punct	卐	
+23	conjunct	प्त	
+24	punct	.	
+25	conjunct	त्न	
+26	punct	×	
+27	punct	%	
+28	punct	(	
+29	punct	)	
+2A	punct	*	
+2B	punct	+	
+2C	punct	,	
+2D	punct	-	
+2E	punct	.	read
+2F	punct	/	
+30	digit	०	
+31	digit	१	
+32	digit	२	
+33	digit	३	
+34	digit	४	
+35	digit	५	
+36	digit	६	
+37	digit	७	
+38	digit	८	
+39	digit	९	
+3A	punct	:	
+3B	punct	;	
+3C	punct	<	
+3D	punct	=	
+3E	punct	>	
+3F	punct	?	
+40	conjunct	ञ्च	
+41	vattu	्र	
+42	conjunct	क्च	
+43	conjunct	ष्ट	
+44	conjunct	ष्ठ	
+45	conjunct	श्व	
+46	conjunct	स्न	
+47	conjunct	त्र	
+48	punct	॥	
+49	conjunct	ढ्ढ	
+4A	conjunct	छ्व	
+4B	vattu	्य	
+4C	consonant	रु	
+4D	consonant	रू	
+4E	consonant	हृ	
+4F	conjunct	ह्र	
+50	conjunct	क्क	
+51	conjunct	क्त	
+52	conjunct	क्र	
+53	half	स्	
+54	conjunct	ञ्ज	
+55	punct	\u{2009}	
+56	conjunct	ङ्क	
+57	conjunct	ङ्ख	
+58	conjunct	ङ्ग	
+59	conjunct	ङ्घ	
+5A	reph	ं	
+5B	punct	[	
+5C	conjunct	झ्र	
+5D	punct	]	
+5E	conjunct	ट्ट	
+5F	conjunct	ट्ठ	
+60	conjunct	क्व	
+61	conjunct	ड्ड	
+62	conjunct	ड्ढ	
+63	half	ष्	
+64	conjunct	स्र	
+65	conjunct	द्ग	
+66	conjunct	द्घ	
+67	conjunct	द्द	
+68	conjunct	द्ध	
+69	conjunct	द्ब	
+6A	conjunct	द्भ	
+6B	conjunct	द्म	
+6C	conjunct	द्य	
+6D	conjunct	द्व	
+6E	conjunct	ठ्ठ	
+6F	consonant	श	
+70	conjunct	श्च	
+71	conjunct	ह्न	
+72	half	ह्म्	
+73	conjunct	ह्य	
+74	conjunct	ह्ल	
+75	conjunct	ह्व	
+76	digit	1	
+77	digit	2	
+78	digit	3	
+79	digit	4	
+7A	digit	5	
+7B	digit	6	
+7C	digit	7	
+7D	digit	8	
+7E	digit	9	
+7F	mark	॓	
+80	half	क्	
+81	half	ख्	
+82	half	ग्	
+83	half	घ्	
+84	conjunct	ल्ल	
+85	half	ज्	
+86	half	ञ्	
+87	half	ण्	
+88	half	त्	
+89	half	थ्	
+8A	half	ध्	
+8B	half	न्	
+8C	half	प्	
+8D	half	फ्	
+8E	half	ब्	
+8F	half	भ्	
+90	half	म्	
+91	half	च्	
+92	half	ज्	read
+93	half	च्च्	
+94	half	ज्ज्	
+95	half	ज़्	
+96	conjunct	ङ्क्ष	
+97	punct	—	
+98	half	त्र्	
+99	half	ज्ञ्	
+9A	punct	∴	
+9B	sign-below	ॄ	
+9C	punct	∵	
+9D	conjunct	स्त्र	
+9E	half	त्त्	
+9F	half	श्र्	
+A0	mark	॒	
+A1	mod	ँ	
+A2	mod	ं	
+A3	sign-below	ॢ	
+A4	punct	\u{2009}	read
+A5	vowel	अ	
+A6	conjunct	ष्ट्व	
+A7	vowel	इ	
+A8	sign-pre	ं	
+A9	vowel	उ	
+AA	vowel	ऊ	
+AB	vowel	ऋ	
+AC	vowel	ॠ	
+AD	vowel	ऌ	
+AE	digit	0	
+AF	conjunct	ख्न	
+B0	vowel	ए	
+B1	half	ह्	
+B2	consonant	ट	
+B3	half	श्	
+B4	mod	ं	read
+B5	conjunct	द्ब्र	
+B6	consonant	ल	
+B7	consonant	क	
+B8	nukta	़	
+B9	consonant	ख	
+BA	conjunct	ख्र	
+BB	consonant	ग	
+BC	consonant	द	
+BD	conjunct	ड्ड	read
+BE	consonant	ङ	
+BF	consonant	च	
+C0	consonant	छ	
+C1	consonant	ज	
+C2	consonant	प	
+C3	half	व्	
+C4	half	य्	
+C5	consonant	ट	read
+C6	consonant	ठ	
+C7	consonant	ड	
+C8	consonant	फ	
+C9	consonant	ढ	
+CB	half	ल्	
+CC	consonant	त	
+CD	consonant	थ	
+CE	consonant	द	read
+CF	consonant	ध	
+D0	punct	।	
+D1	mod	ः	
+D2	punct	‘	
+D3	punct	’	
+D4	sign-above	े	
+D5	consonant	ब	
+D6	consonant	भ	
+D7	consonant	म	
+D8	consonant	य	
+D9	consonant	न	
+DA	consonant	र	
+DB	half	झ्	
+DC	consonant	ल	read
+DD	consonant	ळ	
+DE	half	क्ष्	
+DF	consonant	व	
+E0	half	श्	read
+E1	consonant	ष	
+E2	consonant	स	
+E3	consonant	ह	
+E4	sign-below	ु	
+E5	sign-below	ू	
+E6	sign-post	ा	
+E7	sign-pre		
+E8	sign-post	ी	
+E9	sign-below	ु	read
+EA	sign-below	ू	read
+EB	sign-below	ृ	
+EC	sign-pre	ं	read
+ED	sign-pre		reph
+EE	consonant	हु	
+EF	consonant	हू	
+F0	sign-above	े	read
+F1	sign-above	ै	
+F2	sign-above	ॅ	
+F3	half	न्न्	
+F4	sign-post	ो	
+F5	sign-post	ौ	
+F6	conjunct	प्र	
+F7	virama	्	
+F8	punct	॰	
+F9	punct	ऽ	
+FA	punct	ॐ	
+FB	consonant	ळ	read
+FC	reph		
+FD	vattu	्र	read
+FE	vattu	्र	read
+FF	punct	\u{200B}	
