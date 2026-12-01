@@ -48,6 +48,7 @@ subsetter = "0.2"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "bmp", "gif"] }
 quick-xml = { version = "0.42", features = ["serialize"] }
 zip = { version = "9.9", default-features = false, features = ["deflate"] }
+indd = { git = "https://github.com/storytold/indd-utils", rev = "368a72e486749bf9689857d6fdc85292ebe017aa" }
 clap = { version = "4.6", features = ["derive"] }
 eframe = "0.37"
 egui = "0.37"

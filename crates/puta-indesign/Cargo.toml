@@ -4,11 +4,15 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+default = ["indd-convert"]
+# Full INDD/INDT -> IDML conversion via indd-utils.
+indd-convert = ["dep:indd"]
+
 [dependencies]
-puta-core.workspace = true
-anyhow.workspace = true
 thiserror.workspace = true
 log.workspace = true
 quick-xml.workspace = true
 zip.workspace = true
 byteorder.workspace = true
+indd = { workspace = true, optional = true }
