@@ -1,18 +1,32 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+//! Puta (ಪುಟ): the desktop application shell.
+
+mod app;
+mod canvas;
+mod commands;
+mod dialogs;
+mod engine;
+mod hooks;
+mod ops;
+mod panels;
+mod render;
+mod shot;
+mod state;
+mod story_editor;
+mod theme;
+mod view;
 
 fn main() -> eframe::Result {
     env_logger::init();
-    let options = eframe::NativeOptions::default();
-    eframe::run_native("Puta", options, Box::new(|_cc| Ok(Box::new(App::default()))))
-}
-
-#[derive(Default)]
-struct App {}
-
-impl eframe::App for App {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        egui::CentralPanel::default().show(ctx, |ui| {
-            ui.heading("Puta");
-        });
-    }
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_title("Puta")
+            .with_inner_size([1360.0, 860.0])
+            .with_min_inner_size([800.0, 520.0]),
+        ..Default::default()
+    };
+    eframe::run_native(
+        "Puta",
+        options,
+        Box::new(|cc| Ok(Box::new(app::PutaApp::new(cc)))),
+    )
 }

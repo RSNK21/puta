@@ -2904,19 +2904,16 @@ checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
 name = "puta-app"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "eframe",
  "egui",
  "env_logger",
+ "image",
  "log",
  "puta-core",
- "puta-indesign",
- "puta-legacy-fonts",
- "puta-office",
- "puta-pagemaker",
- "puta-render",
  "puta-text",
  "rfd",
+ "tiny-skia 0.12.0",
+ "unicode-segmentation",
 ]
 
 [[package]]
