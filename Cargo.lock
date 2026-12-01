@@ -2932,6 +2932,7 @@ dependencies = [
  "clap",
  "env_logger",
  "log",
+ "puta-convert",
  "puta-core",
  "puta-indesign",
  "puta-legacy-fonts",
@@ -2939,6 +2940,24 @@ dependencies = [
  "puta-pagemaker",
  "puta-render",
  "puta-text",
+ "zip",
+]
+
+[[package]]
+name = "puta-convert"
+version = "0.1.0"
+dependencies = [
+ "image",
+ "log",
+ "puta-core",
+ "puta-indesign",
+ "puta-legacy-fonts",
+ "puta-office",
+ "puta-pagemaker",
+ "puta-render",
+ "puta-text",
+ "thiserror 2.0.21",
+ "zip",
 ]
 
 [[package]]
