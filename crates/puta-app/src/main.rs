@@ -1,3 +1,4 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 //! Puta (ಪುಟ): the desktop application shell.
 
 mod app;
