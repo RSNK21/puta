@@ -8,6 +8,9 @@ license.workspace = true
 [dependencies]
 puta-core.workspace = true
 puta-text.workspace = true
+puta-convert.workspace = true
+puta-render.workspace = true
+puta-legacy-fonts.workspace = true
 eframe.workspace = true
 egui.workspace = true
 rfd.workspace = true

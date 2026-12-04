@@ -109,6 +109,35 @@ impl Tool {
     }
 }
 
+/// What File ▸ Place left on the pointer: PageMaker's loaded text or
+/// graphic icon. Nothing enters the publication until the click.
+#[derive(Clone)]
+pub enum Loaded {
+    Text(std::rc::Rc<crate::io::PlacedText>),
+    Graphic(std::rc::Rc<crate::io::PlacedGraphic>),
+}
+
+/// How a click with loaded text flows it: PageMaker's manual, semi-automatic
+/// (Shift) and automatic (Ctrl, or Layout ▸ Autoflow) modes.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FlowMode {
+    Manual,
+    Semi,
+    Auto,
+}
+
+impl FlowMode {
+    pub fn from(autoflow: bool, mods: egui::Modifiers) -> Self {
+        if mods.shift {
+            FlowMode::Semi
+        } else if autoflow != mods.command {
+            FlowMode::Auto
+        } else {
+            FlowMode::Manual
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Target {
     Page(PageId),
@@ -258,6 +287,12 @@ pub enum Drag {
     },
     ZeroPoint,
     TextSelect,
+    /// Click or drag with a loaded text/graphic icon.
+    Place {
+        slot: usize,
+        start: Point,
+        cur: Point,
+    },
 }
 
 /// Text insertion point in a story (byte offsets) and the block it was placed in.
@@ -296,6 +331,7 @@ pub struct Doc {
     pub drag: Option<Drag>,
     pub caret: Option<Caret>,
     pub threading: Option<ItemId>,
+    pub loaded: Option<Loaded>,
     pub polygon_sides: u32,
     pub page_history: Vec<usize>,
     pub page_history_pos: usize,
@@ -315,6 +351,8 @@ pub struct Doc {
 
     pub flows: FlowCache,
     pub tex: HashMap<(ItemId, u32), TextureHandle>,
+    /// Decoded placed graphics; `None` when the bytes could not be decoded.
+    pub img_tex: HashMap<ImageId, Option<TextureHandle>>,
     pub canvas_size: Vec2,
     pub se_tex: HashMap<(StoryId, usize), (u64, TextureHandle, Vec2)>,
     pub se_focus: Option<usize>,
@@ -348,6 +386,7 @@ impl Doc {
             drag: None,
             caret: None,
             threading: None,
+            loaded: None,
             polygon_sides: 5,
             page_history: vec![0],
             page_history_pos: 0,
@@ -365,6 +404,7 @@ impl Doc {
             proxy: ReferencePoint::TopLeft,
             flows: FlowCache::default(),
             tex: HashMap::new(),
+            img_tex: HashMap::new(),
             canvas_size: Vec2::new(800.0, 600.0),
             se_tex: HashMap::new(),
             se_focus: None,

@@ -19,9 +19,10 @@ use crate::canvas;
 use crate::commands::*;
 use crate::dialogs::{setup_form, DlgState};
 use crate::engine::{raster_block, TextEngine};
-use crate::hooks;
+use crate::io;
 use crate::ops::{self, Clip, PageSpec};
 use crate::panels::{self, CtlMode};
+use crate::place::{self, PdfDlg};
 use crate::shot::Shot;
 use crate::state::*;
 use crate::story_editor;
@@ -72,6 +73,9 @@ pub struct PutaApp {
     pub shot: Option<Shot>,
     pub confirm_close: Option<usize>,
     pub shaped: HashMap<String, (TextureHandle, Vec2)>,
+    pub place_dlg: Option<place::PlaceDlg>,
+    pub pdf_dlg: Option<PdfDlg>,
+    pub font_report: Option<io::OpenReport>,
     last_title: String,
 }
 
@@ -140,6 +144,9 @@ impl PutaApp {
             shot: Shot::from_env(),
             confirm_close: None,
             shaped: HashMap::new(),
+            place_dlg: None,
+            pdf_dlg: None,
+            font_report: None,
             last_title: String::new(),
         }
     }
@@ -192,8 +199,17 @@ impl PutaApp {
                 Err(e) => self.toast(format!("Could not open: {e}")),
             }
         } else {
-            match hooks::open_foreign(&path) {
-                Ok(p) => self.add_doc(p, None),
+            // PageMaker converts publications from other versions and
+            // applications and opens them as untitled copies.
+            match io::open_foreign(&path, &self.engine.fonts) {
+                Ok((p, report)) => {
+                    self.remember(&path);
+                    self.add_doc(p, None);
+                    if let Some(d) = self.docs.last_mut() {
+                        d.dirty = true;
+                    }
+                    self.show_open_report(report);
+                }
                 Err(e) => self.toast(e),
             }
         }
@@ -208,7 +224,8 @@ impl PutaApp {
         if let Some(n) = start.as_ref().and_then(|p| p.file_name()) {
             dlg = dlg.set_file_name(n.to_string_lossy());
         } else {
-            dlg = dlg.set_file_name("Untitled.puta");
+            // A converted PageMaker or InDesign file offers its own name.
+            dlg = dlg.set_file_name(format!("{}.puta", place::doc_stem(d)));
         }
         if let Some(mut p) = dlg.save_file() {
             if p.extension().is_none() {
@@ -304,7 +321,6 @@ impl PutaApp {
             | Cmd::OpenRecent(_)
             | Cmd::ClearRecent
             | Cmd::Exit
-            | Cmd::OpenForeign
             | Cmd::Stub(_)
             | Cmd::Palette(_) => true,
             Cmd::Dialog(Dlg::About | Dlg::Shortcuts | Dlg::Preferences) => true,
@@ -346,11 +362,20 @@ impl PutaApp {
         match cmd {
             Cmd::New => self.show_new = true,
             Cmd::Open => {
+                let mut all = vec!["puta"];
+                all.extend_from_slice(io::OPEN_EXTS);
                 if let Some(p) = rfd::FileDialog::new()
+                    .set_title("Open publication")
+                    .add_filter("All publications and templates", &all)
+                    .add_filter("Puta", &["puta"])
                     .add_filter(
-                        "Publications",
-                        &["puta", "pmd", "p65", "pm6", "pm5", "pmt", "idml", "indd"],
+                        "PageMaker 4–7",
+                        &[
+                            "pmd", "pm7", "p65", "t65", "pmt", "pm6", "pt6", "pm5", "pt5", "pm4",
+                            "pt4",
+                        ],
                     )
+                    .add_filter("InDesign", &["idml", "indd", "indt", "inx"])
                     .pick_file()
                 {
                     self.open_path(p);
@@ -362,17 +387,6 @@ impl PutaApp {
                 }
             }
             Cmd::ClearRecent => self.recent.clear(),
-            Cmd::OpenForeign => {
-                if let Some(p) = rfd::FileDialog::new()
-                    .add_filter(
-                        "PageMaker / InDesign",
-                        &["pmd", "p65", "pm6", "pm5", "pmt", "idml", "indd"],
-                    )
-                    .pick_file()
-                {
-                    self.open_path(p);
-                }
-            }
             Cmd::Close => {
                 if self.doc().is_some_and(|d| d.dirty) {
                     self.confirm_close = Some(a);
@@ -403,39 +417,65 @@ impl PutaApp {
                     self.toast("Nothing to revert: the publication has not been saved");
                 }
             }
-            Cmd::Place => {
-                let r = rfd::FileDialog::new().pick_file().map(|p| {
-                    self.docs
-                        .get_mut(a)
-                        .map(|d| hooks::place_file(&mut d.publ, &p))
-                });
-                if let Some(Some(Err(e))) = r {
-                    self.toast(e);
+            Cmd::Place => self.open_place(),
+            Cmd::Acquire => self.toast(
+                "No TWAIN scanner source is available. Scan to a file, then use File ▸ Place.",
+            ),
+            Cmd::ExportPdf => {
+                if let Some(d) = self.docs.get(a) {
+                    self.pdf_dlg = Some(PdfDlg::new(d));
                 }
             }
-            Cmd::Acquire => {
-                if let Some(d) = self.docs.get_mut(a) {
-                    if let Err(e) = hooks::acquire(&mut d.publ) {
-                        self.toast(e);
+            Cmd::ExportHtml | Cmd::ExportIdml => {
+                let (ext, label) = match cmd {
+                    Cmd::ExportHtml => ("html", "HTML"),
+                    _ => ("idml", "InDesign Markup (IDML)"),
+                };
+                let Some(d) = self.docs.get(a) else { return };
+                let name = format!("{}.{ext}", place::doc_stem(d));
+                if let Some(p) = rfd::FileDialog::new()
+                    .add_filter(label, &[ext])
+                    .set_file_name(name)
+                    .save_file()
+                {
+                    let p = place::with_ext(p, ext);
+                    let r = match cmd {
+                        Cmd::ExportHtml => io::export_html(&d.publ, &p),
+                        _ => io::export_idml(&d.publ, &p),
+                    };
+                    match r {
+                        Ok(()) => self.toast(format!("Exported {}", p.display())),
+                        Err(e) => self.toast(format!("Export failed: {e}")),
                     }
                 }
             }
-            Cmd::ExportPdf | Cmd::ExportHtml | Cmd::ExportIdml => {
-                let (ext, label) = match cmd {
-                    Cmd::ExportPdf => ("pdf", "PDF"),
-                    Cmd::ExportHtml => ("html", "HTML"),
-                    _ => ("idml", "IDML"),
-                };
-                if let Some(p) = rfd::FileDialog::new().add_filter(label, &[ext]).save_file() {
-                    if let Some(d) = self.docs.get(a) {
-                        let r = match cmd {
-                            Cmd::ExportPdf => hooks::export_pdf(&d.publ, &p),
-                            Cmd::ExportHtml => hooks::export_html(&d.publ, &p),
-                            _ => hooks::export_idml(&d.publ, &p),
-                        };
-                        if let Err(e) = r {
-                            self.toast(e);
-                        }
+            Cmd::ExportText => {
+                let Some(d) = self.docs.get(a) else { return };
+                // With an insertion point or a selected text block, the story; else everything.
+                let story = d.caret.map(|c| c.story).or_else(|| {
+                    d.selection
+                        .first()
+                        .and_then(|i| d.publ.find_item(*i))
+                        .and_then(|i| i.text_block())
+                        .map(|t| t.story)
+                });
+                let name = format!("{}.txt", place::doc_stem(d));
+                if let Some(p) = rfd::FileDialog::new()
+                    .set_title(if story.is_some() {
+                        "Export story"
+                    } else {
+                        "Export publication text"
+                    })
+                    .add_filter("Text only", &["txt"])
+                    .add_filter("PageMaker tagged text", &["tag"])
+                    .set_file_name(name)
+                    .save_file()
+                {
+                    let p = place::with_ext(p, "txt");
+                    let tagged = io::ext_of(&p) == "tag";
+                    match io::export_text(&d.publ, story, tagged, &p) {
+                        Ok(()) => self.toast(format!("Exported {}", p.display())),
+                        Err(e) => self.toast(format!("Export failed: {e}")),
                     }
                 }
             }
@@ -624,6 +664,7 @@ impl PutaApp {
             Cmd::Tool(t) => {
                 d.tool = t;
                 d.threading = None;
+                d.loaded = None;
                 if t != Tool::Text {
                     d.caret = None;
                 }
@@ -1244,6 +1285,9 @@ impl eframe::App for PutaApp {
             }
         }
         self.show_dialog(&ctx);
+        self.place_ui(&ctx);
+        self.pdf_ui(&ctx);
+        self.font_report_ui(&ctx);
         self.confirm_ui(&ctx);
         self.toasts_ui(&ctx);
 

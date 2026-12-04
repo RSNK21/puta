@@ -192,6 +192,7 @@ impl PutaApp {
                 }
                 return Some("03-publication-spread");
             }
+            15..=20 => return self.shot_place(step),
             _ => {}
         }
         let d = self.docs.get_mut(self.active)?;
@@ -305,6 +306,104 @@ impl PutaApp {
         }
     }
 
+    /// Place, autoflow, graphics, PDF options and Open of a PageMaker file.
+    fn shot_place(&mut self, step: usize) -> Option<&'static str> {
+        use crate::place::{PdfDlg, PlaceAs, PlaceDlg};
+        let dir = std::env::var_os("PUTA_SCREENSHOT_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_default();
+        let rtf = dir.join("nudi-article.rtf");
+        let png = dir.join("photo.png");
+        match step {
+            15 => {
+                write_nudi_rtf(&rtf);
+                write_photo(&png);
+                let setup = PageSetup {
+                    columns: Columns {
+                        count: 2,
+                        gutter: 18.0,
+                    },
+                    ..PageSetup::default()
+                };
+                let mut p = ops::new_publication(&PageSpec { setup, pages: 1 });
+                p.title = "Place demo".into();
+                self.add_doc(p, None);
+                let d = self.docs.last()?;
+                let mut dlg = PlaceDlg::new(d);
+                dlg.path = rtf.display().to_string();
+                self.place_dlg = Some(dlg);
+                Some("16-place-dialog")
+            }
+            16 => {
+                let Some(dlg) = self.place_dlg.take() else {
+                    log::error!("tour: place dialog missing");
+                    return None;
+                };
+                if let Err(e) = self.do_place(&dlg) {
+                    log::error!("place failed: {e}");
+                }
+                let a = self.active;
+                let Self { docs, engine, .. } = self;
+                let d = &mut docs[a];
+                let sl = d.slots().first().copied()?;
+                let mut out = crate::canvas::CanvasOut::default();
+                let at = Point::new(60.0, 160.0);
+                let ctrl = egui::Modifiers::COMMAND;
+                crate::place::drop_loaded(d, engine, sl, 0, at, at, ctrl, &mut out);
+                d.current_page = 0;
+                d.selection.clear();
+                d.fit(FitMode::Pasteboard);
+                if let Some(t) = out.toast {
+                    self.toast(t);
+                }
+                Some("17-autoflow-placed")
+            }
+            17 => {
+                let dlg = PlaceDlg {
+                    path: png.display().to_string(),
+                    mode: PlaceAs::NewItem,
+                    text: Default::default(),
+                    error: None,
+                };
+                let _ = self.do_place(&dlg);
+                let a = self.active;
+                let Self { docs, engine, .. } = self;
+                let d = &mut docs[a];
+                let sl = d.slots().first().copied()?;
+                let mut out = crate::canvas::CanvasOut::default();
+                let (s, e) = (Point::new(320.0, 60.0), Point::new(540.0, 150.0));
+                crate::place::drop_loaded(d, engine, sl, 0, s, e, egui::Modifiers::SHIFT, &mut out);
+                d.fit(FitMode::Window);
+                let pdf = dir.join("placed.pdf");
+                let st = PdfDlg::new(d).s;
+                if let Err(e) = crate::io::export_pdf(&d.publ, &pdf, &engine.fonts, &st) {
+                    log::error!("pdf export failed: {e}");
+                }
+                Some("18-graphic-placed")
+            }
+            18 => {
+                let d = self.docs.get(self.active)?;
+                self.pdf_dlg = Some(PdfDlg::new(d));
+                Some("19-pdf-options")
+            }
+            19 => {
+                self.pdf_dlg = None;
+                let pmd = PathBuf::from(concat!(
+                    env!("CARGO_MANIFEST_DIR"),
+                    "/../../fixtures/pagemaker/shapes.pmd"
+                ));
+                self.open_path(pmd);
+                self.font_report = None;
+                Some("20-open-pagemaker")
+            }
+            20 => {
+                self.open_path(rtf);
+                Some("21-font-matching-results")
+            }
+            _ => None,
+        }
+    }
+
     pub fn shot_tick(&mut self, ctx: &Context) {
         let Some(mut s) = self.shot.take() else {
             return;
@@ -339,6 +438,39 @@ impl PutaApp {
         }
         self.shot = Some(s);
     }
+}
+
+/// An RTF "Word file" whose Kannada is typed in the legacy Nudi font.
+fn write_nudi_rtf(path: &std::path::Path) {
+    let nudi = puta_legacy_fonts::detect_encoding("Nudi 01 e");
+    let mut rtf = String::from(
+        "{\\rtf1\\ansi\\deff1{\\fonttbl{\\f0 Nudi 01 e;}{\\f1 Times New Roman;}}\n\\pard\\f1\\fs32\\b Placed from a Word file typed in Nudi\\b0\\par\n",
+    );
+    for k in 0..36 {
+        let bytes = nudi
+            .map(|n| puta_legacy_fonts::encode(n, KANNADA[k % 3]).text)
+            .unwrap_or_default();
+        rtf.push_str("\\pard\\f0\\fs26 ");
+        for b in bytes {
+            rtf.push_str(&format!("\\'{b:02x}"));
+        }
+        rtf.push_str("\\par\n");
+    }
+    rtf.push('}');
+    let _ = std::fs::write(path, rtf);
+}
+
+fn write_photo(path: &std::path::Path) {
+    let img = image::RgbImage::from_fn(440, 180, |x, y| {
+        let sky = y < 110;
+        if sky {
+            image::Rgb([90 + (y / 2) as u8, 150 + (y / 3) as u8, 230])
+        } else {
+            let g = 110 + ((x * 7 + y * 3) % 40) as u8;
+            image::Rgb([60, g, 50])
+        }
+    });
+    let _ = img.save(path);
 }
 
 fn screenshot_cb(path: PathBuf, done: Arc<AtomicBool>) -> egui::ScreenshotCallback {

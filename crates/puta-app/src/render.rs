@@ -28,6 +28,7 @@ pub struct EguiRenderer<'a> {
     pub engine: &'a TextEngine,
     pub flows: &'a mut FlowCache,
     pub tex: &'a mut HashMap<(ItemId, u32), TextureHandle>,
+    pub images: &'a mut HashMap<ImageId, Option<TextureHandle>>,
     pub rev: u64,
     pub show_nonprinting: bool,
 }
@@ -212,6 +213,80 @@ impl EguiRenderer<'_> {
     }
 }
 
+impl EguiRenderer<'_> {
+    fn image_texture(&mut self, publ: &Publication, id: ImageId) -> Option<TextureHandle> {
+        if let Some(t) = self.images.get(&id) {
+            return t.clone();
+        }
+        let tex = publ
+            .images
+            .iter()
+            .find(|a| a.id == id)
+            .and_then(|a| image::load_from_memory(&a.data).ok())
+            .map(|img| {
+                let img = if img.width().max(img.height()) > 2048 {
+                    img.thumbnail(2048, 2048)
+                } else {
+                    img
+                };
+                let rgba = img.to_rgba8();
+                let size = [rgba.width() as usize, rgba.height() as usize];
+                let ci = egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw());
+                self.ctx
+                    .load_texture(format!("img{id}"), ci, TextureOptions::LINEAR)
+            });
+        self.images.insert(id, tex.clone());
+        tex
+    }
+
+    /// Draws a placed graphic: the full image lies at `r.content_bounds`,
+    /// `clip` (the item or frame bounds) crops it.
+    #[allow(clippy::too_many_arguments)]
+    fn paint_image(
+        &mut self,
+        painter: &Painter,
+        tx: &ViewTx,
+        publ: &Publication,
+        item: &Item,
+        r: &ImageRef,
+        clip: Rect,
+        origin: Vec2,
+    ) -> bool {
+        let Some(tex) = r.image.and_then(|id| self.image_texture(publ, id)) else {
+            return false;
+        };
+        let cb = if r.content_bounds.width > 0.0 && r.content_bounds.height > 0.0 {
+            r.content_bounds
+        } else {
+            clip
+        };
+        let (l, t) = (clip.left().max(cb.left()), clip.top().max(cb.top()));
+        let (rt, b) = (clip.right().min(cb.right()), clip.bottom().min(cb.bottom()));
+        if rt <= l || b <= t {
+            return true;
+        }
+        let uv = |x: f64, y: f64| {
+            Pos2::new(
+                ((x - cb.x) / cb.width) as f32,
+                ((y - cb.y) / cb.height) as f32,
+            )
+        };
+        let aff = item.transform.to_affine(&item.bounds);
+        let mut mesh = Mesh::with_texture(tex.id());
+        for (x, y) in [(l, t), (rt, t), (rt, b), (l, b)] {
+            mesh.vertices.push(Vertex {
+                pos: tx.affine_point(&aff, Point::new(x, y), origin),
+                uv: uv(x, y),
+                color: Color32::WHITE,
+            });
+        }
+        mesh.add_triangle(0, 1, 2);
+        mesh.add_triangle(0, 2, 3);
+        painter.add(Shape::mesh(mesh));
+        true
+    }
+}
+
 impl PageRenderer for EguiRenderer<'_> {
     fn paint_item(
         &mut self,
@@ -310,6 +385,8 @@ impl PageRenderer for EguiRenderer<'_> {
                 outline(painter, &pts, true, st, &f.stroke.style);
                 match &f.content {
                     Some(FrameContent::Text(_)) => self.paint_text(painter, tx, publ, item, origin),
+                    Some(FrameContent::Image(r))
+                        if self.paint_image(painter, tx, publ, item, r, b, origin) => {}
                     _ => {
                         let cs = to_s(&b.corners());
                         let thin = Stroke::new(1.0, Color32::from_rgb(0x80, 0x80, 0x80));
@@ -318,6 +395,7 @@ impl PageRenderer for EguiRenderer<'_> {
                     }
                 }
             }
+            ItemKind::Image(r) if self.paint_image(painter, tx, publ, item, r, b, origin) => {}
             ItemKind::Image(_) => {
                 let cs = to_s(&b.corners());
                 let st = Stroke::new(1.0, Color32::from_rgb(0x40, 0x40, 0x90));

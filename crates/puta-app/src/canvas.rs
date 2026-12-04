@@ -219,6 +219,7 @@ pub fn show(ui: &mut egui::Ui, doc: &mut Doc, engine: &TextEngine, area: ERect) 
             publ,
             flows,
             tex,
+            img_tex,
             rev,
             display_master_items,
             display_nonprinting,
@@ -229,6 +230,7 @@ pub fn show(ui: &mut egui::Ui, doc: &mut Doc, engine: &TextEngine, area: ERect) 
             engine,
             flows,
             tex,
+            images: img_tex,
             rev: *rev,
             show_nonprinting: *display_nonprinting,
         };
@@ -609,9 +611,13 @@ fn interact(
 
     if resp.hovered() && ctx.input(|i| i.key_pressed(Key::Escape)) {
         doc.threading = None;
+        doc.loaded = None;
         doc.drag = None;
     }
     cursor_icon(&ctx, doc, in_canvas);
+    if in_canvas {
+        crate::place::paint_loaded_icon(&ctx, doc, pos);
+    }
 
     // Space-drag pans, middle button pans.
     let middle = ctx.input(|i| i.pointer.middle_down());
@@ -680,7 +686,15 @@ fn begin_press(
     };
     let _ = ctx;
 
-    // Pending thread: drop text into a block or draw a new one.
+    // Loaded icon: from File ▸ Place, or picked up from a windowshade handle.
+    if doc.loaded.is_some() {
+        doc.drag = Some(Drag::Place {
+            slot: si,
+            start: l,
+            cur: l,
+        });
+        return;
+    }
     if let Some(src) = doc.threading {
         if let Some(hit) = hit_item(doc, &sl, l).filter(|h| {
             doc.publ
@@ -691,8 +705,7 @@ fn begin_press(
             thread_into(doc, src, hit, out);
             doc.threading = None;
         } else {
-            doc.drag = Some(Drag::Create {
-                tool: Tool::Text,
+            doc.drag = Some(Drag::Place {
                 slot: si,
                 start: l,
                 cur: l,
@@ -1167,6 +1180,13 @@ fn update_drag(
                 cur,
             });
         }
+        Drag::Place { slot, start, .. } => {
+            let Some(sl) = slots.get(slot) else { return };
+            let mut cur = pt(w - sl.origin);
+            cur.x = snap(doc, sl, cur.x, true, thresh);
+            cur.y = snap(doc, sl, cur.y, false, thresh);
+            doc.drag = Some(Drag::Place { slot, start, cur });
+        }
         Drag::Marquee { slot, start, .. } => {
             let Some(sl) = slots.get(slot) else { return };
             doc.drag = Some(Drag::Marquee {
@@ -1252,6 +1272,12 @@ fn end_drag(
                 return;
             };
             finish_create(doc, tool, sl, start, cur, out);
+        }
+        Drag::Place { slot, start, cur } => {
+            let (Some(sl), Some(engine)) = (slots.get(slot).copied(), engine) else {
+                return;
+            };
+            crate::place::drop_loaded(doc, engine, sl, slot, start, cur, mods, out);
         }
         Drag::Marquee { slot, start, cur } => {
             let Some(sl) = slots.get(slot) else { return };
@@ -1534,6 +1560,20 @@ fn paint_drag(painter: &egui::Painter, doc: &Doc, tx: &ViewTx, slots: &[Slot]) {
                     egui::StrokeKind::Middle,
                 );
             }
+        }
+        Some(Drag::Place { slot, start, cur }) => {
+            let Some(sl) = slots.get(*slot) else { return };
+            if (cur.x - start.x).abs() < 3.0 && (cur.y - start.y).abs() < 3.0 {
+                return;
+            }
+            let a = tx.to_screen(sl.origin + Vec2::new(start.x as f32, start.y as f32));
+            let b = tx.to_screen(sl.origin + Vec2::new(cur.x as f32, cur.y as f32));
+            painter.rect_stroke(
+                ERect::from_two_pos(a, b),
+                0.0,
+                dash,
+                egui::StrokeKind::Middle,
+            );
         }
         Some(Drag::Marquee { slot, start, cur }) => {
             let Some(sl) = slots.get(*slot) else { return };
