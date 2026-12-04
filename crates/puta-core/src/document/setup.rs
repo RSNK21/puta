@@ -115,6 +115,71 @@ pub struct PageSetup {
     pub target_resolution: u32,
     /// Bleed.
     pub bleed: Bleed,
+    /// Page number style (Document Setup ▸ Numbers).
+    pub number_style: NumberStyle,
+    /// Prefix for page numbers in a table of contents and index.
+    pub toc_prefix: String,
+}
+
+/// Page numbering styles of PageMaker's Page Numbering dialog.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum NumberStyle {
+    /// 1, 2, 3, …
+    #[default]
+    Arabic,
+    /// I, II, III, …
+    UpperRoman,
+    /// i, ii, iii, …
+    LowerRoman,
+    /// A, B, C, … AA, BB, CC, …
+    UpperAlpha,
+    /// a, b, c, … aa, bb, cc, …
+    LowerAlpha,
+}
+
+impl NumberStyle {
+    /// Formats page number `n` in this style.
+    pub fn format(self, n: u32) -> String {
+        fn roman(mut n: u32) -> String {
+            let t = [
+                (1000, "m"),
+                (900, "cm"),
+                (500, "d"),
+                (400, "cd"),
+                (100, "c"),
+                (90, "xc"),
+                (50, "l"),
+                (40, "xl"),
+                (10, "x"),
+                (9, "ix"),
+                (5, "v"),
+                (4, "iv"),
+                (1, "i"),
+            ];
+            let mut s = String::new();
+            for (v, r) in t {
+                while n >= v {
+                    s.push_str(r);
+                    n -= v;
+                }
+            }
+            s
+        }
+        fn alpha(n: u32) -> String {
+            if n == 0 {
+                return String::new();
+            }
+            let c = char::from(b'a' + ((n - 1) % 26) as u8);
+            std::iter::repeat_n(c, ((n - 1) / 26 + 1) as usize).collect()
+        }
+        match self {
+            NumberStyle::Arabic => n.to_string(),
+            NumberStyle::UpperRoman => roman(n).to_uppercase(),
+            NumberStyle::LowerRoman => roman(n),
+            NumberStyle::UpperAlpha => alpha(n).to_uppercase(),
+            NumberStyle::LowerAlpha => alpha(n),
+        }
+    }
 }
 
 impl Default for PageSetup {
@@ -132,6 +197,8 @@ impl Default for PageSetup {
             page_size_id: Some("letter".into()),
             target_resolution: 300,
             bleed: Bleed::default(),
+            number_style: NumberStyle::Arabic,
+            toc_prefix: String::new(),
         }
     }
 }

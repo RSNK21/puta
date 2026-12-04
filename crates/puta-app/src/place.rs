@@ -1,0 +1,765 @@
+//! PageMaker's File ▸ Place, Export Adobe PDF and font matching results.
+//!
+//! Place works as in PageMaker 7: the Place dialog picks the file and how it
+//! goes in (as a new item, replacing the selected story or graphic, inserted
+//! at the insertion point, or within a selected frame). A new item loads the
+//! pointer; a click drops it. Loaded text flows manually by default, Shift
+//! gives semi-automatic flow, Ctrl (or Layout ▸ Autoflow) automatic flow,
+//! which fills the columns and adds pages as needed.
+
+use std::path::PathBuf;
+use std::rc::Rc;
+
+use egui::{Align2, Color32, Context, Pos2, Stroke, Vec2};
+use puta_core::document::*;
+
+use crate::app::PutaApp;
+use crate::canvas::CanvasOut;
+use crate::engine::TextEngine;
+use crate::io::{self, OpenReport, TextOptions};
+use crate::state::*;
+
+fn win(title: &str) -> egui::Window<'_> {
+    egui::Window::new(title)
+        .collapsible(false)
+        .resizable(false)
+        .anchor(Align2::CENTER_CENTER, Vec2::ZERO)
+}
+
+// ---- dropping a loaded icon -----------------------------------------------------------
+
+/// A click (or drag) with the loaded text icon, the loaded graphic icon, or
+/// the icon picked up from a windowshade handle.
+#[allow(clippy::too_many_arguments)]
+pub fn drop_loaded(
+    doc: &mut Doc,
+    engine: &TextEngine,
+    sl: Slot,
+    si: usize,
+    start: Point,
+    cur: Point,
+    mods: egui::Modifiers,
+    out: &mut CanvasOut,
+) {
+    let r = Rect::from_ltrb(start.x, start.y, cur.x, cur.y);
+    let drag = (r.width >= 6.0 && r.height >= 6.0).then_some(r);
+    let mode = FlowMode::from(doc.publ.prefs.autoflow, mods);
+    match doc.loaded.take() {
+        Some(Loaded::Graphic(g)) => place_graphic(doc, sl, start, drag, mods.shift, &g),
+        Some(Loaded::Text(t)) => {
+            doc.push_undo();
+            doc.touch();
+            let story = io::merge_story(&mut doc.publ, &t.src, t.story, t.retain);
+            flow_story(doc, engine, sl, si, start, drag, story, None, mode, out);
+        }
+        None => {
+            let Some(src) = doc.threading.take() else {
+                return;
+            };
+            let Some(story) = doc
+                .publ
+                .find_item(src)
+                .and_then(|i| i.text_block())
+                .map(|t| t.story)
+            else {
+                return;
+            };
+            doc.push_undo();
+            doc.touch();
+            flow_story(
+                doc,
+                engine,
+                sl,
+                si,
+                start,
+                drag,
+                story,
+                Some(src),
+                mode,
+                out,
+            );
+        }
+    }
+}
+
+/// The text block a click makes: as wide as the column under the pointer and
+/// running from the click down to the bottom margin.
+pub fn column_block(publ: &puta_core::Publication, number: u32, at: Point) -> Rect {
+    let cols = publ.setup.column_rects(number.max(1));
+    let col = cols
+        .iter()
+        .find(|c| at.x >= c.left() && at.x <= c.right())
+        .or_else(|| {
+            cols.iter().min_by(|a, b| {
+                let d = |c: &&Rect| (c.center().x - at.x).abs();
+                d(a).total_cmp(&d(b))
+            })
+        })
+        .copied()
+        .unwrap_or(Rect::new(54.0, 54.0, 400.0, 600.0));
+    let top = at.y.max(0.0);
+    let bottom = if top < col.bottom() - 12.0 {
+        col.bottom()
+    } else {
+        publ.setup.height_pt
+    };
+    Rect::new(col.x, top, col.width, (bottom - top).max(24.0))
+}
+
+fn add_block(
+    doc: &mut Doc,
+    target: Target,
+    story: StoryId,
+    after: Option<ItemId>,
+    r: Rect,
+) -> ItemId {
+    let id: ItemId = doc.publ.alloc_id();
+    let item = Item::new(
+        id,
+        puta_core::Publication::DEFAULT_LAYER,
+        ItemKind::TextBlock(TextBlock::new(story)),
+        r,
+    );
+    if let Some(v) = items_of_mut(&mut doc.publ, target) {
+        v.push(item);
+    }
+    let mut chain = doc.publ.story_blocks(story);
+    chain.retain(|x| *x != id);
+    let at = after
+        .and_then(|a| chain.iter().position(|x| *x == a))
+        .map_or(chain.len(), |i| i + 1);
+    chain.insert(at, id);
+    if chain.len() > 1 {
+        if let Err(e) = doc.publ.thread_blocks(&chain) {
+            log::warn!("thread failed: {e}");
+        }
+    }
+    doc.touch();
+    id
+}
+
+fn flow_of(doc: &mut Doc, engine: &TextEngine, id: ItemId) -> Option<(bool, usize, usize)> {
+    let rev = doc.rev;
+    doc.flows
+        .block(engine, &doc.publ, rev, id)
+        .map(|b| (b.overset, b.start, b.flow.end_offset))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn flow_story(
+    doc: &mut Doc,
+    engine: &TextEngine,
+    sl: Slot,
+    si: usize,
+    start: Point,
+    drag: Option<Rect>,
+    story: StoryId,
+    after: Option<ItemId>,
+    mode: FlowMode,
+    out: &mut CanvasOut,
+) {
+    let number = if sl.is_master { 1 } else { sl.number };
+    let first = drag.unwrap_or_else(|| column_block(&doc.publ, number, start));
+    let mut last = add_block(doc, sl.target, story, after, first);
+    let mut blocks = 1;
+    let mut added_pages = 0;
+    if mode == FlowMode::Auto && !sl.is_master {
+        let mut page = si;
+        let mut col_x = first.x;
+        let mut stalled = 0;
+        while let Some((true, s, e)) = flow_of(doc, engine, last) {
+            if blocks > 1 && e <= s {
+                stalled += 1;
+                if stalled > 2 {
+                    break;
+                }
+            } else {
+                stalled = 0;
+            }
+            if blocks >= 2000 {
+                break;
+            }
+            // Next column on this page, else the first column of the next page.
+            let n = doc.publ.pages.get(page).map_or(1, |p| p.number);
+            let next = doc
+                .publ
+                .setup
+                .column_rects(n)
+                .into_iter()
+                .find(|c| c.x > col_x + 1.0);
+            let r = match next {
+                Some(c) => c,
+                None => {
+                    page += 1;
+                    if page >= doc.publ.pages.len() {
+                        doc.publ.add_page();
+                        doc.publ.renumber_pages();
+                        added_pages += 1;
+                    }
+                    let n = doc.publ.pages[page].number;
+                    match doc.publ.setup.column_rects(n).first() {
+                        Some(c) => *c,
+                        None => break,
+                    }
+                }
+            };
+            col_x = r.x;
+            let target = Target::Page(doc.publ.pages[page].id);
+            last = add_block(doc, target, story, Some(last), r);
+            blocks += 1;
+        }
+        if added_pages > 0 || blocks > 1 {
+            out.toast = Some(format!(
+                "Autoflow: {blocks} text blocks{}",
+                if added_pages > 0 {
+                    format!(", {added_pages} page(s) added")
+                } else {
+                    String::new()
+                }
+            ));
+        }
+        if let Some(p) = doc
+            .publ
+            .pages
+            .iter()
+            .position(|p| p.items.iter().any(|i| i.id == last))
+        {
+            doc.current_page = p;
+        }
+    }
+    let overset = flow_of(doc, engine, last).is_some_and(|f| f.0);
+    if mode == FlowMode::Semi && overset {
+        doc.threading = Some(last);
+    }
+    doc.caret = None;
+    doc.selection = vec![last];
+    doc.tool = Tool::Pointer;
+}
+
+fn place_graphic(
+    doc: &mut Doc,
+    sl: Slot,
+    start: Point,
+    drag: Option<Rect>,
+    proportional: bool,
+    g: &io::PlacedGraphic,
+) {
+    let (aw, ah) = g.actual_size();
+    let r = match drag {
+        Some(d) if proportional => {
+            let k = (d.width / aw).min(d.height / ah);
+            Rect::new(d.x, d.y, aw * k, ah * k)
+        }
+        Some(d) => d,
+        None => Rect::new(start.x, start.y, aw, ah),
+    };
+    doc.push_undo();
+    doc.touch();
+    let img = io::embed_graphic(&mut doc.publ, g, r);
+    let id: ItemId = doc.publ.alloc_id();
+    let item = Item::new(
+        id,
+        puta_core::Publication::DEFAULT_LAYER,
+        ItemKind::Image(img),
+        r,
+    );
+    if let Some(v) = items_of_mut(&mut doc.publ, sl.target) {
+        v.push(item);
+    }
+    doc.selection = vec![id];
+    doc.caret = None;
+    doc.tool = Tool::Pointer;
+}
+
+/// PageMaker draws the loaded icon in place of the pointer.
+pub fn paint_loaded_icon(ctx: &Context, doc: &Doc, pos: Pos2) {
+    if doc.loaded.is_none() && doc.threading.is_none() {
+        return;
+    }
+    ctx.set_cursor_icon(egui::CursorIcon::None);
+    let mods = ctx.input(|i| i.modifiers);
+    let painter = ctx.layer_painter(egui::LayerId::new(
+        egui::Order::Tooltip,
+        egui::Id::unique("loaded-icon"),
+    ));
+    let ink = Stroke::new(1.2, Color32::BLACK);
+    let page = egui::Rect::from_min_size(pos + Vec2::new(1.0, 1.0), Vec2::new(15.0, 19.0));
+    if let Some(Loaded::Graphic(_)) = &doc.loaded {
+        painter.rect_filled(page, 0.0, Color32::WHITE);
+        painter.rect_stroke(page, 0.0, ink, egui::StrokeKind::Inside);
+        let b = page.shrink(3.0);
+        painter.add(egui::Shape::convex_polygon(
+            vec![
+                Pos2::new(b.left(), b.bottom()),
+                Pos2::new(b.left() + b.width() * 0.4, b.top() + b.height() * 0.45),
+                Pos2::new(b.left() + b.width() * 0.65, b.top() + b.height() * 0.7),
+                Pos2::new(b.right(), b.top() + b.height() * 0.35),
+                Pos2::new(b.right(), b.bottom()),
+            ],
+            Color32::from_gray(90),
+            Stroke::NONE,
+        ));
+        painter.circle_filled(b.left_top() + Vec2::new(3.0, 3.0), 1.8, Color32::BLACK);
+        return;
+    }
+    let mode = FlowMode::from(doc.publ.prefs.autoflow, mods);
+    painter.rect_filled(page, 0.0, Color32::WHITE);
+    painter.rect_stroke(page, 0.0, ink, egui::StrokeKind::Inside);
+    let l = page.left() + 3.0;
+    let r = page.right() - 3.0;
+    match mode {
+        FlowMode::Manual => {
+            for k in 0..5 {
+                let y = page.top() + 4.0 + k as f32 * 2.8;
+                painter.line_segment([Pos2::new(l, y), Pos2::new(r, y)], ink);
+            }
+        }
+        FlowMode::Semi => {
+            for k in 0..5 {
+                let y = page.top() + 4.0 + k as f32 * 2.8;
+                let mut x = l;
+                while x < r {
+                    painter.line_segment([Pos2::new(x, y), Pos2::new((x + 1.5).min(r), y)], ink);
+                    x += 3.0;
+                }
+            }
+        }
+        FlowMode::Auto => {
+            let pts = vec![
+                Pos2::new(l, page.top() + 4.0),
+                Pos2::new(r, page.top() + 4.0),
+                Pos2::new(r, page.top() + 8.5),
+                Pos2::new(l, page.top() + 8.5),
+                Pos2::new(l, page.top() + 13.0),
+                Pos2::new(r, page.top() + 13.0),
+                Pos2::new(r, page.bottom() - 2.0),
+            ];
+            painter.add(egui::Shape::line(pts, ink));
+            let tip = Pos2::new(r, page.bottom() - 1.0);
+            painter.line_segment([tip, tip + Vec2::new(-2.5, -3.0)], ink);
+            painter.line_segment([tip, tip + Vec2::new(2.5, -3.0)], ink);
+        }
+    }
+}
+
+// ---- the Place dialog -----------------------------------------------------------------
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum PlaceAs {
+    NewItem,
+    Replacing,
+    Inserting,
+    WithinFrame,
+}
+
+#[derive(Clone, Debug)]
+pub struct PlaceDlg {
+    pub path: String,
+    pub mode: PlaceAs,
+    pub text: TextOptions,
+}
+
+impl PlaceDlg {
+    fn graphic(&self) -> bool {
+        io::is_graphic(&PathBuf::from(&self.path))
+    }
+
+    /// What the selection allows, as PageMaker greys out the options.
+    fn allowed(&self, doc: &Doc, m: PlaceAs) -> bool {
+        let one = (doc.selection.len() == 1)
+            .then(|| doc.publ.find_item(doc.selection[0]))
+            .flatten();
+        match (m, self.graphic()) {
+            (PlaceAs::NewItem, _) => true,
+            (PlaceAs::Replacing, false) => {
+                doc.caret.is_some() || one.is_some_and(|i| i.text_block().is_some())
+            }
+            (PlaceAs::Inserting, false) => doc.caret.is_some(),
+            (PlaceAs::Replacing, true) => one.is_some_and(|i| matches!(i.kind, ItemKind::Image(_))),
+            (PlaceAs::WithinFrame, true) => {
+                one.is_some_and(|i| matches!(i.kind, ItemKind::Frame(_)))
+            }
+            _ => false,
+        }
+    }
+
+    fn default_mode(&self, doc: &Doc) -> PlaceAs {
+        for m in [PlaceAs::Inserting, PlaceAs::WithinFrame, PlaceAs::Replacing] {
+            if m != PlaceAs::Replacing && self.allowed(doc, m) {
+                return m;
+            }
+        }
+        if !self.graphic() && doc.caret.is_none() && self.allowed(doc, PlaceAs::Replacing) {
+            return PlaceAs::Replacing;
+        }
+        PlaceAs::NewItem
+    }
+}
+
+impl PutaApp {
+    pub fn open_place(&mut self) {
+        if self.docs.get(self.active).is_none() {
+            return;
+        }
+        let Some(p) = pick_place_file() else { return };
+        self.place_form = Some(self.place_form_for(&p.display().to_string()));
+    }
+
+    /// The Place dialog for `path`, its choices set from the selection as
+    /// PageMaker does.
+    pub fn place_form_for(&self, path: &str) -> crate::pm::engine::Form {
+        use crate::pm::engine::Form;
+        let mut f = Form::new(crate::pm::layouts::PLACE);
+        f.set_s(900, path);
+        let doc = &self.docs[self.active];
+        refresh_place(&mut f, doc, true);
+        f.set_b(109, true);
+        f.set_b(110, true);
+        f.disabled.extend([133, 130, 132, 134]);
+        f
+    }
+
+    pub fn place_ui(&mut self, ctx: &Context) {
+        let Some(mut f) = self.place_form.take() else {
+            return;
+        };
+        let mut none = |_: &egui::Painter, _: u16, _: egui::Rect, _: bool| {};
+        let ev = crate::pm::engine::show(ctx, &mut f, &mut none);
+        let mut keep = true;
+        for e in ev {
+            use crate::pm::engine::Event;
+            match e {
+                Event::Clicked(2) => keep = false,
+                Event::Clicked(901) => {
+                    if let Some(p) = pick_place_file() {
+                        f.set_s(900, p.display().to_string());
+                        refresh_place(&mut f, &self.docs[self.active], true);
+                    }
+                }
+                Event::Changed(900) => refresh_place(&mut f, &self.docs[self.active], true),
+                Event::Clicked(1) => {
+                    let mode = match f.which(&[114, 115, 116]) {
+                        Some(115) => PlaceAs::Replacing,
+                        Some(116) if f.labels.get(&116).is_some_and(|l| l.contains("frame")) => {
+                            PlaceAs::WithinFrame
+                        }
+                        Some(116) => PlaceAs::Inserting,
+                        _ => PlaceAs::NewItem,
+                    };
+                    let dlg = PlaceDlg {
+                        path: f.s(900),
+                        mode,
+                        text: TextOptions {
+                            retain_format: f.b(109),
+                            convert_quotes: f.b(110),
+                            read_tags: f.b(124),
+                        },
+                    };
+                    match self.do_place(&dlg) {
+                        Ok(msg) => {
+                            if let Some(m) = msg {
+                                self.toast(m);
+                            }
+                            keep = false;
+                        }
+                        Err(e) => f.error = Some(e),
+                    }
+                }
+                _ => {}
+            }
+        }
+        if keep {
+            self.place_form = Some(f);
+        }
+    }
+
+    pub(crate) fn do_place(&mut self, dlg: &PlaceDlg) -> Result<Option<String>, String> {
+        let path = PathBuf::from(dlg.path.trim());
+        if !path.is_file() {
+            return Err(format!("Cannot find “{}”.", path.display()));
+        }
+        let a = self.active;
+        if io::is_graphic(&path) {
+            let g = io::read_place_graphic(&path)?;
+            let d = &mut self.docs[a];
+            match dlg.mode {
+                PlaceAs::Replacing | PlaceAs::WithinFrame => {
+                    let Some(&target) = d.selection.first() else {
+                        return Err("Select the graphic or frame first.".into());
+                    };
+                    d.edit(|p| {
+                        let Some(b) = p.find_item(target).map(|i| i.bounds) else {
+                            return;
+                        };
+                        let (aw, ah) = g.actual_size();
+                        let k = (b.width / aw).min(b.height / ah);
+                        let fit = Rect::new(
+                            b.x + (b.width - aw * k) / 2.0,
+                            b.y + (b.height - ah * k) / 2.0,
+                            aw * k,
+                            ah * k,
+                        );
+                        let within = matches!(dlg.mode, PlaceAs::WithinFrame);
+                        let img = io::embed_graphic(p, &g, if within { fit } else { b });
+                        if let Some(it) = p.find_item_mut(target) {
+                            match &mut it.kind {
+                                ItemKind::Image(r) => *r = img,
+                                ItemKind::Frame(f) => f.content = Some(FrameContent::Image(img)),
+                                _ => {}
+                            }
+                        }
+                    });
+                    Ok(None)
+                }
+                _ => {
+                    d.threading = None;
+                    d.loaded = Some(Loaded::Graphic(Rc::new(g)));
+                    Ok(None)
+                }
+            }
+        } else {
+            let t = io::read_place_text(&path, dlg.text, &self.engine.fonts)?;
+            let legacy = t
+                .smart
+                .fonts
+                .iter()
+                .map(|f| format!("{} → {}", f.legacy_name, f.suggested_font))
+                .collect::<Vec<_>>();
+            let note = (!legacy.is_empty())
+                .then(|| format!("Converted to Unicode: {}", legacy.join(", ")));
+            let d = &mut self.docs[a];
+            match dlg.mode {
+                PlaceAs::Replacing => {
+                    let story = d.caret.map(|c| c.story).or_else(|| {
+                        d.selection
+                            .first()
+                            .and_then(|i| d.publ.find_item(*i))
+                            .and_then(|i| i.text_block())
+                            .map(|t| t.story)
+                    });
+                    let Some(story) = story else {
+                        return Err("Select a text block first.".into());
+                    };
+                    d.edit(|p| io::replace_story(p, story, &t.src, t.story, t.retain));
+                    d.caret = None;
+                    Ok(note)
+                }
+                PlaceAs::Inserting => {
+                    let Some(c) = d.caret else {
+                        return Err("Click an insertion point with the text tool first.".into());
+                    };
+                    let at = c.range().start;
+                    let n = d.edit(|p| {
+                        if let Some(s) = p.story_mut(c.story) {
+                            let _ = s.delete(c.range());
+                        }
+                        io::insert_story(p, c.story, at, &t.src, t.story, t.retain)
+                    });
+                    d.caret = Some(Caret {
+                        pos: at + n,
+                        anchor: at + n,
+                        ..c
+                    });
+                    Ok(note)
+                }
+                _ => {
+                    d.threading = None;
+                    d.caret = None;
+                    d.loaded = Some(Loaded::Text(Rc::new(t)));
+                    Ok(note)
+                }
+            }
+        }
+    }
+
+    // ---- font matching results --------------------------------------------------------
+
+    pub fn font_report_ui(&mut self, ctx: &Context) {
+        let Some(rep) = self.font_report.as_ref() else {
+            return;
+        };
+        let mut ok = false;
+        win("Font Matching Results").show(ctx, |ui| {
+            ui.label(format!("{}  ({})", rep.file, rep.format));
+            if rep.smart.has_legacy() {
+                ui.add_space(4.0);
+                ui.strong("Legacy (ASCII) fonts converted to Unicode");
+                egui::Grid::new("legacy").striped(true).num_columns(4).show(ui, |ui| {
+                    ui.label("Font in publication");
+                    ui.label("Layout");
+                    ui.label("Now set in");
+                    ui.label("Size");
+                    ui.end_row();
+                    for f in &rep.smart.fonts {
+                        ui.label(&f.legacy_name);
+                        ui.label(&f.encoding);
+                        ui.label(&f.suggested_font);
+                        ui.label(format!("{:.0}%", f.suggested_size_ratio * 100.0));
+                        ui.end_row();
+                    }
+                });
+                let unknown: usize = rep.smart.unknown_codes.iter().map(|u| u.count).sum();
+                if unknown > 0 {
+                    ui.colored_label(
+                        Color32::from_rgb(0xb0, 0x40, 0),
+                        format!("{unknown} character(s) had no Unicode equivalent and were kept as they were."),
+                    );
+                }
+            }
+            if !rep.missing.is_empty() {
+                ui.add_space(4.0);
+                ui.strong("Missing fonts");
+                egui::Grid::new("missing").striped(true).num_columns(2).show(ui, |ui| {
+                    ui.label("Missing font");
+                    ui.label("Substituted font");
+                    ui.end_row();
+                    for (m, s) in &rep.missing {
+                        ui.label(m);
+                        ui.label(s);
+                        ui.end_row();
+                    }
+                });
+            }
+            if !rep.warnings.is_empty() {
+                ui.add_space(4.0);
+                ui.collapsing(format!("Conversion notes ({})", rep.warnings.len()), |ui| {
+                    egui::ScrollArea::vertical().max_height(140.0).show(ui, |ui| {
+                        for w in &rep.warnings {
+                            ui.label(w);
+                        }
+                    });
+                });
+            }
+            ui.separator();
+            ok = ui.button("    OK    ").clicked();
+        });
+        if ok || ctx.input(|i| i.key_pressed(egui::Key::Enter)) {
+            self.font_report = None;
+        }
+    }
+
+    pub fn show_open_report(&mut self, rep: OpenReport) {
+        if rep.worth_showing() {
+            self.font_report = Some(rep);
+        }
+    }
+}
+
+/// Updates the file facts and the Place choices for the file named in the dialog.
+fn refresh_place(f: &mut crate::pm::engine::Form, doc: &Doc, reset_choice: bool) {
+    let path = PathBuf::from(f.s(900));
+    let meta = std::fs::metadata(&path).ok();
+    let graphic = io::is_graphic(&path);
+    let ext = io::ext_of(&path).to_uppercase();
+    f.label(
+        902,
+        if meta.is_none() {
+            String::new()
+        } else if graphic {
+            format!("{ext} graphic")
+        } else {
+            format!("{ext} text")
+        },
+    );
+    f.label(
+        903,
+        meta.as_ref()
+            .map_or(String::new(), |m| format!("{} KB", m.len().div_ceil(1024))),
+    );
+    f.label(
+        904,
+        meta.and_then(|m| m.modified().ok())
+            .map_or(String::new(), |t| {
+                let secs = t
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0, |d| d.as_secs());
+                let days = secs / 86_400;
+                // Civil date from days since 1970 (Howard Hinnant's algorithm).
+                let z = days as i64 + 719_468;
+                let era = z.div_euclid(146_097);
+                let doe = z - era * 146_097;
+                let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+                let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+                let mp = (5 * doy + 2) / 153;
+                let d = doy - (153 * mp + 2) / 5 + 1;
+                let m = if mp < 10 { mp + 3 } else { mp - 9 };
+                let y = yoe + era * 400 + i64::from(m <= 2);
+                format!("{d:02}-{m:02}-{y}")
+            }),
+    );
+    let labels: [&str; 3] = if graphic {
+        [
+            "&As independent graphic",
+            "Replacing &entire graphic",
+            "&Within frame",
+        ]
+    } else {
+        ["&As new item", "Replacing &entire story", "In&serting text"]
+    };
+    for (id, l) in [114u16, 115, 116].into_iter().zip(labels) {
+        f.label(id, l);
+    }
+    for id in [109, 110, 124] {
+        if graphic {
+            f.disabled.insert(id);
+        } else {
+            f.disabled.remove(&id);
+        }
+    }
+    let probe = PlaceDlg {
+        path: path.display().to_string(),
+        mode: PlaceAs::NewItem,
+        text: TextOptions::default(),
+    };
+    let modes = [
+        PlaceAs::NewItem,
+        PlaceAs::Replacing,
+        if graphic {
+            PlaceAs::WithinFrame
+        } else {
+            PlaceAs::Inserting
+        },
+    ];
+    for (id, m) in [114u16, 115, 116].into_iter().zip(modes) {
+        if probe.allowed(doc, m) {
+            f.disabled.remove(&id);
+        } else {
+            f.disabled.insert(id);
+        }
+    }
+    if reset_choice {
+        let pick = match probe.default_mode(doc) {
+            PlaceAs::Replacing => 115,
+            PlaceAs::Inserting | PlaceAs::WithinFrame => 116,
+            PlaceAs::NewItem => 114,
+        };
+        f.radio(pick);
+    }
+}
+
+fn pick_place_file() -> Option<PathBuf> {
+    let mut all: Vec<&str> = io::TEXT_EXTS.to_vec();
+    all.extend_from_slice(io::GRAPHIC_EXTS);
+    rfd::FileDialog::new()
+        .set_title("Place document")
+        .add_filter("All importable files", &all)
+        .add_filter("Text", io::TEXT_EXTS)
+        .add_filter("Graphics", io::GRAPHIC_EXTS)
+        .pick_file()
+}
+
+pub fn doc_stem(doc: &Doc) -> String {
+    doc.path
+        .as_ref()
+        .and_then(|p| p.file_stem())
+        .map(|s| s.to_string_lossy().into_owned())
+        .or_else(|| (!doc.publ.title.is_empty()).then(|| doc.publ.title.clone()))
+        .unwrap_or_else(|| "Untitled".into())
+}
+
+pub fn with_ext(mut p: PathBuf, ext: &str) -> PathBuf {
+    if p.extension().is_none() {
+        p.set_extension(ext);
+    }
+    p
+}

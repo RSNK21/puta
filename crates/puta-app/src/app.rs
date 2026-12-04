@@ -19,9 +19,11 @@ use crate::canvas;
 use crate::commands::*;
 use crate::dialogs::{setup_form, DlgState};
 use crate::engine::{raster_block, TextEngine};
-use crate::hooks;
+use crate::io;
 use crate::ops::{self, Clip, PageSpec};
 use crate::panels::{self, CtlMode};
+use crate::place;
+use crate::pm::dialogs::{Pm, PmDlg};
 use crate::shot::Shot;
 use crate::state::*;
 use crate::story_editor;
@@ -72,7 +74,58 @@ pub struct PutaApp {
     pub shot: Option<Shot>,
     pub confirm_close: Option<usize>,
     pub shaped: HashMap<String, (TextureHandle, Vec2)>,
+    pub place_form: Option<crate::pm::engine::Form>,
+    pub pm: Vec<PmDlg>,
+    pub pm_pdf_general: Option<crate::pm::engine::Form>,
+    pub font_report: Option<io::OpenReport>,
     last_title: String,
+}
+
+/// A menu label with its access key underlined (`&File` → File with F underlined)
+/// and room for a check mark.
+pub fn menu_text(label: &str, checked: Option<bool>, enabled: bool) -> egui::WidgetText {
+    use egui::text::{LayoutJob, TextFormat};
+    let color = if enabled {
+        Color32::BLACK
+    } else {
+        Color32::from_gray(0x80)
+    };
+    let font = egui::FontId::proportional(13.0);
+    let plain = TextFormat {
+        font_id: font.clone(),
+        color,
+        ..Default::default()
+    };
+    let under = TextFormat {
+        underline: egui::Stroke::new(1.0, color),
+        ..plain.clone()
+    };
+    let mut job = LayoutJob::default();
+    match checked {
+        Some(true) => job.append("✓  ", 0.0, plain.clone()),
+        Some(false) => job.append("    ", 0.0, plain.clone()),
+        None => {}
+    }
+    let mut chars = label.chars().peekable();
+    let mut buf = String::new();
+    let mut done = false;
+    while let Some(c) = chars.next() {
+        if c == '&' && !done {
+            if let Some(n) = chars.next() {
+                if !buf.is_empty() {
+                    job.append(&std::mem::take(&mut buf), 0.0, plain.clone());
+                }
+                job.append(&n.to_string(), 0.0, under.clone());
+                done = true;
+            }
+            continue;
+        }
+        buf.push(c);
+    }
+    if !buf.is_empty() {
+        job.append(&buf, 0.0, plain);
+    }
+    job.into()
 }
 
 fn recent_file() -> Option<PathBuf> {
@@ -140,6 +193,10 @@ impl PutaApp {
             shot: Shot::from_env(),
             confirm_close: None,
             shaped: HashMap::new(),
+            place_form: None,
+            pm: Vec::new(),
+            pm_pdf_general: None,
+            font_report: None,
             last_title: String::new(),
         }
     }
@@ -192,8 +249,17 @@ impl PutaApp {
                 Err(e) => self.toast(format!("Could not open: {e}")),
             }
         } else {
-            match hooks::open_foreign(&path) {
-                Ok(p) => self.add_doc(p, None),
+            // PageMaker converts publications from other versions and
+            // applications and opens them as untitled copies.
+            match io::open_foreign(&path, &self.engine.fonts) {
+                Ok((p, report)) => {
+                    self.remember(&path);
+                    self.add_doc(p, None);
+                    if let Some(d) = self.docs.last_mut() {
+                        d.dirty = true;
+                    }
+                    self.show_open_report(report);
+                }
                 Err(e) => self.toast(e),
             }
         }
@@ -208,7 +274,8 @@ impl PutaApp {
         if let Some(n) = start.as_ref().and_then(|p| p.file_name()) {
             dlg = dlg.set_file_name(n.to_string_lossy());
         } else {
-            dlg = dlg.set_file_name("Untitled.puta");
+            // A converted PageMaker or InDesign file offers its own name.
+            dlg = dlg.set_file_name(format!("{}.puta", place::doc_stem(d)));
         }
         if let Some(mut p) = dlg.save_file() {
             if p.extension().is_none() {
@@ -304,7 +371,6 @@ impl PutaApp {
             | Cmd::OpenRecent(_)
             | Cmd::ClearRecent
             | Cmd::Exit
-            | Cmd::OpenForeign
             | Cmd::Stub(_)
             | Cmd::Palette(_) => true,
             Cmd::Dialog(Dlg::About | Dlg::Shortcuts | Dlg::Preferences) => true,
@@ -329,6 +395,7 @@ impl PutaApp {
                     .any(|i| matches!(i.kind, ItemKind::Group(_)))
             }),
             Cmd::SetFont(_)
+            | Cmd::SetWidth(_)
             | Cmd::SetSize(_)
             | Cmd::SetLeading(_)
             | Cmd::Style(_)
@@ -346,11 +413,20 @@ impl PutaApp {
         match cmd {
             Cmd::New => self.show_new = true,
             Cmd::Open => {
+                let mut all = vec!["puta"];
+                all.extend_from_slice(io::OPEN_EXTS);
                 if let Some(p) = rfd::FileDialog::new()
+                    .set_title("Open publication")
+                    .add_filter("All publications and templates", &all)
+                    .add_filter("Puta", &["puta"])
                     .add_filter(
-                        "Publications",
-                        &["puta", "pmd", "p65", "pm6", "pm5", "pmt", "idml", "indd"],
+                        "PageMaker 4–7",
+                        &[
+                            "pmd", "pm7", "p65", "t65", "pmt", "pm6", "pt6", "pm5", "pt5", "pm4",
+                            "pt4",
+                        ],
                     )
+                    .add_filter("InDesign", &["idml", "indd", "indt", "inx"])
                     .pick_file()
                 {
                     self.open_path(p);
@@ -362,17 +438,6 @@ impl PutaApp {
                 }
             }
             Cmd::ClearRecent => self.recent.clear(),
-            Cmd::OpenForeign => {
-                if let Some(p) = rfd::FileDialog::new()
-                    .add_filter(
-                        "PageMaker / InDesign",
-                        &["pmd", "p65", "pm6", "pm5", "pmt", "idml", "indd"],
-                    )
-                    .pick_file()
-                {
-                    self.open_path(p);
-                }
-            }
             Cmd::Close => {
                 if self.doc().is_some_and(|d| d.dirty) {
                     self.confirm_close = Some(a);
@@ -403,45 +468,81 @@ impl PutaApp {
                     self.toast("Nothing to revert: the publication has not been saved");
                 }
             }
-            Cmd::Place => {
-                let r = rfd::FileDialog::new().pick_file().map(|p| {
-                    self.docs
-                        .get_mut(a)
-                        .map(|d| hooks::place_file(&mut d.publ, &p))
-                });
-                if let Some(Some(Err(e))) = r {
-                    self.toast(e);
-                }
-            }
-            Cmd::Acquire => {
-                if let Some(d) = self.docs.get_mut(a) {
-                    if let Err(e) = hooks::acquire(&mut d.publ) {
-                        self.toast(e);
+            Cmd::Place => self.open_place(),
+            Cmd::Acquire => self.toast(
+                "No TWAIN scanner source is available. Scan to a file, then use File ▸ Place.",
+            ),
+            Cmd::ExportPdf => self.pm_open(Pm::Pdf),
+            Cmd::PmDialog(w) => self.pm_open(w),
+            Cmd::ExportHtml | Cmd::ExportIdml => {
+                let (ext, label) = match cmd {
+                    Cmd::ExportHtml => ("html", "HTML"),
+                    _ => ("idml", "InDesign Markup (IDML)"),
+                };
+                let Some(d) = self.docs.get(a) else { return };
+                let name = format!("{}.{ext}", place::doc_stem(d));
+                if let Some(p) = rfd::FileDialog::new()
+                    .add_filter(label, &[ext])
+                    .set_file_name(name)
+                    .save_file()
+                {
+                    let p = place::with_ext(p, ext);
+                    let r = match cmd {
+                        Cmd::ExportHtml => io::export_html(&d.publ, &p),
+                        _ => io::export_idml(&d.publ, &p),
+                    };
+                    match r {
+                        Ok(()) => self.toast(format!("Exported {}", p.display())),
+                        Err(e) => self.toast(format!("Export failed: {e}")),
                     }
                 }
             }
-            Cmd::ExportPdf | Cmd::ExportHtml | Cmd::ExportIdml => {
-                let (ext, label) = match cmd {
-                    Cmd::ExportPdf => ("pdf", "PDF"),
-                    Cmd::ExportHtml => ("html", "HTML"),
-                    _ => ("idml", "IDML"),
-                };
-                if let Some(p) = rfd::FileDialog::new().add_filter(label, &[ext]).save_file() {
-                    if let Some(d) = self.docs.get(a) {
-                        let r = match cmd {
-                            Cmd::ExportPdf => hooks::export_pdf(&d.publ, &p),
-                            Cmd::ExportHtml => hooks::export_html(&d.publ, &p),
-                            _ => hooks::export_idml(&d.publ, &p),
-                        };
-                        if let Err(e) = r {
-                            self.toast(e);
-                        }
+            Cmd::ExportText => {
+                let Some(d) = self.docs.get(a) else { return };
+                // With an insertion point or a selected text block, the story; else everything.
+                let story = d.caret.map(|c| c.story).or_else(|| {
+                    d.selection
+                        .first()
+                        .and_then(|i| d.publ.find_item(*i))
+                        .and_then(|i| i.text_block())
+                        .map(|t| t.story)
+                });
+                let name = format!("{}.txt", place::doc_stem(d));
+                if let Some(p) = rfd::FileDialog::new()
+                    .set_title(if story.is_some() {
+                        "Export story"
+                    } else {
+                        "Export publication text"
+                    })
+                    .add_filter("Text only", &["txt"])
+                    .add_filter("PageMaker tagged text", &["tag"])
+                    .set_file_name(name)
+                    .save_file()
+                {
+                    let p = place::with_ext(p, "txt");
+                    let tagged = io::ext_of(&p) == "tag";
+                    match io::export_text(&d.publ, story, tagged, &p) {
+                        Ok(()) => self.toast(format!("Exported {}", p.display())),
+                        Err(e) => self.toast(format!("Export failed: {e}")),
                     }
                 }
             }
             Cmd::Exit => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             Cmd::Stub(n) => self.toast(format!("{}: not yet wired", n.trim_end_matches('…'))),
-            Cmd::Dialog(k) => self.open_dialog(k),
+            Cmd::Dialog(k) => match k {
+                Dlg::DocSetup => self.pm_open(Pm::DocSetup),
+                Dlg::Character => self.pm_open(Pm::Character),
+                Dlg::Paragraph => self.pm_open(Pm::Paragraph),
+                Dlg::Hyphenation => self.pm_open(Pm::Hyphenation),
+                Dlg::ColumnGuides => self.pm_open(Pm::ColumnGuides),
+                Dlg::InsertPages => self.pm_open(Pm::InsertPages),
+                Dlg::RemovePages => self.pm_open(Pm::RemovePages),
+                Dlg::GoToPage => self.pm_open(Pm::GoToPage),
+                Dlg::RoundedCorners => self.pm_open(Pm::RoundedCorners),
+                Dlg::PolygonSettings => self.pm_open(Pm::Polygon),
+                Dlg::FillStroke => self.pm_open(Pm::FillStroke),
+                k => self.open_dialog(k),
+            },
             Cmd::Palette(p) => {
                 let flag = match p {
                     Pal::Tools => &mut self.pal.tools,
@@ -523,9 +624,6 @@ impl PutaApp {
                     toast = Some("Select a text block first".into());
                 }
             }
-            Cmd::ShowClipboard => {
-                toast = Some(format!("Clipboard holds {} object(s)", self.clip.len()))
-            }
             Cmd::GoBack => {
                 if d.page_history_pos > 0 {
                     d.page_history_pos -= 1;
@@ -555,6 +653,13 @@ impl PutaApp {
                 d,
                 CharAttrs {
                     leading: Some(l.map_or(Leading::Auto, Leading::Fixed)),
+                    ..Default::default()
+                },
+            ),
+            Cmd::SetWidth(w) => ops::apply_char(
+                d,
+                CharAttrs {
+                    horizontal_scale: Some(w),
                     ..Default::default()
                 },
             ),
@@ -624,6 +729,7 @@ impl PutaApp {
             Cmd::Tool(t) => {
                 d.tool = t;
                 d.threading = None;
+                d.loaded = None;
                 if t != Tool::Text {
                     d.caret = None;
                 }
@@ -698,12 +804,13 @@ impl PutaApp {
                 Entry::Item(label, cmd) => {
                     let enabled = self.enabled(cmd);
                     let checked = self.checked(cmd);
-                    let text = match checked {
-                        Some(true) => format!("✓ {label}"),
-                        Some(false) => format!("   {label}"),
-                        None => (*label).to_string(),
+                    // PageMaker flips "Show X" to "Hide X" instead of a check mark.
+                    let (label, checked) = match (label.strip_prefix("Show "), checked) {
+                        (Some(rest), Some(true)) => (format!("Hide {rest}"), None),
+                        (Some(_), Some(false)) => (label.to_string(), None),
+                        _ => (label.to_string(), checked),
                     };
-                    let mut b = egui::Button::new(text);
+                    let mut b = egui::Button::new(menu_text(&label, checked, enabled));
                     if let Some(s) = shortcut(cmd).or_else(|| match cmd {
                         Cmd::Tool(t) => t.key().map(|k| KeyboardShortcut::new(Modifiers::SHIFT, k)),
                         _ => None,
@@ -716,7 +823,10 @@ impl PutaApp {
                     }
                 }
                 Entry::Sub(label, v) => {
-                    ui.menu_button(*label, |ui| self.render_entries(ui, v));
+                    ui.menu_button(menu_text(label, None, true), |ui| {
+                        ui.set_min_width(170.0);
+                        self.render_entries(ui, v)
+                    });
                 }
                 Entry::Dyn(k) => self.render_dyn(ui, *k),
             }
@@ -827,7 +937,7 @@ impl PutaApp {
         let defs = self.menu_defs.clone();
         egui::MenuBar::new().ui(ui, |ui| {
             for (name, entries) in defs.iter() {
-                ui.menu_button(*name, |ui| {
+                ui.menu_button(menu_text(name, None, true), |ui| {
                     ui.set_min_width(210.0);
                     self.render_entries(ui, entries);
                 });
@@ -1244,6 +1354,9 @@ impl eframe::App for PutaApp {
             }
         }
         self.show_dialog(&ctx);
+        self.place_ui(&ctx);
+        self.pm_ui(&ctx);
+        self.font_report_ui(&ctx);
         self.confirm_ui(&ctx);
         self.toasts_ui(&ctx);
 

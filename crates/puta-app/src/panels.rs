@@ -82,6 +82,7 @@ pub fn tools_palette(ui: &mut Ui, doc: &mut Doc) {
                 if r.clicked() {
                     doc.tool = *t;
                     doc.threading = None;
+                    doc.loaded = None;
                 }
                 if i % 2 == 1 {
                     ui.end_row();

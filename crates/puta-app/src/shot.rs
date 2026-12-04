@@ -192,6 +192,8 @@ impl PutaApp {
                 }
                 return Some("03-publication-spread");
             }
+            15..=20 => return self.shot_place(step),
+            21..=28 => return self.shot_pm(step),
             _ => {}
         }
         let d = self.docs.get_mut(self.active)?;
@@ -263,10 +265,11 @@ impl PutaApp {
                 self.pal.styles = false;
                 self.pal.layers = false;
                 self.pal.masters = false;
-                self.open_dialog(Dlg::DocSetup);
+                self.pm_open(crate::pm::dialogs::Pm::DocSetup);
                 Some("11-document-setup")
             }
             11 => {
+                self.pm.clear();
                 self.open_dialog(Dlg::DefineStyles);
                 Some("12-define-styles")
             }
@@ -280,10 +283,11 @@ impl PutaApp {
                         anchor: 0,
                     });
                 }
-                self.open_dialog(Dlg::Character);
+                self.pm_open(crate::pm::dialogs::Pm::Character);
                 Some("13-character-dialog")
             }
             13 => {
+                self.pm.clear();
                 self.dlg = None;
                 let d = &mut self.docs[self.active];
                 d.caret = None;
@@ -300,6 +304,183 @@ impl PutaApp {
                 d.scroll = d.spread_origin() + egui::vec2(40.0, 40.0);
                 d.selection.clear();
                 Some("15-text-zoomed-200")
+            }
+            _ => None,
+        }
+    }
+
+    /// Place, autoflow, graphics, PDF options and Open of a PageMaker file.
+    fn shot_place(&mut self, step: usize) -> Option<&'static str> {
+        use crate::place::{PlaceAs, PlaceDlg};
+        let dir = std::env::var_os("PUTA_SCREENSHOT_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_default();
+        let rtf = dir.join("nudi-article.rtf");
+        let png = dir.join("photo.png");
+        match step {
+            15 => {
+                write_nudi_rtf(&rtf);
+                write_photo(&png);
+                let setup = PageSetup {
+                    columns: Columns {
+                        count: 2,
+                        gutter: 18.0,
+                    },
+                    ..PageSetup::default()
+                };
+                let mut p = ops::new_publication(&PageSpec { setup, pages: 1 });
+                p.title = "Place demo".into();
+                self.add_doc(p, None);
+                self.place_form = Some(self.place_form_for(&rtf.display().to_string()));
+                Some("16-place-dialog")
+            }
+            16 => {
+                self.place_form = None;
+                let dlg = PlaceDlg {
+                    path: rtf.display().to_string(),
+                    mode: PlaceAs::NewItem,
+                    text: Default::default(),
+                };
+                if let Err(e) = self.do_place(&dlg) {
+                    log::error!("place failed: {e}");
+                }
+                let a = self.active;
+                let Self { docs, engine, .. } = self;
+                let d = &mut docs[a];
+                let sl = d.slots().first().copied()?;
+                let mut out = crate::canvas::CanvasOut::default();
+                let at = Point::new(60.0, 160.0);
+                let ctrl = egui::Modifiers::COMMAND;
+                crate::place::drop_loaded(d, engine, sl, 0, at, at, ctrl, &mut out);
+                d.current_page = 0;
+                d.selection.clear();
+                d.fit(FitMode::Pasteboard);
+                if let Some(t) = out.toast {
+                    self.toast(t);
+                }
+                Some("17-autoflow-placed")
+            }
+            17 => {
+                let dlg = PlaceDlg {
+                    path: png.display().to_string(),
+                    mode: PlaceAs::NewItem,
+                    text: Default::default(),
+                };
+                let _ = self.do_place(&dlg);
+                let a = self.active;
+                let Self { docs, engine, .. } = self;
+                let d = &mut docs[a];
+                let sl = d.slots().first().copied()?;
+                let mut out = crate::canvas::CanvasOut::default();
+                let (s, e) = (Point::new(320.0, 60.0), Point::new(540.0, 150.0));
+                crate::place::drop_loaded(d, engine, sl, 0, s, e, egui::Modifiers::SHIFT, &mut out);
+                d.fit(FitMode::Window);
+                let pdf = dir.join("placed.pdf");
+                let st = crate::io::PdfSettings {
+                    pages: None,
+                    title: d.publ.title.clone(),
+                    author: String::new(),
+                    subject: String::new(),
+                    keywords: String::new(),
+                    include_non_printing: false,
+                    compress: true,
+                    subset_fonts: true,
+                };
+                if let Err(e) = crate::io::export_pdf(&d.publ, &pdf, &engine.fonts, &st) {
+                    log::error!("pdf export failed: {e}");
+                }
+                Some("18-graphic-placed")
+            }
+            18 => {
+                self.pm_open(crate::pm::dialogs::Pm::Pdf);
+                Some("19-pdf-options")
+            }
+            19 => {
+                self.pm.clear();
+                self.pm_pdf_general = None;
+                let pmd = PathBuf::from(concat!(
+                    env!("CARGO_MANIFEST_DIR"),
+                    "/../../fixtures/pagemaker/shapes.pmd"
+                ));
+                self.open_path(pmd);
+                self.font_report = None;
+                Some("20-open-pagemaker")
+            }
+            20 => {
+                self.open_path(rtf);
+                Some("21-font-matching-results")
+            }
+            _ => None,
+        }
+    }
+
+    /// PageMaker dialogs over the demo publication.
+    fn shot_pm(&mut self, step: usize) -> Option<&'static str> {
+        use crate::pm::dialogs::Pm;
+        self.font_report = None;
+        self.pm.clear();
+        self.pm_pdf_general = None;
+        self.active = 0;
+        let d = self.docs.get_mut(0)?;
+        let story = d.publ.stories.first().map(|s| s.id)?;
+        let blocks = d.publ.story_blocks(story);
+        let shape = |d: &Doc, f: fn(&ItemKind) -> bool| {
+            d.publ
+                .pages
+                .iter()
+                .flat_map(|p| &p.items)
+                .find(|i| f(&i.kind))
+                .map(|i| i.id)
+        };
+        match step {
+            21 => {
+                d.current_page = 1;
+                d.caret = Some(Caret {
+                    item: blocks[0],
+                    story,
+                    pos: 30,
+                    anchor: 0,
+                });
+                self.pm_open(Pm::Paragraph);
+                Some("22-paragraph-specifications")
+            }
+            22 => {
+                self.pm_open(Pm::Paragraph);
+                self.pm_open(Pm::Spacing);
+                Some("23-spacing-attributes")
+            }
+            23 => {
+                d.caret = None;
+                d.current_page = 2;
+                d.selection = shape(d, |k| matches!(k, ItemKind::Rect(_)))
+                    .into_iter()
+                    .collect();
+                self.pm_open(Pm::FillStroke);
+                Some("24-fill-and-stroke")
+            }
+            24 => {
+                self.pm_open(Pm::RoundedCorners);
+                Some("25-rounded-corners")
+            }
+            25 => {
+                self.pm_open(Pm::Polygon);
+                Some("26-polygon-settings")
+            }
+            26 => {
+                self.pm_open(Pm::InsertPages);
+                Some("27-insert-pages")
+            }
+            27 => {
+                self.pm_open(Pm::DocSetup);
+                self.pm_open(Pm::PageNumbering);
+                Some("28-page-numbering")
+            }
+            28 => {
+                self.pm_open(Pm::Pdf);
+                if let Some(t) = self.pm.last_mut() {
+                    t.extra.pdf_tab = 1;
+                }
+                Some("29-pdf-doc-info")
             }
             _ => None,
         }
@@ -339,6 +520,39 @@ impl PutaApp {
         }
         self.shot = Some(s);
     }
+}
+
+/// An RTF "Word file" whose Kannada is typed in the legacy Nudi font.
+fn write_nudi_rtf(path: &std::path::Path) {
+    let nudi = puta_legacy_fonts::detect_encoding("Nudi 01 e");
+    let mut rtf = String::from(
+        "{\\rtf1\\ansi\\deff1{\\fonttbl{\\f0 Nudi 01 e;}{\\f1 Times New Roman;}}\n\\pard\\f1\\fs32\\b Placed from a Word file typed in Nudi\\b0\\par\n",
+    );
+    for k in 0..36 {
+        let bytes = nudi
+            .map(|n| puta_legacy_fonts::encode(n, KANNADA[k % 3]).text)
+            .unwrap_or_default();
+        rtf.push_str("\\pard\\f0\\fs26 ");
+        for b in bytes {
+            rtf.push_str(&format!("\\'{b:02x}"));
+        }
+        rtf.push_str("\\par\n");
+    }
+    rtf.push('}');
+    let _ = std::fs::write(path, rtf);
+}
+
+fn write_photo(path: &std::path::Path) {
+    let img = image::RgbImage::from_fn(440, 180, |x, y| {
+        let sky = y < 110;
+        if sky {
+            image::Rgb([90 + (y / 2) as u8, 150 + (y / 3) as u8, 230])
+        } else {
+            let g = 110 + ((x * 7 + y * 3) % 40) as u8;
+            image::Rgb([60, g, 50])
+        }
+    });
+    let _ = img.save(path);
 }
 
 fn screenshot_cb(path: PathBuf, done: Arc<AtomicBool>) -> egui::ScreenshotCallback {
