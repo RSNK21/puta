@@ -58,6 +58,7 @@ clap = { version = "4.6", features = ["derive"] }
 eframe = "0.37"
 egui = "0.37"
 rfd = "0.18"
+egui_material_icons = { version = "0.9", default-features = false, features = ["outline"] }
 
 [profile.release]
 lto = "thin"

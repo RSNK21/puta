@@ -15,6 +15,7 @@ mod shot;
 mod state;
 mod story_editor;
 mod theme;
+mod toolbar;
 mod view;
 
 fn main() -> eframe::Result {

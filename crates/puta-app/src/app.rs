@@ -45,6 +45,8 @@ impl Default for StartForm {
 }
 
 pub struct Palettes {
+    pub toolbar: bool,
+    pub indic_bar: bool,
     pub tools: bool,
     pub control: bool,
     pub colors: bool,
@@ -138,6 +140,7 @@ fn recent_file() -> Option<PathBuf> {
 impl PutaApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         crate::theme::apply(&cc.egui_ctx);
+        egui_material_icons::initialize(&cc.egui_ctx);
         let mut shortcuts: Vec<(Cmd, KeyboardShortcut)> = Vec::new();
         for c in all_shortcut_cmds() {
             if let Some(s) = shortcut(&c) {
@@ -147,8 +150,8 @@ impl PutaApp {
             }
         }
         for t in Tool::ALL {
-            if let Some(k) = t.key() {
-                shortcuts.push((Cmd::Tool(t), KeyboardShortcut::new(Modifiers::SHIFT, k)));
+            if let Some((m, k)) = t.keys() {
+                shortcuts.push((Cmd::Tool(t), KeyboardShortcut::new(m, k)));
             }
         }
         let weight = |m: &Modifiers| {
@@ -178,6 +181,8 @@ impl PutaApp {
             toasts: Vec::new(),
             dlg: None,
             pal: Palettes {
+                toolbar: true,
+                indic_bar: true,
                 tools: true,
                 control: true,
                 colors: false,
@@ -339,6 +344,8 @@ impl PutaApp {
                 Pal::Colors => self.pal.colors,
                 Pal::Styles => self.pal.styles,
                 Pal::Layers => self.pal.layers,
+                Pal::Toolbar => self.pal.toolbar,
+                Pal::IndicBar => self.pal.indic_bar,
                 Pal::Masters => self.pal.masters,
                 Pal::Hyperlinks => self.pal.hyperlinks,
             },
@@ -375,6 +382,7 @@ impl PutaApp {
             | Cmd::Palette(_) => true,
             Cmd::Dialog(Dlg::About | Dlg::Shortcuts | Dlg::Preferences) => true,
             Cmd::ReopenClosed => !self.closed.is_empty(),
+            Cmd::InsertText(_) => self.doc().is_some_and(|d| d.caret.is_some()),
             Cmd::Undo => self.doc().is_some_and(|d| !d.undo.is_empty()),
             Cmd::Redo => self.doc().is_some_and(|d| !d.redo.is_empty()),
             Cmd::Paste => has && !self.clip.is_empty(),
@@ -395,6 +403,9 @@ impl PutaApp {
                     .any(|i| matches!(i.kind, ItemKind::Group(_)))
             }),
             Cmd::SetFont(_)
+            | Cmd::SizeStep(_)
+            | Cmd::IndentStep(_)
+            | Cmd::Translit(_)
             | Cmd::SetWidth(_)
             | Cmd::SetSize(_)
             | Cmd::SetLeading(_)
@@ -550,6 +561,8 @@ impl PutaApp {
                     Pal::Colors => &mut self.pal.colors,
                     Pal::Styles => &mut self.pal.styles,
                     Pal::Layers => &mut self.pal.layers,
+                    Pal::Toolbar => &mut self.pal.toolbar,
+                    Pal::IndicBar => &mut self.pal.indic_bar,
                     Pal::Masters => &mut self.pal.masters,
                     Pal::Hyperlinks => &mut self.pal.hyperlinks,
                 };
@@ -656,6 +669,54 @@ impl PutaApp {
                     ..Default::default()
                 },
             ),
+            Cmd::SizeStep(dir) => {
+                let cur = ops::current_char(d).size;
+                let next = if dir > 0 {
+                    SIZES
+                        .iter()
+                        .copied()
+                        .find(|s| *s > cur + 0.01)
+                        .unwrap_or(cur + 12.0)
+                } else {
+                    SIZES
+                        .iter()
+                        .rev()
+                        .copied()
+                        .find(|s| *s < cur - 0.01)
+                        .unwrap_or((cur - 1.0).max(4.0))
+                };
+                ops::apply_char(
+                    d,
+                    CharAttrs {
+                        size: Some(next),
+                        ..Default::default()
+                    },
+                );
+            }
+            Cmd::IndentStep(dir) => {
+                let cur = ops::current_para(d).left_indent;
+                let v = (cur + f64::from(dir) * 18.0).max(0.0);
+                ops::apply_para(
+                    d,
+                    ParaAttrs {
+                        left_indent: Some(v),
+                        ..Default::default()
+                    },
+                );
+            }
+            Cmd::Translit(to) => {
+                if let Err(e) = ops::transliterate_selection(d, to) {
+                    toast = Some(e);
+                }
+            }
+            Cmd::InsertText(t) => {
+                if d.caret.is_some() {
+                    canvas::replace_selection(d, t);
+                    d.typing = false;
+                } else {
+                    toast = Some("Click an insertion point with the text tool first.".into());
+                }
+            }
             Cmd::SetWidth(w) => ops::apply_char(
                 d,
                 CharAttrs {
@@ -812,7 +873,7 @@ impl PutaApp {
                     };
                     let mut b = egui::Button::new(menu_text(&label, checked, enabled));
                     if let Some(s) = shortcut(cmd).or_else(|| match cmd {
-                        Cmd::Tool(t) => t.key().map(|k| KeyboardShortcut::new(Modifiers::SHIFT, k)),
+                        Cmd::Tool(t) => t.keys().map(|(m, k)| KeyboardShortcut::new(m, k)),
                         _ => None,
                     }) {
                         b = b.shortcut_text(ui.ctx().format_shortcut(&s));
@@ -1282,6 +1343,35 @@ impl eframe::App for PutaApp {
         self.handle_shortcuts(&ctx);
 
         egui::Panel::top("menubar").show(ui, |ui| self.menu_bar(ui));
+        let mut clicked = None;
+        if self.pal.toolbar || self.pal.indic_bar {
+            let me = &*self;
+            let enabled = |c: &Cmd| me.enabled(c);
+            egui::Panel::top("toolbars")
+                .frame(
+                    egui::Frame::NONE
+                        .fill(crate::toolbar::FACE)
+                        .inner_margin(egui::Margin::symmetric(0, 2)),
+                )
+                .show(ui, |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        if me.pal.toolbar {
+                            clicked = clicked
+                                .take()
+                                .or(crate::toolbar::main_toolbar(ui, &enabled));
+                        }
+                        if me.pal.indic_bar {
+                            ui.add_space(10.0);
+                            clicked = clicked
+                                .take()
+                                .or(crate::toolbar::indic_toolbar(ui, &enabled));
+                        }
+                    });
+                });
+        }
+        if let Some(c) = clicked {
+            self.pending.push(c);
+        }
         if !self.docs.is_empty() {
             egui::Panel::top("tabs").show(ui, |ui| self.tabs(ui));
         }
@@ -1316,7 +1406,7 @@ impl eframe::App for PutaApp {
                 .exact_size(88.0)
                 .show(ui, |ui| {
                     ui.label(RichText::new("Tools").small());
-                    panels::tools_palette(ui, &mut self.docs[a]);
+                    crate::toolbar::toolbox(ui, &mut self.docs[a]);
                 });
         }
         let mut out = canvas::CanvasOut::default();

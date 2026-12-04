@@ -61,36 +61,6 @@ fn para_edit(doc: &mut Doc, r: &Response, attrs: ParaAttrs) {
     settle(doc, r);
 }
 
-pub fn tools_palette(ui: &mut Ui, doc: &mut Doc) {
-    egui::Grid::new("tools")
-        .spacing(Vec2::splat(2.0))
-        .show(ui, |ui| {
-            for (i, t) in Tool::ALL.iter().enumerate() {
-                let sel = doc.tool == *t;
-                let text = RichText::new(t.glyph()).size(15.0);
-                let b = egui::Button::new(text)
-                    .selected(sel)
-                    .min_size(Vec2::splat(30.0));
-                let mut r = ui.add(b);
-                r = r.on_hover_text(format!(
-                    "{}{}",
-                    t.name(),
-                    t.shortcut_text()
-                        .map(|s| format!("  ({s})"))
-                        .unwrap_or_default()
-                ));
-                if r.clicked() {
-                    doc.tool = *t;
-                    doc.threading = None;
-                    doc.loaded = None;
-                }
-                if i % 2 == 1 {
-                    ui.end_row();
-                }
-            }
-        });
-}
-
 fn unit_drag(ui: &mut Ui, pts: &mut f64, unit: Unit, speed: f64) -> Response {
     let mut v = unit.from_points(*pts);
     let r = ui.add(

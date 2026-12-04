@@ -16,3 +16,10 @@ unicode-segmentation (MIT OR Apache-2.0). Workspace crates are MIT OR Apache-2.0
 
 Menu layout, tool set and shortcuts follow Adobe PageMaker 7.0 as documented in its user guide.
 No Adobe code, artwork or strings beyond command names are reproduced.
+
+## Material Symbols (icons)
+
+Toolbar and toolbox icons are Google's Material Symbols Rounded (outlined),
+Apache License 2.0, https://github.com/google/material-design-icons, bundled
+through the `egui_material_icons` crate (MIT),
+https://github.com/lucasmerlin/hello_egui.

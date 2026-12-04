@@ -662,6 +662,32 @@ mod tests {
     }
 
     #[test]
+    fn transliterate_selection_to_kannada_and_back() {
+        let mut d = doc();
+        let story = d.publ.stories[0].id;
+        let blk = d.publ.story_blocks(story)[0];
+        d.caret = Some(Caret {
+            item: blk,
+            story,
+            pos: 0,
+            anchor: 0,
+        });
+        crate::canvas::replace_selection(&mut d, "rāma ");
+        d.caret = Some(Caret {
+            item: blk,
+            story,
+            pos: 0,
+            anchor: "rāma".len(),
+        });
+        transliterate_selection(&mut d, crate::commands::Translit::Kannada).unwrap();
+        let s = d.publ.story(story).unwrap().text.clone();
+        assert!(s.starts_with("ರಾಮ "), "{s}");
+        assert_eq!(detect_scheme("ರಾಮ"), puta_legacy_fonts::Scheme::Kannada);
+        transliterate_selection(&mut d, crate::commands::Translit::Devanagari).unwrap();
+        assert!(d.publ.story(story).unwrap().text.starts_with("राम "));
+    }
+
+    #[test]
     fn resize_moves_polygon_vertices() {
         let mut it = Item::new(
             ItemId(1),
@@ -682,4 +708,70 @@ mod tests {
             (Point::new(5.0, 5.0), Point::new(25.0, 25.0))
         );
     }
+}
+
+// ---- transliteration (BV Mudrana's toolbar) ----------------------------------------------
+
+/// The script a piece of text is written in, judged by its letters.
+pub fn detect_scheme(text: &str) -> puta_legacy_fonts::Scheme {
+    use puta_legacy_fonts::Scheme;
+    let (mut deva, mut knda, mut telu) = (0, 0, 0);
+    for c in text.chars() {
+        match c as u32 {
+            0x0900..=0x097F => deva += 1,
+            0x0C80..=0x0CFF => knda += 1,
+            0x0C00..=0x0C7F => telu += 1,
+            _ => {}
+        }
+    }
+    if deva == 0 && knda == 0 && telu == 0 {
+        Scheme::Iast
+    } else if deva >= knda && deva >= telu {
+        Scheme::Devanagari
+    } else if knda >= telu {
+        Scheme::Kannada
+    } else {
+        Scheme::Telugu
+    }
+}
+
+/// Replaces the selected text with its transliteration into `to`.
+pub fn transliterate_selection(doc: &mut Doc, to: crate::commands::Translit) -> Result<(), String> {
+    use puta_legacy_fonts::Scheme;
+    let c = doc
+        .caret
+        .ok_or("Select some text with the text tool first.")?;
+    let range = c.range();
+    if range.is_empty() {
+        return Err("Select some text with the text tool first.".into());
+    }
+    let text = doc
+        .publ
+        .story(c.story)
+        .and_then(|s| s.text.get(range.clone()))
+        .ok_or("Select some text with the text tool first.")?
+        .to_string();
+    let target = match to {
+        crate::commands::Translit::Devanagari => Scheme::Devanagari,
+        crate::commands::Translit::Kannada => Scheme::Kannada,
+        crate::commands::Translit::Iast => Scheme::Iast,
+    };
+    let from = detect_scheme(&text);
+    let out = puta_legacy_fonts::transliterate(from, target, &text);
+    if out == text {
+        return Ok(());
+    }
+    let start = range.start;
+    doc.edit(|p| {
+        if let Some(st) = p.story_mut(c.story) {
+            let _ = st.insert_text(range.end, &out);
+            let _ = st.delete(range.clone());
+        }
+    });
+    doc.caret = Some(Caret {
+        pos: start + out.len(),
+        anchor: start,
+        ..c
+    });
+    Ok(())
 }

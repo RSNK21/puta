@@ -1641,6 +1641,33 @@ pub fn replace_selection(doc: &mut Doc, s: &str) {
     });
 }
 
+/// The special characters on PageMaker 7's keyboard card.
+fn pm_special_char(key: Key, m: egui::Modifiers) -> Option<&'static str> {
+    let (a, c, sh) = (m.alt, m.command, m.shift);
+    Some(match (key, a, c, sh) {
+        (Key::Num8, true, false, false) => "•",
+        (Key::R, true, false, false) => "®",
+        (Key::G, true, false, false) => "©",
+        (Key::Num7, true, false, false) => "¶",
+        (Key::Num6, true, false, false) => "§",
+        (Key::OpenBracket, true, false, false) => "‘",
+        (Key::CloseBracket, true, false, false) => "’",
+        (Key::OpenBracket, true, false, true) => "“",
+        (Key::CloseBracket, true, false, true) => "”",
+        (Key::Minus, true, false, false) => "–",
+        (Key::Minus, true, false, true) => "—",
+        (Key::N, false, true, true) => "\u{2002}",
+        (Key::M, false, true, true) => "\u{2003}",
+        (Key::T, false, true, true) => "\u{2009}",
+        (Key::Space, true, true, false) => "\u{00A0}",
+        (Key::Minus, true, true, false) => "\u{2011}",
+        (Key::Slash, true, true, false) => "\u{2044}",
+        (Key::Quote, true, true, false) => "'",
+        (Key::Quote, true, true, true) => "\"",
+        _ => return None,
+    })
+}
+
 fn text_input(ctx: &egui::Context, doc: &mut Doc, engine: &TextEngine, out: &mut CanvasOut) {
     if ctx.egui_wants_keyboard_input() {
         return;
@@ -1648,6 +1675,19 @@ fn text_input(ctx: &egui::Context, doc: &mut Doc, engine: &TextEngine, out: &mut
     let events = ctx.input(|i| i.events.clone());
     for ev in events {
         let Some(c) = doc.caret else { return };
+        // PageMaker 7's special-character keys.
+        if let egui::Event::Key {
+            key,
+            pressed: true,
+            modifiers,
+            ..
+        } = &ev
+        {
+            if let Some(ch) = pm_special_char(*key, *modifiers) {
+                replace_selection(doc, ch);
+                continue;
+            }
+        }
         match ev {
             egui::Event::Text(t) => {
                 let t: String = t.chars().filter(|ch| !ch.is_control()).collect();

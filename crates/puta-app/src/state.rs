@@ -65,47 +65,67 @@ impl Tool {
         }
     }
 
-    /// Short glyph drawn on the toolbox button.
-    pub fn glyph(self) -> &'static str {
+    /// PageMaker 7 keys: Shift+F1..F6 for the left column of the toolbox,
+    /// Shift+Alt+F1..F6 for the right column. Hand and Zoom are held keys
+    /// (Space, Ctrl+Space) rather than shortcuts.
+    pub fn keys(self) -> Option<(egui::Modifiers, egui::Key)> {
+        use egui::Key::*;
+        use egui::Modifiers as M;
+        let alt = M::SHIFT | M::ALT;
+        Some(match self {
+            Tool::Pointer => (M::SHIFT, F1),
+            Tool::Text => (alt, F1),
+            Tool::Rotate => (M::SHIFT, F2),
+            Tool::Crop => (alt, F2),
+            Tool::Line => (M::SHIFT, F3),
+            Tool::ConstrainedLine => (alt, F3),
+            Tool::Rect => (M::SHIFT, F4),
+            Tool::RectFrame => (alt, F4),
+            Tool::Ellipse => (M::SHIFT, F5),
+            Tool::EllipseFrame => (alt, F5),
+            Tool::Polygon => (M::SHIFT, F6),
+            Tool::PolygonFrame => (alt, F6),
+            Tool::Hand | Tool::Zoom => return None,
+        })
+    }
+
+    /// Material Symbols icon for the toolbox; frames add a cross on top.
+    pub fn icon(self) -> egui_material_icons::MaterialIcon {
+        use egui_material_icons::icons::*;
         match self {
-            Tool::Pointer => "▲",
-            Tool::Text => "A",
-            Tool::Rotate => "⟳",
-            Tool::Crop => "⌗",
-            Tool::Line => "╱",
-            Tool::ConstrainedLine => "┼",
-            Tool::Rect => "▭",
-            Tool::RectFrame => "☒",
-            Tool::Ellipse => "◯",
-            Tool::EllipseFrame => "⊗",
-            Tool::Polygon => "⬠",
-            Tool::PolygonFrame => "⬡",
-            Tool::Hand => "✋",
-            Tool::Zoom => "⌕",
+            Tool::Pointer => ICON_ARROW_SELECTOR_TOOL,
+            Tool::Text => ICON_TEXT_FIELDS,
+            Tool::Rotate => ICON_ROTATE_RIGHT,
+            Tool::Crop => ICON_CROP,
+            Tool::Line => ICON_DIAGONAL_LINE,
+            Tool::ConstrainedLine => ICON_HORIZONTAL_RULE,
+            Tool::Rect | Tool::RectFrame => ICON_CROP_SQUARE,
+            Tool::Ellipse | Tool::EllipseFrame => ICON_CIRCLE,
+            Tool::Polygon | Tool::PolygonFrame => ICON_PENTAGON,
+            Tool::Hand => ICON_PAN_TOOL,
+            Tool::Zoom => ICON_ZOOM_IN,
         }
     }
 
-    /// PageMaker shortcut: Shift+F-key (Hand and Zoom use modifier-drag instead).
-    pub fn key(self) -> Option<egui::Key> {
-        use egui::Key::*;
-        match self {
-            Tool::Pointer => Some(F2),
-            Tool::Rotate => Some(F3),
-            Tool::Line => Some(F4),
-            Tool::ConstrainedLine => Some(F5),
-            Tool::Rect => Some(F6),
-            Tool::Ellipse => Some(F7),
-            Tool::Text => Some(F8),
-            Tool::Crop => Some(F9),
-            Tool::Polygon => Some(F10),
-            Tool::Zoom => Some(F11),
-            Tool::Hand => Some(F12),
-            _ => None,
-        }
+    pub fn is_frame(self) -> bool {
+        matches!(
+            self,
+            Tool::RectFrame | Tool::EllipseFrame | Tool::PolygonFrame
+        )
     }
 
     pub fn shortcut_text(self) -> Option<String> {
-        self.key().map(|k| format!("Shift+{}", k.name()))
+        match self {
+            Tool::Hand => Some("hold Space".into()),
+            Tool::Zoom => Some("hold Ctrl+Space".into()),
+            _ => self.keys().map(|(m, k)| {
+                format!(
+                    "{}{}",
+                    if m.alt { "Shift+Alt+" } else { "Shift+" },
+                    k.name()
+                )
+            }),
+        }
     }
 }
 
