@@ -9,6 +9,7 @@ mod io;
 mod ops;
 mod panels;
 mod place;
+mod pm;
 mod render;
 mod shot;
 mod state;

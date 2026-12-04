@@ -16,7 +16,7 @@ use puta_core::document::*;
 use crate::app::PutaApp;
 use crate::canvas::CanvasOut;
 use crate::engine::TextEngine;
-use crate::io::{self, OpenReport, PdfSettings, TextOptions};
+use crate::io::{self, OpenReport, TextOptions};
 use crate::state::*;
 
 fn win(title: &str) -> egui::Window<'_> {
@@ -357,21 +357,9 @@ pub struct PlaceDlg {
     pub path: String,
     pub mode: PlaceAs,
     pub text: TextOptions,
-    pub error: Option<String>,
 }
 
 impl PlaceDlg {
-    pub fn new(doc: &Doc) -> Self {
-        let mut d = Self {
-            path: String::new(),
-            mode: PlaceAs::NewItem,
-            text: TextOptions::default(),
-            error: None,
-        };
-        d.mode = d.default_mode(doc);
-        d
-    }
-
     fn graphic(&self) -> bool {
         io::is_graphic(&PathBuf::from(&self.path))
     }
@@ -408,138 +396,81 @@ impl PlaceDlg {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct PdfDlg {
-    pub tab: u8,
-    pub all: bool,
-    pub ranges: String,
-    pub s: PdfSettings,
-    pub error: Option<String>,
-}
-
-impl PdfDlg {
-    pub fn new(doc: &Doc) -> Self {
-        let m = &doc.publ.metadata;
-        Self {
-            tab: 0,
-            all: true,
-            ranges: format!("1-{}", doc.publ.pages.len().max(1)),
-            s: PdfSettings {
-                pages: None,
-                title: doc.publ.title.clone(),
-                author: m.author.clone(),
-                subject: m.subject.clone(),
-                keywords: m.keywords.join(", "),
-                include_non_printing: false,
-                compress: true,
-                subset_fonts: true,
-            },
-            error: None,
-        }
-    }
-}
-
 impl PutaApp {
     pub fn open_place(&mut self) {
-        if let Some(d) = self.docs.get(self.active) {
-            let mut dlg = PlaceDlg::new(d);
-            let Some(p) = pick_place_file() else { return };
-            dlg.path = p.display().to_string();
-            dlg.mode = dlg.default_mode(d);
-            self.place_dlg = Some(dlg);
+        if self.docs.get(self.active).is_none() {
+            return;
         }
+        let Some(p) = pick_place_file() else { return };
+        self.place_form = Some(self.place_form_for(&p.display().to_string()));
+    }
+
+    /// The Place dialog for `path`, its choices set from the selection as
+    /// PageMaker does.
+    pub fn place_form_for(&self, path: &str) -> crate::pm::engine::Form {
+        use crate::pm::engine::Form;
+        let mut f = Form::new(crate::pm::layouts::PLACE);
+        f.set_s(900, path);
+        let doc = &self.docs[self.active];
+        refresh_place(&mut f, doc, true);
+        f.set_b(109, true);
+        f.set_b(110, true);
+        f.disabled.extend([133, 130, 132, 134]);
+        f
     }
 
     pub fn place_ui(&mut self, ctx: &Context) {
-        let Some(mut dlg) = self.place_dlg.take() else {
+        let Some(mut f) = self.place_form.take() else {
             return;
         };
-        let Some(doc) = self.docs.get(self.active) else {
-            return;
-        };
-        let mut ok = false;
-        let mut cancel = false;
-        win("Place document").show(ctx, |ui| {
-            ui.horizontal(|ui| {
-                ui.label("File name:");
-                let r = ui.add(egui::TextEdit::singleline(&mut dlg.path).desired_width(340.0));
-                if ui.button("Browse…").clicked() {
+        let mut none = |_: &egui::Painter, _: u16, _: egui::Rect, _: bool| {};
+        let ev = crate::pm::engine::show(ctx, &mut f, &mut none);
+        let mut keep = true;
+        for e in ev {
+            use crate::pm::engine::Event;
+            match e {
+                Event::Clicked(2) => keep = false,
+                Event::Clicked(901) => {
                     if let Some(p) = pick_place_file() {
-                        dlg.path = p.display().to_string();
-                        dlg.mode = dlg.default_mode(doc);
+                        f.set_s(900, p.display().to_string());
+                        refresh_place(&mut f, &self.docs[self.active], true);
                     }
                 }
-                if r.changed() {
-                    dlg.mode = dlg.default_mode(doc);
-                }
-            });
-            ui.add_space(6.0);
-            let graphic = dlg.graphic();
-            ui.columns(2, |cols| {
-                cols[0].group(|ui| {
-                    ui.label("Place:");
-                    let opts: &[(PlaceAs, &str)] = if graphic {
-                        &[
-                            (PlaceAs::NewItem, "As independent graphic"),
-                            (PlaceAs::Replacing, "Replacing entire graphic"),
-                            (PlaceAs::WithinFrame, "Within frame"),
-                        ]
-                    } else {
-                        &[
-                            (PlaceAs::NewItem, "As new story"),
-                            (PlaceAs::Replacing, "Replacing entire story"),
-                            (PlaceAs::Inserting, "Inserting text"),
-                        ]
+                Event::Changed(900) => refresh_place(&mut f, &self.docs[self.active], true),
+                Event::Clicked(1) => {
+                    let mode = match f.which(&[114, 115, 116]) {
+                        Some(115) => PlaceAs::Replacing,
+                        Some(116) if f.labels.get(&116).is_some_and(|l| l.contains("frame")) => {
+                            PlaceAs::WithinFrame
+                        }
+                        Some(116) => PlaceAs::Inserting,
+                        _ => PlaceAs::NewItem,
                     };
-                    for (m, label) in opts {
-                        ui.add_enabled_ui(dlg.allowed(doc, *m), |ui| {
-                            ui.radio_value(&mut dlg.mode, *m, *label);
-                        });
+                    let dlg = PlaceDlg {
+                        path: f.s(900),
+                        mode,
+                        text: TextOptions {
+                            retain_format: f.b(109),
+                            convert_quotes: f.b(110),
+                            read_tags: f.b(124),
+                        },
+                    };
+                    match self.do_place(&dlg) {
+                        Ok(msg) => {
+                            if let Some(m) = msg {
+                                self.toast(m);
+                            }
+                            keep = false;
+                        }
+                        Err(e) => f.error = Some(e),
                     }
-                });
-                cols[1].group(|ui| {
-                    ui.label("Options:");
-                    if graphic {
-                        ui.add_enabled_ui(false, |ui| {
-                            let mut keep = false;
-                            ui.checkbox(&mut keep, "Retain cropping data");
-                        });
-                    } else {
-                        ui.checkbox(&mut dlg.text.retain_format, "Retain format");
-                        ui.checkbox(&mut dlg.text.convert_quotes, "Convert quotes");
-                        ui.checkbox(&mut dlg.text.read_tags, "Read tags");
-                    }
-                });
-            });
-            if let Some(e) = &dlg.error {
-                ui.colored_label(Color32::from_rgb(0xb0, 0, 0), e);
-            }
-            ui.separator();
-            ui.horizontal(|ui| {
-                ok = ui
-                    .add_enabled(!dlg.path.trim().is_empty(), egui::Button::new("    OK    "))
-                    .clicked();
-                cancel = ui.button("Cancel").clicked();
-            });
-        });
-        if cancel || ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
-            return;
-        }
-        if ok {
-            if !dlg.allowed(doc, dlg.mode) {
-                dlg.mode = PlaceAs::NewItem;
-            }
-            match self.do_place(&dlg) {
-                Ok(msg) => {
-                    if let Some(m) = msg {
-                        self.toast(m);
-                    }
-                    return;
                 }
-                Err(e) => dlg.error = Some(e),
+                _ => {}
             }
         }
-        self.place_dlg = Some(dlg);
+        if keep {
+            self.place_form = Some(f);
+        }
     }
 
     pub(crate) fn do_place(&mut self, dlg: &PlaceDlg) -> Result<Option<String>, String> {
@@ -641,116 +572,6 @@ impl PutaApp {
         }
     }
 
-    // ---- Export Adobe PDF -----------------------------------------------------------
-
-    pub fn pdf_ui(&mut self, ctx: &Context) {
-        let Some(mut dlg) = self.pdf_dlg.take() else {
-            return;
-        };
-        let Some(doc) = self.docs.get(self.active) else {
-            return;
-        };
-        let mut export = false;
-        let mut cancel = false;
-        win("PDF Options").show(ctx, |ui| {
-            ui.horizontal(|ui| {
-                ui.selectable_value(&mut dlg.tab, 0, "General");
-                ui.selectable_value(&mut dlg.tab, 1, "Doc. Info");
-            });
-            ui.separator();
-            if dlg.tab == 0 {
-                ui.group(|ui| {
-                    ui.label("Pages:");
-                    ui.radio_value(&mut dlg.all, true, "All");
-                    ui.horizontal(|ui| {
-                        ui.radio_value(&mut dlg.all, false, "Ranges:");
-                        let r = ui
-                            .add(egui::TextEdit::singleline(&mut dlg.ranges).desired_width(140.0));
-                        if r.gained_focus() {
-                            dlg.all = false;
-                        }
-                    });
-                });
-                ui.group(|ui| {
-                    ui.label("Options:");
-                    ui.checkbox(&mut dlg.s.compress, "Compress text and line art");
-                    ui.checkbox(&mut dlg.s.subset_fonts, "Embed fonts as subsets");
-                    ui.checkbox(
-                        &mut dlg.s.include_non_printing,
-                        "Include non-printing items",
-                    );
-                });
-            } else {
-                egui::Grid::new("pdfinfo").num_columns(2).show(ui, |ui| {
-                    for (label, v) in [
-                        ("Title:", &mut dlg.s.title),
-                        ("Subject:", &mut dlg.s.subject),
-                        ("Author:", &mut dlg.s.author),
-                        ("Keywords:", &mut dlg.s.keywords),
-                    ] {
-                        ui.label(label);
-                        ui.add(egui::TextEdit::singleline(v).desired_width(300.0));
-                        ui.end_row();
-                    }
-                });
-            }
-            if let Some(e) = &dlg.error {
-                ui.colored_label(Color32::from_rgb(0xb0, 0, 0), e);
-            }
-            ui.separator();
-            ui.horizontal(|ui| {
-                export = ui.button("  Export…  ").clicked();
-                cancel = ui.button("Cancel").clicked();
-            });
-        });
-        if cancel || ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
-            return;
-        }
-        if export {
-            let last = doc.publ.pages.iter().map(|p| p.number).max().unwrap_or(1);
-            dlg.s.pages = if dlg.all {
-                None
-            } else {
-                match io::parse_ranges(&dlg.ranges, last) {
-                    Ok(v) => Some(v),
-                    Err(e) => {
-                        dlg.error = Some(e);
-                        self.pdf_dlg = Some(dlg);
-                        return;
-                    }
-                }
-            };
-            let name = format!("{}.pdf", doc_stem(doc));
-            let Some(path) = rfd::FileDialog::new()
-                .add_filter("Adobe PDF", &["pdf"])
-                .set_file_name(name)
-                .save_file()
-            else {
-                self.pdf_dlg = Some(dlg);
-                return;
-            };
-            let path = with_ext(path, "pdf");
-            match io::export_pdf(&doc.publ, &path, &self.engine.fonts, &dlg.s) {
-                Ok(n) => {
-                    let d = &mut self.docs[self.active];
-                    d.publ.metadata.author = dlg.s.author.clone();
-                    d.publ.metadata.subject = dlg.s.subject.clone();
-                    d.publ.metadata.keywords = dlg
-                        .s
-                        .keywords
-                        .split(',')
-                        .map(|k| k.trim().to_string())
-                        .filter(|k| !k.is_empty())
-                        .collect();
-                    self.toast(format!("Exported {n} page(s) to {}", path.display()));
-                    return;
-                }
-                Err(e) => dlg.error = Some(format!("Export failed: {e}")),
-            }
-        }
-        self.pdf_dlg = Some(dlg);
-    }
-
     // ---- font matching results --------------------------------------------------------
 
     pub fn font_report_ui(&mut self, ctx: &Context) {
@@ -821,6 +642,98 @@ impl PutaApp {
         if rep.worth_showing() {
             self.font_report = Some(rep);
         }
+    }
+}
+
+/// Updates the file facts and the Place choices for the file named in the dialog.
+fn refresh_place(f: &mut crate::pm::engine::Form, doc: &Doc, reset_choice: bool) {
+    let path = PathBuf::from(f.s(900));
+    let meta = std::fs::metadata(&path).ok();
+    let graphic = io::is_graphic(&path);
+    let ext = io::ext_of(&path).to_uppercase();
+    f.label(
+        902,
+        if meta.is_none() {
+            String::new()
+        } else if graphic {
+            format!("{ext} graphic")
+        } else {
+            format!("{ext} text")
+        },
+    );
+    f.label(
+        903,
+        meta.as_ref()
+            .map_or(String::new(), |m| format!("{} KB", m.len().div_ceil(1024))),
+    );
+    f.label(
+        904,
+        meta.and_then(|m| m.modified().ok())
+            .map_or(String::new(), |t| {
+                let secs = t
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0, |d| d.as_secs());
+                let days = secs / 86_400;
+                // Civil date from days since 1970 (Howard Hinnant's algorithm).
+                let z = days as i64 + 719_468;
+                let era = z.div_euclid(146_097);
+                let doe = z - era * 146_097;
+                let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+                let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+                let mp = (5 * doy + 2) / 153;
+                let d = doy - (153 * mp + 2) / 5 + 1;
+                let m = if mp < 10 { mp + 3 } else { mp - 9 };
+                let y = yoe + era * 400 + i64::from(m <= 2);
+                format!("{d:02}-{m:02}-{y}")
+            }),
+    );
+    let labels: [&str; 3] = if graphic {
+        [
+            "&As independent graphic",
+            "Replacing &entire graphic",
+            "&Within frame",
+        ]
+    } else {
+        ["&As new item", "Replacing &entire story", "In&serting text"]
+    };
+    for (id, l) in [114u16, 115, 116].into_iter().zip(labels) {
+        f.label(id, l);
+    }
+    for id in [109, 110, 124] {
+        if graphic {
+            f.disabled.insert(id);
+        } else {
+            f.disabled.remove(&id);
+        }
+    }
+    let probe = PlaceDlg {
+        path: path.display().to_string(),
+        mode: PlaceAs::NewItem,
+        text: TextOptions::default(),
+    };
+    let modes = [
+        PlaceAs::NewItem,
+        PlaceAs::Replacing,
+        if graphic {
+            PlaceAs::WithinFrame
+        } else {
+            PlaceAs::Inserting
+        },
+    ];
+    for (id, m) in [114u16, 115, 116].into_iter().zip(modes) {
+        if probe.allowed(doc, m) {
+            f.disabled.remove(&id);
+        } else {
+            f.disabled.insert(id);
+        }
+    }
+    if reset_choice {
+        let pick = match probe.default_mode(doc) {
+            PlaceAs::Replacing => 115,
+            PlaceAs::Inserting | PlaceAs::WithinFrame => 116,
+            PlaceAs::NewItem => 114,
+        };
+        f.radio(pick);
     }
 }
 

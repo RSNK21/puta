@@ -193,6 +193,7 @@ impl PutaApp {
                 return Some("03-publication-spread");
             }
             15..=20 => return self.shot_place(step),
+            21..=28 => return self.shot_pm(step),
             _ => {}
         }
         let d = self.docs.get_mut(self.active)?;
@@ -264,10 +265,11 @@ impl PutaApp {
                 self.pal.styles = false;
                 self.pal.layers = false;
                 self.pal.masters = false;
-                self.open_dialog(Dlg::DocSetup);
+                self.pm_open(crate::pm::dialogs::Pm::DocSetup);
                 Some("11-document-setup")
             }
             11 => {
+                self.pm.clear();
                 self.open_dialog(Dlg::DefineStyles);
                 Some("12-define-styles")
             }
@@ -281,10 +283,11 @@ impl PutaApp {
                         anchor: 0,
                     });
                 }
-                self.open_dialog(Dlg::Character);
+                self.pm_open(crate::pm::dialogs::Pm::Character);
                 Some("13-character-dialog")
             }
             13 => {
+                self.pm.clear();
                 self.dlg = None;
                 let d = &mut self.docs[self.active];
                 d.caret = None;
@@ -308,7 +311,7 @@ impl PutaApp {
 
     /// Place, autoflow, graphics, PDF options and Open of a PageMaker file.
     fn shot_place(&mut self, step: usize) -> Option<&'static str> {
-        use crate::place::{PdfDlg, PlaceAs, PlaceDlg};
+        use crate::place::{PlaceAs, PlaceDlg};
         let dir = std::env::var_os("PUTA_SCREENSHOT_DIR")
             .map(PathBuf::from)
             .unwrap_or_default();
@@ -328,16 +331,15 @@ impl PutaApp {
                 let mut p = ops::new_publication(&PageSpec { setup, pages: 1 });
                 p.title = "Place demo".into();
                 self.add_doc(p, None);
-                let d = self.docs.last()?;
-                let mut dlg = PlaceDlg::new(d);
-                dlg.path = rtf.display().to_string();
-                self.place_dlg = Some(dlg);
+                self.place_form = Some(self.place_form_for(&rtf.display().to_string()));
                 Some("16-place-dialog")
             }
             16 => {
-                let Some(dlg) = self.place_dlg.take() else {
-                    log::error!("tour: place dialog missing");
-                    return None;
+                self.place_form = None;
+                let dlg = PlaceDlg {
+                    path: rtf.display().to_string(),
+                    mode: PlaceAs::NewItem,
+                    text: Default::default(),
                 };
                 if let Err(e) = self.do_place(&dlg) {
                     log::error!("place failed: {e}");
@@ -363,7 +365,6 @@ impl PutaApp {
                     path: png.display().to_string(),
                     mode: PlaceAs::NewItem,
                     text: Default::default(),
-                    error: None,
                 };
                 let _ = self.do_place(&dlg);
                 let a = self.active;
@@ -375,19 +376,28 @@ impl PutaApp {
                 crate::place::drop_loaded(d, engine, sl, 0, s, e, egui::Modifiers::SHIFT, &mut out);
                 d.fit(FitMode::Window);
                 let pdf = dir.join("placed.pdf");
-                let st = PdfDlg::new(d).s;
+                let st = crate::io::PdfSettings {
+                    pages: None,
+                    title: d.publ.title.clone(),
+                    author: String::new(),
+                    subject: String::new(),
+                    keywords: String::new(),
+                    include_non_printing: false,
+                    compress: true,
+                    subset_fonts: true,
+                };
                 if let Err(e) = crate::io::export_pdf(&d.publ, &pdf, &engine.fonts, &st) {
                     log::error!("pdf export failed: {e}");
                 }
                 Some("18-graphic-placed")
             }
             18 => {
-                let d = self.docs.get(self.active)?;
-                self.pdf_dlg = Some(PdfDlg::new(d));
+                self.pm_open(crate::pm::dialogs::Pm::Pdf);
                 Some("19-pdf-options")
             }
             19 => {
-                self.pdf_dlg = None;
+                self.pm.clear();
+                self.pm_pdf_general = None;
                 let pmd = PathBuf::from(concat!(
                     env!("CARGO_MANIFEST_DIR"),
                     "/../../fixtures/pagemaker/shapes.pmd"
@@ -399,6 +409,78 @@ impl PutaApp {
             20 => {
                 self.open_path(rtf);
                 Some("21-font-matching-results")
+            }
+            _ => None,
+        }
+    }
+
+    /// PageMaker dialogs over the demo publication.
+    fn shot_pm(&mut self, step: usize) -> Option<&'static str> {
+        use crate::pm::dialogs::Pm;
+        self.font_report = None;
+        self.pm.clear();
+        self.pm_pdf_general = None;
+        self.active = 0;
+        let d = self.docs.get_mut(0)?;
+        let story = d.publ.stories.first().map(|s| s.id)?;
+        let blocks = d.publ.story_blocks(story);
+        let shape = |d: &Doc, f: fn(&ItemKind) -> bool| {
+            d.publ
+                .pages
+                .iter()
+                .flat_map(|p| &p.items)
+                .find(|i| f(&i.kind))
+                .map(|i| i.id)
+        };
+        match step {
+            21 => {
+                d.current_page = 1;
+                d.caret = Some(Caret {
+                    item: blocks[0],
+                    story,
+                    pos: 30,
+                    anchor: 0,
+                });
+                self.pm_open(Pm::Paragraph);
+                Some("22-paragraph-specifications")
+            }
+            22 => {
+                self.pm_open(Pm::Paragraph);
+                self.pm_open(Pm::Spacing);
+                Some("23-spacing-attributes")
+            }
+            23 => {
+                d.caret = None;
+                d.current_page = 2;
+                d.selection = shape(d, |k| matches!(k, ItemKind::Rect(_)))
+                    .into_iter()
+                    .collect();
+                self.pm_open(Pm::FillStroke);
+                Some("24-fill-and-stroke")
+            }
+            24 => {
+                self.pm_open(Pm::RoundedCorners);
+                Some("25-rounded-corners")
+            }
+            25 => {
+                self.pm_open(Pm::Polygon);
+                Some("26-polygon-settings")
+            }
+            26 => {
+                self.pm_open(Pm::InsertPages);
+                Some("27-insert-pages")
+            }
+            27 => {
+                self.pm_open(Pm::DocSetup);
+                self.pm_open(Pm::PageNumbering);
+                Some("28-page-numbering")
+            }
+            28 => {
+                self.pm_open(Pm::Pdf);
+                if let Some(t) = self.pm.last_mut() {
+                    t.extra.pdf_tab = 1;
+                }
+                Some("29-pdf-doc-info")
             }
             _ => None,
         }

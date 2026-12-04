@@ -22,7 +22,8 @@ use crate::engine::{raster_block, TextEngine};
 use crate::io;
 use crate::ops::{self, Clip, PageSpec};
 use crate::panels::{self, CtlMode};
-use crate::place::{self, PdfDlg};
+use crate::place;
+use crate::pm::dialogs::{Pm, PmDlg};
 use crate::shot::Shot;
 use crate::state::*;
 use crate::story_editor;
@@ -73,10 +74,58 @@ pub struct PutaApp {
     pub shot: Option<Shot>,
     pub confirm_close: Option<usize>,
     pub shaped: HashMap<String, (TextureHandle, Vec2)>,
-    pub place_dlg: Option<place::PlaceDlg>,
-    pub pdf_dlg: Option<PdfDlg>,
+    pub place_form: Option<crate::pm::engine::Form>,
+    pub pm: Vec<PmDlg>,
+    pub pm_pdf_general: Option<crate::pm::engine::Form>,
     pub font_report: Option<io::OpenReport>,
     last_title: String,
+}
+
+/// A menu label with its access key underlined (`&File` → File with F underlined)
+/// and room for a check mark.
+pub fn menu_text(label: &str, checked: Option<bool>, enabled: bool) -> egui::WidgetText {
+    use egui::text::{LayoutJob, TextFormat};
+    let color = if enabled {
+        Color32::BLACK
+    } else {
+        Color32::from_gray(0x80)
+    };
+    let font = egui::FontId::proportional(13.0);
+    let plain = TextFormat {
+        font_id: font.clone(),
+        color,
+        ..Default::default()
+    };
+    let under = TextFormat {
+        underline: egui::Stroke::new(1.0, color),
+        ..plain.clone()
+    };
+    let mut job = LayoutJob::default();
+    match checked {
+        Some(true) => job.append("✓  ", 0.0, plain.clone()),
+        Some(false) => job.append("    ", 0.0, plain.clone()),
+        None => {}
+    }
+    let mut chars = label.chars().peekable();
+    let mut buf = String::new();
+    let mut done = false;
+    while let Some(c) = chars.next() {
+        if c == '&' && !done {
+            if let Some(n) = chars.next() {
+                if !buf.is_empty() {
+                    job.append(&std::mem::take(&mut buf), 0.0, plain.clone());
+                }
+                job.append(&n.to_string(), 0.0, under.clone());
+                done = true;
+            }
+            continue;
+        }
+        buf.push(c);
+    }
+    if !buf.is_empty() {
+        job.append(&buf, 0.0, plain);
+    }
+    job.into()
 }
 
 fn recent_file() -> Option<PathBuf> {
@@ -144,8 +193,9 @@ impl PutaApp {
             shot: Shot::from_env(),
             confirm_close: None,
             shaped: HashMap::new(),
-            place_dlg: None,
-            pdf_dlg: None,
+            place_form: None,
+            pm: Vec::new(),
+            pm_pdf_general: None,
             font_report: None,
             last_title: String::new(),
         }
@@ -345,6 +395,7 @@ impl PutaApp {
                     .any(|i| matches!(i.kind, ItemKind::Group(_)))
             }),
             Cmd::SetFont(_)
+            | Cmd::SetWidth(_)
             | Cmd::SetSize(_)
             | Cmd::SetLeading(_)
             | Cmd::Style(_)
@@ -421,11 +472,8 @@ impl PutaApp {
             Cmd::Acquire => self.toast(
                 "No TWAIN scanner source is available. Scan to a file, then use File ▸ Place.",
             ),
-            Cmd::ExportPdf => {
-                if let Some(d) = self.docs.get(a) {
-                    self.pdf_dlg = Some(PdfDlg::new(d));
-                }
-            }
+            Cmd::ExportPdf => self.pm_open(Pm::Pdf),
+            Cmd::PmDialog(w) => self.pm_open(w),
             Cmd::ExportHtml | Cmd::ExportIdml => {
                 let (ext, label) = match cmd {
                     Cmd::ExportHtml => ("html", "HTML"),
@@ -481,7 +529,20 @@ impl PutaApp {
             }
             Cmd::Exit => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             Cmd::Stub(n) => self.toast(format!("{}: not yet wired", n.trim_end_matches('…'))),
-            Cmd::Dialog(k) => self.open_dialog(k),
+            Cmd::Dialog(k) => match k {
+                Dlg::DocSetup => self.pm_open(Pm::DocSetup),
+                Dlg::Character => self.pm_open(Pm::Character),
+                Dlg::Paragraph => self.pm_open(Pm::Paragraph),
+                Dlg::Hyphenation => self.pm_open(Pm::Hyphenation),
+                Dlg::ColumnGuides => self.pm_open(Pm::ColumnGuides),
+                Dlg::InsertPages => self.pm_open(Pm::InsertPages),
+                Dlg::RemovePages => self.pm_open(Pm::RemovePages),
+                Dlg::GoToPage => self.pm_open(Pm::GoToPage),
+                Dlg::RoundedCorners => self.pm_open(Pm::RoundedCorners),
+                Dlg::PolygonSettings => self.pm_open(Pm::Polygon),
+                Dlg::FillStroke => self.pm_open(Pm::FillStroke),
+                k => self.open_dialog(k),
+            },
             Cmd::Palette(p) => {
                 let flag = match p {
                     Pal::Tools => &mut self.pal.tools,
@@ -563,9 +624,6 @@ impl PutaApp {
                     toast = Some("Select a text block first".into());
                 }
             }
-            Cmd::ShowClipboard => {
-                toast = Some(format!("Clipboard holds {} object(s)", self.clip.len()))
-            }
             Cmd::GoBack => {
                 if d.page_history_pos > 0 {
                     d.page_history_pos -= 1;
@@ -595,6 +653,13 @@ impl PutaApp {
                 d,
                 CharAttrs {
                     leading: Some(l.map_or(Leading::Auto, Leading::Fixed)),
+                    ..Default::default()
+                },
+            ),
+            Cmd::SetWidth(w) => ops::apply_char(
+                d,
+                CharAttrs {
+                    horizontal_scale: Some(w),
                     ..Default::default()
                 },
             ),
@@ -739,12 +804,13 @@ impl PutaApp {
                 Entry::Item(label, cmd) => {
                     let enabled = self.enabled(cmd);
                     let checked = self.checked(cmd);
-                    let text = match checked {
-                        Some(true) => format!("✓ {label}"),
-                        Some(false) => format!("   {label}"),
-                        None => (*label).to_string(),
+                    // PageMaker flips "Show X" to "Hide X" instead of a check mark.
+                    let (label, checked) = match (label.strip_prefix("Show "), checked) {
+                        (Some(rest), Some(true)) => (format!("Hide {rest}"), None),
+                        (Some(_), Some(false)) => (label.to_string(), None),
+                        _ => (label.to_string(), checked),
                     };
-                    let mut b = egui::Button::new(text);
+                    let mut b = egui::Button::new(menu_text(&label, checked, enabled));
                     if let Some(s) = shortcut(cmd).or_else(|| match cmd {
                         Cmd::Tool(t) => t.key().map(|k| KeyboardShortcut::new(Modifiers::SHIFT, k)),
                         _ => None,
@@ -757,7 +823,10 @@ impl PutaApp {
                     }
                 }
                 Entry::Sub(label, v) => {
-                    ui.menu_button(*label, |ui| self.render_entries(ui, v));
+                    ui.menu_button(menu_text(label, None, true), |ui| {
+                        ui.set_min_width(170.0);
+                        self.render_entries(ui, v)
+                    });
                 }
                 Entry::Dyn(k) => self.render_dyn(ui, *k),
             }
@@ -868,7 +937,7 @@ impl PutaApp {
         let defs = self.menu_defs.clone();
         egui::MenuBar::new().ui(ui, |ui| {
             for (name, entries) in defs.iter() {
-                ui.menu_button(*name, |ui| {
+                ui.menu_button(menu_text(name, None, true), |ui| {
                     ui.set_min_width(210.0);
                     self.render_entries(ui, entries);
                 });
@@ -1286,7 +1355,7 @@ impl eframe::App for PutaApp {
         }
         self.show_dialog(&ctx);
         self.place_ui(&ctx);
-        self.pdf_ui(&ctx);
+        self.pm_ui(&ctx);
         self.font_report_ui(&ctx);
         self.confirm_ui(&ctx);
         self.toasts_ui(&ctx);
